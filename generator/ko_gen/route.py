@@ -318,6 +318,8 @@ def route(board_path: pathlib.Path, b, iters=40, workers=None) -> None:
     filler = pcbnew.ZONE_FILLER(board)
     filler.Fill(board.Zones())
     pcbnew.SaveBoard(str(board_path), board)
+    pcbnew.SaveBoard(str(board_path), board)
+    del board
     finish(board_path)
 
 
@@ -403,13 +405,32 @@ def legalize(board_path: pathlib.Path) -> int:
     return len(gone)
 
 
+def _step(name: str, board_path: pathlib.Path) -> int:
+    """Run one step in its own KiCad Python process: pcbnew objects of removed items break later loads."""
+    r = subprocess.run([sys.executable, __file__, name, str(board_path)], capture_output=True, text=True)
+    lines = [ln for ln in r.stdout.splitlines() if ln.startswith("RESULT ")]
+    if not lines:
+        raise SystemExit(f"{name} failed:\n{r.stderr[-2000:]}")
+    return int(lines[-1].split()[1])
+
+
 def finish(board_path: pathlib.Path, rounds=6) -> None:
-    board = pcbnew.LoadBoard(str(board_path))
-    bb = board.GetBoardEdgesBoundingBox()
-    box = (pcbnew.ToMM(bb.GetLeft()), pcbnew.ToMM(bb.GetTop()), pcbnew.ToMM(bb.GetRight()), pcbnew.ToMM(bb.GetBottom()))
     for k in range(rounds):
-        removed = legalize(board_path)
-        added = cleanup(board_path, box)
+        removed = _step("legalize", board_path)
+        added = _step("cleanup", board_path)
         print(f"  legalize {k + 1}: removed {removed} router items, routed {added} connections", flush=True)
         if removed == 0 and added == 0:
             break
+
+
+if __name__ == "__main__":
+    step, path = sys.argv[1], pathlib.Path(sys.argv[2])
+    if step == "legalize":
+        n = legalize(path)
+    else:
+        b0 = pcbnew.LoadBoard(str(path))
+        bb = b0.GetBoardEdgesBoundingBox()
+        n = cleanup(path, (pcbnew.ToMM(bb.GetLeft()), pcbnew.ToMM(bb.GetTop()), pcbnew.ToMM(bb.GetRight()),
+                           pcbnew.ToMM(bb.GetBottom())))
+    print(f"RESULT {n}", flush=True)
+    os._exit(0)
