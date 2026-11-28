@@ -261,7 +261,7 @@ def half_width(board, net: str, ends_desc: str) -> float:
     return 0.1
 
 
-def route(board_path: pathlib.Path, b, iters=40, workers=None) -> None:
+def route(board_path: pathlib.Path, b, iters=15, workers=None) -> None:
     board = pcbnew.LoadBoard(str(board_path))
     print(f"  LED driver fan-out: {qfn_fanout(board)} pads")
     print(f"  structured lines: {structured(board, b)} items")
