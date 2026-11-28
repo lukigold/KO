@@ -216,8 +216,22 @@ def drc_unconnected(pcb: pathlib.Path) -> list:
     return json.loads(out.read_text()).get("unconnected_items", [])
 
 
-def ends(item):
+def ends(item, board=None):
+    """Start/goal points of a DRC item; for a track also the vias of its net within 10 mm (a fan-out track
+    starts in a pad row too tight for the grid; its via is the way out)."""
     d = item["description"]
+    if board is not None and d.startswith("Track [") and "[" in d:
+        net = board.FindNet(d.split("[", 1)[1].split("]", 1)[0])
+        x, y = item["pos"]["x"], item["pos"]["y"]
+        extra = []
+        for t in board.GetTracks():
+            if t.GetClass() == "PCB_VIA" and net is not None and t.GetNetCode() == net.GetNetCode():
+                c = t.GetPosition()
+                vx, vy = pcbnew.ToMM(c.x), pcbnew.ToMM(c.y)
+                if math.hypot(vx - x, vy - y) < 10.0:
+                    extra += [(vx, vy, li) for li in range(3)]
+        if extra:
+            return ends(item) + extra
     x, y = item["pos"]["x"], item["pos"]["y"]           # KiCad page mm, as the router works in
     if " of J1" in d:                                   # castellated contact: start inside its copper, off the edge
         return [(x - 1.2, y, li) for li in range(3)]
@@ -262,7 +276,7 @@ def route(board_path: pathlib.Path, b, iters=40, workers=None) -> None:
         if ni is None:
             continue
         hw = half_width(board, net, a["description"] + c["description"])
-        conns.append((ni.GetNetCode(), ends(a), ends(c), hw, VIA[0] / 2, VIA[1]))
+        conns.append((ni.GetNetCode(), ends(a, board), ends(c, board), hw, VIA[0] / 2, VIA[1]))
         nets.append(net)
     print(f"  maze: {len(conns)} connections")
     board = pcbnew.LoadBoard(str(board_path))
@@ -323,7 +337,7 @@ def cleanup(board_path: pathlib.Path, box) -> int:
             continue
         ni = board.FindNet(net)
         hw = half_width(board, net, a["description"] + c["description"])
-        path, _ = r.route(ni.GetNetCode(), ends(a), ends(c), hw, VIA[0] / 2, VIA[1], margin=40, max_nodes=8_000_000)
+        path, _ = r.route(ni.GetNetCode(), ends(a, board), ends(c, board), hw, VIA[0] / 2, VIA[1], margin=40, max_nodes=8_000_000)
         if not path:
             continue
         segs, vias = r.simplify(path, ni.GetNetCode(), hw)
