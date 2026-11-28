@@ -57,6 +57,10 @@ class Copper:
                         r = min(w, h) / 2
                         for t in (-1, 0, 1):
                             self.holes.append((x, y + t * (max(w, h) / 2 - r), r))
+        for t in board.GetTracks():                # vias already placed (LED driver fan-out) block lines too
+            if t.GetClass() == "PCB_VIA":
+                c = t.GetPosition()
+                self.holes.append((pcbnew.ToMM(c.x) - OX, pcbnew.ToMM(c.y) - OY, 0.3 - 0.12))
 
     def clear(self, a, c, hw, gap=0.27) -> bool:
         ax, ay = a
@@ -259,8 +263,8 @@ def half_width(board, net: str, ends_desc: str) -> float:
 
 def route(board_path: pathlib.Path, b, iters=40, workers=None) -> None:
     board = pcbnew.LoadBoard(str(board_path))
-    print(f"  structured lines: {structured(board, b)} items")
     print(f"  LED driver fan-out: {qfn_fanout(board)} pads")
+    print(f"  structured lines: {structured(board, b)} items")
     bb = board.GetBoardEdgesBoundingBox()
     box = (pcbnew.ToMM(bb.GetLeft()), pcbnew.ToMM(bb.GetTop()), pcbnew.ToMM(bb.GetRight()), pcbnew.ToMM(bb.GetBottom()))
     r0 = maze.Router(board, box, KLAYER, clearance=0.18, hole_clearance=0.28)
@@ -386,6 +390,13 @@ def legalize(board_path: pathlib.Path) -> int:
         if t.GetClass() == "PCB_VIA":
             return [t.GetPosition()]
         return [t.GetStart(), t.GetEnd()]
+    pads = [p.GetPosition() for fp in board.GetFootprints() for p in fp.Pads()]
+
+    def node(p, net):                      # a point where the removal stops: pad, locked copper or a branch
+        if any((p - q).EuclideanNorm() < 20000 for q in pads):
+            return True
+        deg = sum(1 for o in tracks if o.GetNetCode() == net and any((p - e).EuclideanNorm() < 20000 for e in ends_of(o)))
+        return deg > 2
     todo, gone = list(hit), set()
     while todo:
         u = todo.pop()
@@ -394,6 +405,8 @@ def legalize(board_path: pathlib.Path) -> int:
         gone.add(u)
         t = by_id[u]
         for p in ends_of(t):
+            if t.GetClass() != "PCB_VIA" and node(p, t.GetNetCode()):
+                continue
             for o in tracks:
                 ou = o.m_Uuid.AsString()
                 if ou not in gone and o.GetNetCode() == t.GetNetCode() and any(
