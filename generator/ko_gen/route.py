@@ -250,8 +250,10 @@ def half_width(board, net: str, ends_desc: str) -> float:
         return 0.1
     if net.startswith("USB_B_D"):
         return 0.15
-    if net == "LED_5V" or "_SW" in net:
+    if net == "LED_5V":
         return 0.15
+    if "_SW" in net:
+        return 0.125
     return 0.1
 
 
@@ -316,11 +318,7 @@ def route(board_path: pathlib.Path, b, iters=40, workers=None) -> None:
     filler = pcbnew.ZONE_FILLER(board)
     filler.Fill(board.Zones())
     pcbnew.SaveBoard(str(board_path), board)
-    for rnd in range(3):
-        n = cleanup(board_path, box)
-        print(f"  cleanup {rnd + 1}: {n} more connections routed", flush=True)
-        if n == 0:
-            break
+    finish(board_path)
 
 
 def cleanup(board_path: pathlib.Path, box) -> int:
@@ -351,3 +349,67 @@ def cleanup(board_path: pathlib.Path, box) -> int:
     pcbnew.ZONE_FILLER(board).Fill(board.Zones())
     pcbnew.SaveBoard(str(board_path), board)
     return n
+
+
+BAD = ("clearance", "shorting_items", "hole_to_hole", "holes_co_located", "tracks_crossing", "copper_edge_clearance",
+       "hole_clearance")
+
+
+def drc_violations(pcb: pathlib.Path) -> list:
+    out = pathlib.Path(tempfile.mkdtemp()) / "drc.json"
+    subprocess.run(["kicad-cli", "pcb", "drc", "--format", "json", "--severity-error", "-o", str(out), str(pcb)],
+                   capture_output=True)
+    return [v for v in json.loads(out.read_text()).get("violations", []) if v["type"] in BAD]
+
+
+def legalize(board_path: pathlib.Path) -> int:
+    """Remove every router-made (unlocked) route that takes part in a DRC violation: the offending track or via
+    and the unlocked copper of its net connected to it, up to pads and locked lines. cleanup() routes it again
+    one connection at a time, against exact maps."""
+    viol = drc_violations(board_path)
+    board = pcbnew.LoadBoard(str(board_path))
+    tracks = [t for t in board.GetTracks() if not t.IsLocked()]
+    hit = set()
+    for v in viol:
+        for it in v["items"]:
+            q = pcbnew.VECTOR2I(int(round(it["pos"]["x"] * 1e6)), int(round(it["pos"]["y"] * 1e6)))
+            for t in tracks:
+                if t.HitTest(q, 30000):
+                    hit.add(t.m_Uuid.AsString())
+    if not hit:
+        return 0
+    by_id = {t.m_Uuid.AsString(): t for t in tracks}
+
+    def ends_of(t):
+        if t.GetClass() == "PCB_VIA":
+            return [t.GetPosition()]
+        return [t.GetStart(), t.GetEnd()]
+    todo, gone = list(hit), set()
+    while todo:
+        u = todo.pop()
+        if u in gone:
+            continue
+        gone.add(u)
+        t = by_id[u]
+        for p in ends_of(t):
+            for o in tracks:
+                ou = o.m_Uuid.AsString()
+                if ou not in gone and o.GetNetCode() == t.GetNetCode() and any(
+                        (p - e).EuclideanNorm() < 20000 for e in ends_of(o)):
+                    todo.append(ou)
+    for u in gone:
+        board.Remove(by_id[u])
+    pcbnew.SaveBoard(str(board_path), board)
+    return len(gone)
+
+
+def finish(board_path: pathlib.Path, rounds=6) -> None:
+    board = pcbnew.LoadBoard(str(board_path))
+    bb = board.GetBoardEdgesBoundingBox()
+    box = (pcbnew.ToMM(bb.GetLeft()), pcbnew.ToMM(bb.GetTop()), pcbnew.ToMM(bb.GetRight()), pcbnew.ToMM(bb.GetBottom()))
+    for k in range(rounds):
+        removed = legalize(board_path)
+        added = cleanup(board_path, box)
+        print(f"  legalize {k + 1}: removed {removed} router items, routed {added} connections", flush=True)
+        if removed == 0 and added == 0:
+            break
