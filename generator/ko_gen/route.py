@@ -323,7 +323,9 @@ def route(board_path: pathlib.Path, b, iters=15, workers=None) -> None:
     filler.Fill(board.Zones())
     pcbnew.SaveBoard(str(board_path), board)
     pcbnew.SaveBoard(str(board_path), board)
-    del board
+    del board, r, neg, paths                     # the steps below run in child processes: free the grid maps first
+    import gc
+    gc.collect()
     finish(board_path)
 
 
