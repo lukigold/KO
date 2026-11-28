@@ -93,6 +93,28 @@ class Copper:
         self.b.Add(v)
 
 
+def add_route(cu, board, net, segs, vias, hw, lock=False):
+    """Router result -> tracks and vias (page mm). A via within 0.7 mm of a via the net already has is not
+    drilled again: the tracks that end at it are extended to the existing via instead (hole-to-hole rule)."""
+    have = [(pcbnew.ToMM(t.GetPosition().x), pcbnew.ToMM(t.GetPosition().y)) for t in board.GetTracks()
+            if t.GetClass() == "PCB_VIA" and t.GetNetCode() == net.GetNetCode()]
+    moved = {}
+    for x, y in vias:
+        near = [h for h in have if math.hypot(h[0] - x, h[1] - y) < 0.7]
+        if near:
+            moved[(round(x, 4), round(y, 4))] = near[0]
+        else:
+            cu.via(net, x - OX, y - OY, lock=lock)
+            have.append((x, y))
+    for layer, pts in segs:
+        for p0, p1 in zip(pts, pts[1:]):
+            cu.track(net, KLAYER[layer], (p0[0] - OX, p0[1] - OY), (p1[0] - OX, p1[1] - OY), 2 * hw, lock=lock)
+        for p in (pts[0], pts[-1]):
+            q = moved.get((round(p[0], 4), round(p[1], 4)))
+            if q and q != tuple(p):
+                cu.track(net, KLAYER[layer], (p[0] - OX, p[1] - OY), (q[0] - OX, q[1] - OY), 2 * hw, lock=lock)
+
+
 def pad_xy(board, ref, num):
     fp = board.FindFootprintByReference(ref)
     p = next(p for p in fp.Pads() if p.GetNumber() == num)
@@ -286,7 +308,7 @@ def route(board_path: pathlib.Path, b, iters=15, workers=None) -> None:
         nets.append(net)
     print(f"  maze: {len(conns)} connections")
     board = pcbnew.LoadBoard(str(board_path))
-    r = maze.Router(board, box, KLAYER, clearance=0.22, hole_clearance=0.36)
+    r = maze.Router(board, box, KLAYER, clearance=0.22, hole_clearance=0.36, edge=0.36)
     neg = maze.Negotiator(r)
     paths = neg.run(conns, iters=iters, workers=workers or os.cpu_count(), max_nodes=4_000_000,
                     log=lambda s: print(s, flush=True))
@@ -311,11 +333,7 @@ def route(board_path: pathlib.Path, b, iters=15, workers=None) -> None:
         net = board.FindNet(nets[cid])
         segs, vias = r.simplify(paths[cid], code, hw)
         r.add(cid, code, segs, vias, hw, conns[cid][4], conns[cid][5])
-        for layer, pts in segs:
-            for p0, p1 in zip(pts, pts[1:]):
-                cu.track(net, KLAYER[layer], (p0[0] - OX, p0[1] - OY), (p1[0] - OX, p1[1] - OY), 2 * hw, lock=False)
-        for x, y in vias:
-            cu.via(net, x - OX, y - OY, lock=False)
+        add_route(cu, board, net, segs, vias, hw)
         done += 1
     print(f"  maze: {done} of {len(conns)} routed, {len(bad)} in conflict, "
           f"{sum(1 for c in range(len(conns)) if c not in paths)} not found")
@@ -333,7 +351,7 @@ def cleanup(board_path: pathlib.Path, box) -> int:
     """Connections the negotiation left open, routed one after another on the finished board."""
     items = drc_unconnected(board_path)
     board = pcbnew.LoadBoard(str(board_path))
-    r = maze.Router(board, box, KLAYER, clearance=0.22, hole_clearance=0.36)
+    r = maze.Router(board, box, KLAYER, clearance=0.22, hole_clearance=0.36, edge=0.36)
     cu = Copper(board)
     n = 0
     for k, it in enumerate(items):
@@ -348,11 +366,7 @@ def cleanup(board_path: pathlib.Path, box) -> int:
             continue
         segs, vias = r.simplify(path, ni.GetNetCode(), hw)
         r.add(100000 + k, ni.GetNetCode(), segs, vias, hw, VIA[0] / 2, VIA[1])
-        for layer, pts in segs:
-            for p0, p1 in zip(pts, pts[1:]):
-                cu.track(ni, KLAYER[layer], (p0[0] - OX, p0[1] - OY), (p1[0] - OX, p1[1] - OY), 2 * hw, lock=False)
-        for x, y in vias:
-            cu.via(ni, x - OX, y - OY, lock=False)
+        add_route(cu, board, ni, segs, vias, hw)
         n += 1
     pcbnew.ZONE_FILLER(board).Fill(board.Zones())
     pcbnew.SaveBoard(str(board_path), board)
