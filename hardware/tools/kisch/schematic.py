@@ -1164,7 +1164,8 @@ class _SheetWriter:
                                effects(justify=f"{just} bottom"), ["uuid", Str(self.u("lbl", tag))]])
 
     def power(self, x, y, net, rot, tag):
-        self.marks.append((x - 2.0, y - 6.0, 4.0, 12.0))
+        self.marks.append({0: (x - 2.0, y - 6.0, 4.0, 5.0), 180: (x - 2.0, y + 1.0, 4.0, 5.0),
+                           90: (x - 6.0, y - 2.0, 5.0, 4.0), 270: (x + 1.0, y - 2.0, 5.0, 4.0)}[rot])
         self.pwr += 1
         ref = f"#PWR0{self.page}{self.pwr:02d}"
         lib_id = f"{self.d.custom_lib}:PWR_{net}"

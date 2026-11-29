@@ -8098,47 +8098,25 @@
 	)
 	(wire
 		(pts
-			(xy 226.06 107.95)
-			(xy 228.6 107.95)
+			(xy 254 107.95)
+			(xy 254 153.67)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "fa7f34a2-c950-58a8-82ff-d760679ce119")
-	)
-	(label "MUXA_ILIM"
-		(at 228.6 107.95 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "b73da9e6-d83a-51c0-ab50-e00dade92b57")
+		(uuid "453588c5-8466-5bca-9514-781ddc62492c")
 	)
 	(wire
 		(pts
-			(xy 254 153.67)
-			(xy 254 151.13)
+			(xy 226.06 107.95)
+			(xy 254 107.95)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "1f11c2c3-7a03-54ad-b744-6ce8d46537f1")
-	)
-	(label "MUXA_ILIM"
-		(at 254 151.13 90)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "ee3be756-5f7b-5410-a2a3-aa2d6adc0518")
+		(uuid "a6904c83-25c4-5e52-b2cb-68b21d8736b6")
 	)
 	(wire
 		(pts
@@ -8341,29 +8319,7 @@
 	)
 	(wire
 		(pts
-			(xy 205.74 105.41)
-			(xy 203.2 105.41)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "0227cb24-56a1-5df2-b373-8a27acdc6ddb")
-	)
-	(label "MUXA_PR1"
-		(at 203.2 105.41 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "e5322abf-bd66-5cc6-bf35-72c898f72105")
-	)
-	(wire
-		(pts
-			(xy 185.42 152.4)
+			(xy 185.42 106.68)
 			(xy 185.42 153.67)
 		)
 		(stroke
@@ -8374,8 +8330,8 @@
 	)
 	(wire
 		(pts
-			(xy 182.88 152.4)
-			(xy 185.42 152.4)
+			(xy 185.42 106.68)
+			(xy 205.74 106.68)
 		)
 		(stroke
 			(width 0)
@@ -8385,8 +8341,8 @@
 	)
 	(wire
 		(pts
-			(xy 182.88 152.4)
-			(xy 182.88 161.29)
+			(xy 205.74 105.41)
+			(xy 205.74 106.68)
 		)
 		(stroke
 			(width 0)
@@ -8397,7 +8353,7 @@
 	(wire
 		(pts
 			(xy 175.26 161.29)
-			(xy 182.88 161.29)
+			(xy 175.26 162.56)
 		)
 		(stroke
 			(width 0)
@@ -8407,30 +8363,47 @@
 	)
 	(wire
 		(pts
-			(xy 226.06 105.41)
-			(xy 228.6 105.41)
+			(xy 175.26 162.56)
+			(xy 182.88 162.56)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "134f8771-7861-5532-a018-f591d86434e7")
-	)
-	(label "USB_SEL"
-		(at 228.6 105.41 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "b93073ed-eb5e-596f-a2c5-b8dbf07fe96a")
+		(uuid "8eec9e26-3d20-587a-aeef-9404f3911893")
 	)
 	(wire
 		(pts
+			(xy 182.88 153.67)
+			(xy 182.88 162.56)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "656447b1-2387-5a1e-94f4-139ec6c8f605")
+	)
+	(wire
+		(pts
+			(xy 182.88 153.67)
+			(xy 185.42 153.67)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "41c1eca0-5e35-5dd3-bbd8-557d60797dc5")
+	)
+	(junction
+		(at 185.42 153.67)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "a4d30128-09f8-5bc5-9f37-ae0da62a06b1")
+	)
+	(wire
+		(pts
+			(xy 317.5 115.57)
 			(xy 320.04 115.57)
-			(xy 332.74 115.57)
 		)
 		(stroke
 			(width 0)
@@ -8441,13 +8414,63 @@
 	(wire
 		(pts
 			(xy 320.04 115.57)
-			(xy 320.04 156.21)
+			(xy 332.74 115.57)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
 		(uuid "6f79c5e3-9193-5f97-8d93-f8c2b813dea4")
+	)
+	(wire
+		(pts
+			(xy 317.5 106.68)
+			(xy 317.5 115.57)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "34021dfa-5048-5eea-a238-e34883f618f2")
+	)
+	(wire
+		(pts
+			(xy 226.06 106.68)
+			(xy 317.5 106.68)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7542cc47-1886-5669-a053-984003eea881")
+	)
+	(wire
+		(pts
+			(xy 226.06 105.41)
+			(xy 226.06 106.68)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f5fc80e9-ba10-5404-b7c8-4699cbe5ce74")
+	)
+	(wire
+		(pts
+			(xy 320.04 115.57)
+			(xy 320.04 156.21)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "430099f3-c4ad-5cfa-8518-e36c00345623")
+	)
+	(junction
+		(at 320.04 115.57)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "46e995b2-7026-5f57-9ea0-ed6e9a63de6a")
 	)
 	(wire
 		(pts
@@ -8572,7 +8595,7 @@
 	)
 	(wire
 		(pts
-			(xy 317.5 110.49)
+			(xy 331.47 110.49)
 			(xy 332.74 110.49)
 		)
 		(stroke
@@ -8583,8 +8606,8 @@
 	)
 	(wire
 		(pts
-			(xy 317.5 90.17)
-			(xy 317.5 110.49)
+			(xy 331.47 90.17)
+			(xy 331.47 110.49)
 		)
 		(stroke
 			(width 0)
@@ -8595,7 +8618,7 @@
 	(wire
 		(pts
 			(xy 113.03 90.17)
-			(xy 317.5 90.17)
+			(xy 331.47 90.17)
 		)
 		(stroke
 			(width 0)
@@ -8700,7 +8723,7 @@
 	)
 	(wire
 		(pts
-			(xy 113.03 66.04)
+			(xy 113.03 74.93)
 			(xy 113.03 81.28)
 		)
 		(stroke
@@ -8711,8 +8734,8 @@
 	)
 	(wire
 		(pts
-			(xy 101.6 66.04)
-			(xy 113.03 66.04)
+			(xy 101.6 74.93)
+			(xy 113.03 74.93)
 		)
 		(stroke
 			(width 0)
@@ -8722,7 +8745,7 @@
 	)
 	(wire
 		(pts
-			(xy 101.6 66.04)
+			(xy 101.6 74.93)
 			(xy 101.6 81.28)
 		)
 		(stroke
@@ -8733,7 +8756,7 @@
 	)
 	(wire
 		(pts
-			(xy 290.83 113.03)
+			(xy 284.48 113.03)
 			(xy 332.74 113.03)
 		)
 		(stroke
@@ -8744,8 +8767,8 @@
 	)
 	(wire
 		(pts
-			(xy 290.83 81.28)
-			(xy 290.83 113.03)
+			(xy 284.48 81.28)
+			(xy 284.48 113.03)
 		)
 		(stroke
 			(width 0)
@@ -8756,7 +8779,7 @@
 	(wire
 		(pts
 			(xy 113.03 81.28)
-			(xy 290.83 81.28)
+			(xy 284.48 81.28)
 		)
 		(stroke
 			(width 0)
@@ -8781,6 +8804,17 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "e1b2ff86-014f-5c33-b961-7da66daf52c1")
+	)
+	(label "MUXA_ILIM"
+		(at 227.33 107.95 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "cd25b644-ecb3-5c57-b652-12a2f0db1e03")
 	)
 	(label "MUXA_SS"
 		(at 227.33 110.49 0)
@@ -8816,7 +8850,7 @@
 		(uuid "7d805397-10b9-5060-8a04-62f7b89db46a")
 	)
 	(label "MUXA_PR1"
-		(at 176.53 161.29 0)
+		(at 186.69 106.68 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -8827,7 +8861,7 @@
 		(uuid "de28c481-0bc3-5308-abf0-85c70bcce5c1")
 	)
 	(label "USB_SEL"
-		(at 321.31 115.57 0)
+		(at 227.33 106.68 0)
 		(fields_autoplaced yes)
 		(effects
 			(font

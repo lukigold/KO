@@ -4805,47 +4805,36 @@
 	)
 	(wire
 		(pts
-			(xy 99.06 102.87)
-			(xy 99.06 105.41)
+			(xy 173.99 50.8)
+			(xy 175.26 50.8)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "3d47d346-11d3-56da-b958-597c98eca1a8")
-	)
-	(label "UG_DOUT"
-		(at 99.06 105.41 270)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "1520e35a-9b3b-590e-bad5-f3e6fe1ce31c")
+		(uuid "0cd9e260-e2e3-5281-8921-1d427b604eee")
 	)
 	(wire
 		(pts
-			(xy 175.26 50.8)
-			(xy 172.72 50.8)
+			(xy 173.99 50.8)
+			(xy 173.99 102.87)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "0230fafa-8391-5538-a309-da2013ffaf1d")
+		(uuid "d3753906-a174-5b40-81c5-4f891f015a70")
 	)
-	(label "UG_DOUT"
-		(at 172.72 50.8 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
+	(wire
+		(pts
+			(xy 99.06 102.87)
+			(xy 173.99 102.87)
 		)
-		(uuid "3672cfe6-cf77-5bf3-b744-c1af194540eb")
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9957a17e-7093-5ffc-9256-74000436be56")
 	)
 	(label "UG_BUF"
 		(at 100.33 93.98 0)
@@ -4857,6 +4846,17 @@
 			(justify left bottom)
 		)
 		(uuid "a1a97699-fb0c-5b10-81ec-39e89f14a7ef")
+	)
+	(label "UG_DOUT"
+		(at 100.33 102.87 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "548afef4-8aee-5f42-8f49-eb57e762bee9")
 	)
 	(embedded_fonts no)
 )

@@ -5623,69 +5623,119 @@
 	)
 	(wire
 		(pts
-			(xy 33.02 58.42)
-			(xy 30.48 58.42)
+			(xy 100.33 58.42)
+			(xy 101.6 58.42)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "b58ac5e0-3e94-5450-8c90-d58b14b7b124")
+		(uuid "e18b29ff-efd5-579f-a933-6a1bd1c960a5")
 	)
-	(label "COL_SCK"
-		(at 30.48 58.42 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
+	(wire
+		(pts
+			(xy 100.33 38.1)
+			(xy 100.33 58.42)
 		)
-		(uuid "4ce12a99-4f06-5e39-9a8c-4ac622661f69")
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1e4651dc-e960-53d7-b967-18b411a941b6")
+	)
+	(wire
+		(pts
+			(xy 31.75 38.1)
+			(xy 100.33 38.1)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1d850af6-924e-5172-bbb5-f393e06f7475")
+	)
+	(wire
+		(pts
+			(xy 31.75 38.1)
+			(xy 31.75 57.15)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d5699608-eacd-5a6f-8908-a5391f289e68")
+	)
+	(wire
+		(pts
+			(xy 31.75 57.15)
+			(xy 31.75 58.42)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "020aa813-343a-516c-845b-379462e0671f")
+	)
+	(wire
+		(pts
+			(xy 31.75 58.42)
+			(xy 33.02 58.42)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f9ff6499-f8c7-5172-ba72-fe39f0709cc5")
 	)
 	(wire
 		(pts
 			(xy 27.94 123.19)
-			(xy 27.94 125.73)
+			(xy 27.94 124.46)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "7cd07f96-1782-5f5d-8534-5f59760ac630")
-	)
-	(label "COL_SCK"
-		(at 27.94 125.73 270)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "2f988703-426e-5f68-8536-0e63c9310ebb")
+		(uuid "d6cdbd38-16f9-5c50-8940-2283344b73e9")
 	)
 	(wire
 		(pts
-			(xy 101.6 58.42)
-			(xy 99.06 58.42)
+			(xy 17.78 124.46)
+			(xy 27.94 124.46)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "d99ed532-5111-519b-acce-f3e4a22128ec")
+		(uuid "47700292-8da8-517d-bf44-e7b8de3958bc")
 	)
-	(label "COL_SCK"
-		(at 99.06 58.42 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
+	(wire
+		(pts
+			(xy 17.78 57.15)
+			(xy 17.78 124.46)
 		)
-		(uuid "81194f84-4694-5c39-8e65-66ba764a871b")
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "44d67672-30c1-5158-8d08-b2268dae16ce")
+	)
+	(wire
+		(pts
+			(xy 17.78 57.15)
+			(xy 31.75 57.15)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "37974a73-3074-5854-93dd-4a6e731384d0")
+	)
+	(junction
+		(at 31.75 57.15)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "e14594eb-c683-5723-87b6-5cd6055dd207")
 	)
 	(label "COL_SER1"
 		(at 54.61 76.2 0)
@@ -5708,6 +5758,17 @@
 			(justify left bottom)
 		)
 		(uuid "f122d0f2-0160-5e3c-beae-8c1affdc3f14")
+	)
+	(label "COL_SCK"
+		(at 33.02 38.1 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "d07125e8-ae50-56ed-9463-0e10e24a03b6")
 	)
 	(embedded_fonts no)
 )

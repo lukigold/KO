@@ -52,6 +52,27 @@ def pinxy(sheet, ref, num):
     return (round(x + dx, 4), round(y + dy, 4))
 
 
+def draw_rails_sheet(s):
+    """Power rails in four framed blocks, in the order the power flows: SYS -> 3.0 V LDO (with the power switch
+    pads) and SYS -> 5 V boost on top; VBUS / VBOOST -> 5 V mux -> V5 -> LED rail switch -> LED_5V below. Every
+    passive sits next to the pin it serves; the wires inside the sheet come from the schematic router."""
+    s.paper = "A3"
+    s.autowire = True
+    s.boxes += [(25.4, 40.64, 200.66, 137.16, "1  3.0 V LDO TPS7A0230  -  on/off by the power switch pads J103"),
+                (208.28, 40.64, 401.32, 137.16, "2  5 V boost TPS61023  -  from the battery (SYS), enabled by the MCU"),
+                (25.4, 144.78, 200.66, 238.76, "3  5 V mux TPS2116  -  VBUS while USB is present, else the boost"),
+                (208.28, 144.78, 401.32, 238.76, "4  LED rail switch AP22653  -  1.7 A limit, 0 uA when off")]
+    s.fixed.update({
+        "J103": (60.96, 91.44, 180), "R107": (83.82, 99.06, 0), "U103": (124.46, 86.36, 0),
+        "C110": (101.6, 73.66, 0), "C111": (147.32, 96.52, 0),
+        "U104": (304.8, 86.36, 0), "L102": (302.26, 66.04, 90), "C112": (271.78, 76.2, 0), "R110": (276.86, 101.6, 0),
+        "R108": (332.74, 99.06, 0), "R109": (342.9, 111.76, 0), "C113": (358.14, 78.74, 0), "C114": (368.3, 78.74, 0),
+        "U105": (124.46, 187.96, 0), "R111": (93.98, 203.2, 0), "R112": (104.14, 215.9, 0),
+        "C115": (83.82, 177.8, 0), "C116": (152.4, 198.12, 0),
+        "U106": (304.8, 187.96, 0), "R113": (330.2, 208.28, 0), "R114": (281.94, 203.2, 0), "R115": (342.9, 200.66, 0),
+        "C117": (271.78, 177.8, 0), "C118": (350.52, 180.34, 0), "#FLG101": (38.1, 228.6, 0)})
+
+
 def draw_usb_sheet(s):
     """USB sheet in four framed blocks, left to right in signal order: port A (receptacle, ESD, CC Rd),
     port B (arrives from the switch board: CC Rd and VBUS_B capacitor here), the VBUS mux, the data switch.
@@ -392,6 +413,8 @@ R(s, "R115", "10k", "R_10k_0402", "LED_FAULT", "3V0")
 C(s, "C117", "100n", "C_100n_0402_16V", "V5")
 C(s, "C118", "10u", "C_10u_0603_10V", "LED_5V")
 s.add("#FLG101", "power:PWR_FLAG", "PWR_FLAG", {"1": "GND"}, in_bom=False)
+
+draw_rails_sheet(s)
 
 # --------------------------------------------------------------------------- sheet: MCU and radio
 
