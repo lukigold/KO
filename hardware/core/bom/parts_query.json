@@ -220,9 +220,14 @@
   "package": "0402",
   "value": 36000
  },
- "R_22k_0402": {
+ "R_200k_0402": {
   "kind": "resistor",
   "package": "0402",
-  "value": 22000
+  "value": 200000
+ },
+ "R_47k_0402": {
+  "kind": "resistor",
+  "package": "0402",
+  "value": 47000
  }
 }

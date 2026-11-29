@@ -282,7 +282,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "kosw:WS2812B-2020"
+		(symbol "kosw:SK6812-EC20"
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
@@ -294,7 +294,7 @@
 					)
 				)
 			)
-			(property "Value" "WS2812B-2020"
+			(property "Value" "SK6812-EC20"
 				(at 0 -8.89 0)
 				(effects
 					(font
@@ -320,7 +320,7 @@
 					(hide yes)
 				)
 			)
-			(property "Description" "Addressable RGB LED 2 x 2 mm (Worldsemi WS2812B-2020-V6)"
+			(property "Description" "Addressable RGB LED 2 x 2 mm (OPSCO SK6812-EC20)"
 				(at 0 0 0)
 				(effects
 					(font
@@ -329,7 +329,7 @@
 					(hide yes)
 				)
 			)
-			(symbol "WS2812B-2020_0_1"
+			(symbol "SK6812-EC20_0_1"
 				(rectangle
 					(start -7.62 7.62)
 					(end 7.62 -7.62)
@@ -342,7 +342,7 @@
 					)
 				)
 			)
-			(symbol "WS2812B-2020_1_1"
+			(symbol "SK6812-EC20_1_1"
 				(pin input line
 					(at -10.16 0 0)
 					(length 2.54)
@@ -353,7 +353,7 @@
 							)
 						)
 					)
-					(number "3"
+					(number "4"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -371,7 +371,7 @@
 							)
 						)
 					)
-					(number "1"
+					(number "2"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -389,7 +389,7 @@
 							)
 						)
 					)
-					(number "4"
+					(number "1"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -407,7 +407,7 @@
 							)
 						)
 					)
-					(number "2"
+					(number "3"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -525,7 +525,7 @@
 			(embedded_fonts no)
 		)
 	)
-	(text "Addressable RGB LEDs in data-chain order (D-58), read like text: DOUT of each LED drives DIN of the next. Per key an SK6812MINI-E (reverse mount), underglow WS2812B-2020 (facing down).\nEach LED has its 100 nF beside it (C3nn / C5nn); D3nn is the LED of key SWnn, D5nn are the underglow LEDs."
+	(text "Addressable RGB LEDs in data-chain order (D-58), read like text: DOUT of each LED drives DIN of the next. Per key an SK6812MINI-E (reverse mount), underglow SK6812-EC20 (facing down).\nEach LED has its 100 nF beside it (C3nn / C5nn); D3nn is the LED of key SWnn, D5nn are the underglow LEDs."
 		(exclude_from_sim no)
 		(at 20.32 15.24 0)
 		(effects
@@ -537,7 +537,7 @@
 		(uuid "eb20f027-c01c-50a0-b769-b783fb2e6c20")
 	)
 	(symbol
-		(lib_id "kosw:WS2812B-2020")
+		(lib_id "kosw:SK6812-EC20")
 		(at 40.64 50.8 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -554,7 +554,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "WS2812B-2020"
+		(property "Value" "SK6812-EC20"
 			(at 31.75 46.99 0)
 			(effects
 				(font
@@ -563,7 +563,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "ko-switch:LED_WS2812B-2020"
+		(property "Footprint" "ko-switch:LED_SK6812-EC20"
 			(at 40.64 50.8 0)
 			(effects
 				(font
@@ -590,7 +590,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C52917434"
+		(property "LCSC" "C2909058"
 			(at 40.64 50.8 0)
 			(effects
 				(font
@@ -599,7 +599,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "WS2812B-2020-V6"
+		(property "MPN" "SK6812-EC20"
 			(at 40.64 50.8 0)
 			(effects
 				(font
@@ -607,18 +607,18 @@
 				)
 				(hide yes)
 			)
-		)
-		(pin "3"
-			(uuid "63536d5d-1e08-57c2-933b-375774d205f0")
-		)
-		(pin "1"
-			(uuid "8e639248-dae4-536e-8e53-70f395d627e3")
 		)
 		(pin "4"
 			(uuid "6647879e-d46f-5d5b-b14e-903223304afc")
 		)
 		(pin "2"
 			(uuid "fc1aec13-68e3-5b8b-b127-2b85aff7290c")
+		)
+		(pin "1"
+			(uuid "8e639248-dae4-536e-8e53-70f395d627e3")
+		)
+		(pin "3"
+			(uuid "63536d5d-1e08-57c2-933b-375774d205f0")
 		)
 		(instances
 			(project "ko-65-iso-ch"
@@ -638,7 +638,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "dbd08e8a-e4d6-5b26-87ff-64a4ba445a02")
+		(uuid "0f1d4341-699a-570d-a1ae-2173ea5d7f37")
 	)
 	(symbol
 		(lib_id "kosw:PWR_LED_5V")
@@ -648,7 +648,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "aef118d3-bc7b-5f76-8ecf-071a0b6205f1")
+		(uuid "01be10b0-a689-5ebf-8d8a-40f0c7b7c3b0")
 		(property "Reference" "#PWR0701"
 			(at 40.64 38.1 0)
 			(effects
@@ -694,7 +694,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "92e03dc2-8053-51f6-beca-fe4591996928")
+			(uuid "47886be7-d15c-537f-a060-853ca24399b9")
 		)
 		(instances
 			(project "ko-65-iso-ch"
@@ -714,7 +714,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "96ced9c9-957e-5310-9f7c-9bb49188912b")
+		(uuid "69b0ed47-d12e-5814-988c-60b594c41519")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -724,7 +724,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "b0adfee4-ddd1-5c60-b652-e2287b4f241e")
+		(uuid "4fff67e2-7244-51ce-8005-dc4af14bb9c6")
 		(property "Reference" "#PWR0702"
 			(at 40.64 63.5 0)
 			(effects
@@ -770,7 +770,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "f546f6a6-3ebd-54cc-930d-f832bf1537a8")
+			(uuid "466e5038-39f3-534e-a0f9-1b58f0f3cb8e")
 		)
 		(instances
 			(project "ko-65-iso-ch"
@@ -1021,7 +1021,7 @@
 		)
 	)
 	(symbol
-		(lib_id "kosw:WS2812B-2020")
+		(lib_id "kosw:SK6812-EC20")
 		(at 86.36 50.8 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -1038,7 +1038,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "WS2812B-2020"
+		(property "Value" "SK6812-EC20"
 			(at 77.47 46.99 0)
 			(effects
 				(font
@@ -1047,7 +1047,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "ko-switch:LED_WS2812B-2020"
+		(property "Footprint" "ko-switch:LED_SK6812-EC20"
 			(at 86.36 50.8 0)
 			(effects
 				(font
@@ -1074,7 +1074,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C52917434"
+		(property "LCSC" "C2909058"
 			(at 86.36 50.8 0)
 			(effects
 				(font
@@ -1083,7 +1083,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "WS2812B-2020-V6"
+		(property "MPN" "SK6812-EC20"
 			(at 86.36 50.8 0)
 			(effects
 				(font
@@ -1091,18 +1091,18 @@
 				)
 				(hide yes)
 			)
-		)
-		(pin "3"
-			(uuid "67041a74-fd0f-5ab2-85a2-3d661cb9ba05")
-		)
-		(pin "1"
-			(uuid "ef58697a-ff8e-5639-8723-2395e8c27ad3")
 		)
 		(pin "4"
 			(uuid "90dbb3dc-8a08-543a-8dda-81ec3b05e083")
 		)
 		(pin "2"
 			(uuid "36f2943b-9da3-5af1-82ce-967f4239a5ad")
+		)
+		(pin "1"
+			(uuid "ef58697a-ff8e-5639-8723-2395e8c27ad3")
+		)
+		(pin "3"
+			(uuid "67041a74-fd0f-5ab2-85a2-3d661cb9ba05")
 		)
 		(instances
 			(project "ko-65-iso-ch"
@@ -1122,7 +1122,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "eaf9bce9-c465-55ab-bd65-8dbd48480ea3")
+		(uuid "590ca743-2fd3-5b6a-8539-70692a1fdd4d")
 	)
 	(symbol
 		(lib_id "kosw:PWR_LED_5V")
@@ -1132,7 +1132,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "e6825f0f-c9a1-58cb-ba23-857e8ad36461")
+		(uuid "8b4df880-4516-5855-b0ec-c8be50e441e3")
 		(property "Reference" "#PWR0705"
 			(at 86.36 38.1 0)
 			(effects
@@ -1178,7 +1178,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "72f6e2ce-7fbf-5597-96ec-06cfe5ea4384")
+			(uuid "bf207439-5ad6-525a-ac8b-4eece50b6e1e")
 		)
 		(instances
 			(project "ko-65-iso-ch"
@@ -1198,7 +1198,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "a8a6bd55-5fbd-58be-989d-864118eabb7a")
+		(uuid "b25b2ee4-33bf-5f33-adca-0e9457626e10")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -1208,7 +1208,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "c2c1baa9-ecea-58a8-a280-0a6b301d7146")
+		(uuid "fcef4778-7954-5bee-ac55-f5fff57fb19c")
 		(property "Reference" "#PWR0706"
 			(at 86.36 63.5 0)
 			(effects
@@ -1254,7 +1254,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "a7435bf3-8085-5535-a669-739ca17f999c")
+			(uuid "758d8823-106e-5172-9ba7-b64366971767")
 		)
 		(instances
 			(project "ko-65-iso-ch"
@@ -1505,7 +1505,7 @@
 		)
 	)
 	(symbol
-		(lib_id "kosw:WS2812B-2020")
+		(lib_id "kosw:SK6812-EC20")
 		(at 132.08 50.8 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -1522,7 +1522,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "WS2812B-2020"
+		(property "Value" "SK6812-EC20"
 			(at 123.19 46.99 0)
 			(effects
 				(font
@@ -1531,7 +1531,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "ko-switch:LED_WS2812B-2020"
+		(property "Footprint" "ko-switch:LED_SK6812-EC20"
 			(at 132.08 50.8 0)
 			(effects
 				(font
@@ -1558,7 +1558,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C52917434"
+		(property "LCSC" "C2909058"
 			(at 132.08 50.8 0)
 			(effects
 				(font
@@ -1567,7 +1567,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "WS2812B-2020-V6"
+		(property "MPN" "SK6812-EC20"
 			(at 132.08 50.8 0)
 			(effects
 				(font
@@ -1575,18 +1575,18 @@
 				)
 				(hide yes)
 			)
-		)
-		(pin "3"
-			(uuid "50da5974-6c67-5a75-adfe-794c30211948")
-		)
-		(pin "1"
-			(uuid "1737f0d1-dd37-50fd-93d3-02ce75834016")
 		)
 		(pin "4"
 			(uuid "2a3e8c18-4c66-56f6-9662-19e0ec95f0c4")
 		)
 		(pin "2"
 			(uuid "406d6344-2e6b-5b54-bb04-de7110f91edf")
+		)
+		(pin "1"
+			(uuid "1737f0d1-dd37-50fd-93d3-02ce75834016")
+		)
+		(pin "3"
+			(uuid "50da5974-6c67-5a75-adfe-794c30211948")
 		)
 		(instances
 			(project "ko-65-iso-ch"
@@ -1606,7 +1606,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "c342c3d3-ee92-51ee-b8c6-90a3ddcdc04f")
+		(uuid "8fdcfce4-4c88-542a-b98b-5e7c1a176f08")
 	)
 	(symbol
 		(lib_id "kosw:PWR_LED_5V")
@@ -1616,7 +1616,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "332a63a5-4091-513c-9108-0b606b1a420b")
+		(uuid "a25b5340-7bd5-5c97-8073-95abe42dad0d")
 		(property "Reference" "#PWR0709"
 			(at 132.08 38.1 0)
 			(effects
@@ -1662,7 +1662,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "74b01d8d-e14d-5aa7-a532-939ff6c2d19f")
+			(uuid "682643c4-171c-584c-876c-111ebe9e3af7")
 		)
 		(instances
 			(project "ko-65-iso-ch"
@@ -1682,7 +1682,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "b369ade1-bcb4-5c81-afc2-a297688d1939")
+		(uuid "8d4874dd-3f6b-5fd9-86e5-a0aadd46ae69")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -1692,7 +1692,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "033fe1f8-71a3-5763-87fa-6406ff3b143a")
+		(uuid "9432a780-9356-5193-a596-d87c34643669")
 		(property "Reference" "#PWR0710"
 			(at 132.08 63.5 0)
 			(effects
@@ -1738,7 +1738,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "4c08fd76-b432-50b7-a951-d924eb712a58")
+			(uuid "47a73ed4-c82a-5ea6-8c7a-d05a8fcd5ef2")
 		)
 		(instances
 			(project "ko-65-iso-ch"
@@ -1989,7 +1989,7 @@
 		)
 	)
 	(symbol
-		(lib_id "kosw:WS2812B-2020")
+		(lib_id "kosw:SK6812-EC20")
 		(at 177.8 50.8 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -2006,7 +2006,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "WS2812B-2020"
+		(property "Value" "SK6812-EC20"
 			(at 168.91 46.99 0)
 			(effects
 				(font
@@ -2015,7 +2015,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "ko-switch:LED_WS2812B-2020"
+		(property "Footprint" "ko-switch:LED_SK6812-EC20"
 			(at 177.8 50.8 0)
 			(effects
 				(font
@@ -2042,7 +2042,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C52917434"
+		(property "LCSC" "C2909058"
 			(at 177.8 50.8 0)
 			(effects
 				(font
@@ -2051,7 +2051,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "WS2812B-2020-V6"
+		(property "MPN" "SK6812-EC20"
 			(at 177.8 50.8 0)
 			(effects
 				(font
@@ -2059,18 +2059,18 @@
 				)
 				(hide yes)
 			)
-		)
-		(pin "3"
-			(uuid "898729a2-9f17-5739-bd7d-ca1ed87d274b")
-		)
-		(pin "1"
-			(uuid "713bded6-e3d8-5b3d-9316-4c9816117d3f")
 		)
 		(pin "4"
 			(uuid "e4b66a0e-681a-5ff6-9682-99147782b73c")
 		)
 		(pin "2"
 			(uuid "70b139b3-9640-5eb6-9912-d836d5e332a4")
+		)
+		(pin "1"
+			(uuid "713bded6-e3d8-5b3d-9316-4c9816117d3f")
+		)
+		(pin "3"
+			(uuid "898729a2-9f17-5739-bd7d-ca1ed87d274b")
 		)
 		(instances
 			(project "ko-65-iso-ch"
@@ -2090,7 +2090,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "368d44ee-a2b8-5104-9cb5-73f2aaa30fa7")
+		(uuid "e2e81729-0be4-5cc7-b125-b0e6d1352500")
 	)
 	(symbol
 		(lib_id "kosw:PWR_LED_5V")
@@ -2100,7 +2100,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "7a6df9ad-5cb8-5374-aaa8-11a26e2c9bed")
+		(uuid "60e9a718-7ba3-5237-b913-9dd6b8aa8692")
 		(property "Reference" "#PWR0713"
 			(at 177.8 38.1 0)
 			(effects
@@ -2146,7 +2146,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "81bef073-5328-56d4-9e6a-c93296b98f57")
+			(uuid "3d325608-7f4f-5512-ac47-00bd331bc4bd")
 		)
 		(instances
 			(project "ko-65-iso-ch"
@@ -2166,7 +2166,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "a47eed87-3ee7-510c-bd46-5051f650477f")
+		(uuid "a23333dd-90a8-508a-b09d-bb73dc917f15")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -2176,7 +2176,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "d75fccdf-c00a-5264-a6e1-bf9b63708b01")
+		(uuid "32f46fb7-46bf-5810-8b44-6335fc0fef69")
 		(property "Reference" "#PWR0714"
 			(at 177.8 63.5 0)
 			(effects
@@ -2222,7 +2222,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "84650c1e-e149-5472-a31a-389aa8076c51")
+			(uuid "554b078d-e022-5c39-9a5f-e29e0e319aae")
 		)
 		(instances
 			(project "ko-65-iso-ch"
@@ -2473,7 +2473,7 @@
 		)
 	)
 	(symbol
-		(lib_id "kosw:WS2812B-2020")
+		(lib_id "kosw:SK6812-EC20")
 		(at 223.52 50.8 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -2490,7 +2490,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "WS2812B-2020"
+		(property "Value" "SK6812-EC20"
 			(at 214.63 46.99 0)
 			(effects
 				(font
@@ -2499,7 +2499,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "ko-switch:LED_WS2812B-2020"
+		(property "Footprint" "ko-switch:LED_SK6812-EC20"
 			(at 223.52 50.8 0)
 			(effects
 				(font
@@ -2526,7 +2526,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C52917434"
+		(property "LCSC" "C2909058"
 			(at 223.52 50.8 0)
 			(effects
 				(font
@@ -2535,7 +2535,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "WS2812B-2020-V6"
+		(property "MPN" "SK6812-EC20"
 			(at 223.52 50.8 0)
 			(effects
 				(font
@@ -2543,18 +2543,18 @@
 				)
 				(hide yes)
 			)
-		)
-		(pin "3"
-			(uuid "f2fda070-3c98-52fc-b212-29f5df9568aa")
-		)
-		(pin "1"
-			(uuid "89ab5b4c-f589-51c8-90e6-cee9116140f7")
 		)
 		(pin "4"
 			(uuid "d26c5545-d2ab-5349-a2dc-233077d0113b")
 		)
 		(pin "2"
 			(uuid "8355a990-0228-5cb0-bd47-b5d382005ed2")
+		)
+		(pin "1"
+			(uuid "89ab5b4c-f589-51c8-90e6-cee9116140f7")
+		)
+		(pin "3"
+			(uuid "f2fda070-3c98-52fc-b212-29f5df9568aa")
 		)
 		(instances
 			(project "ko-65-iso-ch"
@@ -2574,7 +2574,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "5863eb0a-d93e-55e6-a4ba-0b34156e4544")
+		(uuid "2761bed5-a437-58f8-9235-c03e03a7a052")
 	)
 	(symbol
 		(lib_id "kosw:PWR_LED_5V")
@@ -2584,7 +2584,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "e31eba9b-d9c4-5772-a387-efb3a1f58aa1")
+		(uuid "914e06b0-917a-525e-af77-11e447926b1f")
 		(property "Reference" "#PWR0717"
 			(at 223.52 38.1 0)
 			(effects
@@ -2630,7 +2630,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "204d31ae-d272-551f-a130-fdc07c9874c0")
+			(uuid "e513754a-121e-5301-8344-1ad940665ba3")
 		)
 		(instances
 			(project "ko-65-iso-ch"
@@ -2650,7 +2650,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "6885b6cf-753c-53d8-862f-57751dd24c59")
+		(uuid "f39ba236-776a-556f-b16c-17ad7a7d1a82")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -2660,7 +2660,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "a8d87434-e065-50b3-ad9f-b5d9596b9d1b")
+		(uuid "ffc88872-b212-55a4-aaf2-c186a6e8bbf7")
 		(property "Reference" "#PWR0718"
 			(at 223.52 63.5 0)
 			(effects
@@ -2706,7 +2706,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "37739274-a53a-5975-b608-92093942506f")
+			(uuid "295342fe-31fa-56fe-bfce-743fa8993a12")
 		)
 		(instances
 			(project "ko-65-iso-ch"
@@ -2957,7 +2957,7 @@
 		)
 	)
 	(symbol
-		(lib_id "kosw:WS2812B-2020")
+		(lib_id "kosw:SK6812-EC20")
 		(at 269.24 50.8 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -2974,7 +2974,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "WS2812B-2020"
+		(property "Value" "SK6812-EC20"
 			(at 260.35 46.99 0)
 			(effects
 				(font
@@ -2983,7 +2983,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "ko-switch:LED_WS2812B-2020"
+		(property "Footprint" "ko-switch:LED_SK6812-EC20"
 			(at 269.24 50.8 0)
 			(effects
 				(font
@@ -3010,7 +3010,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C52917434"
+		(property "LCSC" "C2909058"
 			(at 269.24 50.8 0)
 			(effects
 				(font
@@ -3019,7 +3019,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "WS2812B-2020-V6"
+		(property "MPN" "SK6812-EC20"
 			(at 269.24 50.8 0)
 			(effects
 				(font
@@ -3027,18 +3027,18 @@
 				)
 				(hide yes)
 			)
-		)
-		(pin "3"
-			(uuid "d259bae8-67f6-5af3-80cd-42cfb93042e8")
-		)
-		(pin "1"
-			(uuid "0212f37c-04e4-51b2-841a-6639020eb864")
 		)
 		(pin "4"
 			(uuid "63ad3405-f6a0-5e1a-8ce8-bc3df86a9dfa")
 		)
 		(pin "2"
 			(uuid "326ecb46-c6f0-526b-86b5-2297436d4943")
+		)
+		(pin "1"
+			(uuid "0212f37c-04e4-51b2-841a-6639020eb864")
+		)
+		(pin "3"
+			(uuid "d259bae8-67f6-5af3-80cd-42cfb93042e8")
 		)
 		(instances
 			(project "ko-65-iso-ch"
@@ -3058,7 +3058,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "edf83649-b64d-52a2-b0c0-39a27c41c099")
+		(uuid "9baaca91-53eb-5f51-a682-1a7d4a2320ca")
 	)
 	(symbol
 		(lib_id "kosw:PWR_LED_5V")
@@ -3068,7 +3068,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "7ec9d20f-88b2-5087-8632-d2a893d65e13")
+		(uuid "bda542b8-1376-5341-99f8-efc7c5c4e57f")
 		(property "Reference" "#PWR0721"
 			(at 269.24 38.1 0)
 			(effects
@@ -3114,7 +3114,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "9696858b-99d7-5892-954e-08e17fb01dec")
+			(uuid "ff5df7c4-cfe4-5306-8c25-12a0c77d3839")
 		)
 		(instances
 			(project "ko-65-iso-ch"
@@ -3134,7 +3134,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "469a0f16-6107-5258-8fef-7a94e4e8291d")
+		(uuid "8e3a5dd1-fad2-5717-8333-3d0527621d74")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -3144,7 +3144,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "7f00381d-7bad-5c7f-9c39-9401ad52b188")
+		(uuid "cd942df6-08d6-5efb-9e05-52e5203f8571")
 		(property "Reference" "#PWR0722"
 			(at 269.24 63.5 0)
 			(effects
@@ -3190,7 +3190,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "59dc622c-8386-5758-996d-2b5f53f0ee7e")
+			(uuid "0891a522-1aec-506a-be33-79eadee32d00")
 		)
 		(instances
 			(project "ko-65-iso-ch"
@@ -3441,7 +3441,7 @@
 		)
 	)
 	(symbol
-		(lib_id "kosw:WS2812B-2020")
+		(lib_id "kosw:SK6812-EC20")
 		(at 314.96 50.8 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -3458,7 +3458,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "WS2812B-2020"
+		(property "Value" "SK6812-EC20"
 			(at 306.07 46.99 0)
 			(effects
 				(font
@@ -3467,7 +3467,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "ko-switch:LED_WS2812B-2020"
+		(property "Footprint" "ko-switch:LED_SK6812-EC20"
 			(at 314.96 50.8 0)
 			(effects
 				(font
@@ -3494,7 +3494,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C52917434"
+		(property "LCSC" "C2909058"
 			(at 314.96 50.8 0)
 			(effects
 				(font
@@ -3503,7 +3503,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "WS2812B-2020-V6"
+		(property "MPN" "SK6812-EC20"
 			(at 314.96 50.8 0)
 			(effects
 				(font
@@ -3511,18 +3511,18 @@
 				)
 				(hide yes)
 			)
-		)
-		(pin "3"
-			(uuid "0c8d6f21-6c93-5393-8c28-0ec28938c68e")
-		)
-		(pin "1"
-			(uuid "5a5c8bff-01ac-50a1-9709-3ba6b9909404")
 		)
 		(pin "4"
 			(uuid "67e22ad0-733d-5b06-8cfd-be410e470c9b")
 		)
 		(pin "2"
 			(uuid "c2efe263-6e17-57db-b90b-7402c8194c93")
+		)
+		(pin "1"
+			(uuid "5a5c8bff-01ac-50a1-9709-3ba6b9909404")
+		)
+		(pin "3"
+			(uuid "0c8d6f21-6c93-5393-8c28-0ec28938c68e")
 		)
 		(instances
 			(project "ko-65-iso-ch"
@@ -3535,7 +3535,7 @@
 	)
 	(no_connect
 		(at 325.12 50.8)
-		(uuid "97f04540-728b-5d11-9c0a-b6262b881f3d")
+		(uuid "12ac6252-ef4a-5507-ba80-eff59f046700")
 	)
 	(wire
 		(pts
@@ -3546,7 +3546,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "4a618f08-507e-5d16-9e49-37fab25b6501")
+		(uuid "62d6de0a-1bd8-5fd7-b827-33b549f01e17")
 	)
 	(symbol
 		(lib_id "kosw:PWR_LED_5V")
@@ -3556,7 +3556,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "93fe842b-759a-54b2-aa05-ef6165553781")
+		(uuid "0a2937cd-1691-55e0-8f3d-b5651c27627a")
 		(property "Reference" "#PWR0725"
 			(at 314.96 38.1 0)
 			(effects
@@ -3602,7 +3602,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "49d32904-8a93-5d2d-98f6-79a600c540ae")
+			(uuid "23fa8199-81fd-5c0f-96ad-dcd3acece834")
 		)
 		(instances
 			(project "ko-65-iso-ch"
@@ -3622,7 +3622,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "903b201e-80fb-573f-a5ba-10ee31b2ce8e")
+		(uuid "824fa1d9-7514-5a9b-b7ff-b3a769bf2ade")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -3632,7 +3632,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "35bd1d47-533d-566a-8ff9-5276eebde369")
+		(uuid "6c9b7c6c-95ce-5898-9e39-7c24c3aaf14e")
 		(property "Reference" "#PWR0726"
 			(at 314.96 63.5 0)
 			(effects
@@ -3678,7 +3678,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "f7364c1b-9b0f-5355-a8f6-2f1ae19b8ee4")
+			(uuid "c8e0bc75-ade1-5ff7-a577-9fa1b9a90d25")
 		)
 		(instances
 			(project "ko-65-iso-ch"

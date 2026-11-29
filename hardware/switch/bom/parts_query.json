@@ -62,13 +62,13 @@
   "description": "reverse-mount RGB LED with IC, 3.7-5.5 V",
   "checked": "2026-11-29"
  },
- "LED_WS2020": {
+ "LED_EC20": {
   "kind": "fixed",
-  "lcsc": "C52917434",
-  "mfr": "WS2812B-2020-V6",
-  "package": "SMD2020-4P",
+  "lcsc": "C2909058",
+  "mfr": "SK6812-EC20",
+  "package": "SMD 2x2",
   "basic": "no",
-  "description": "RGB LED with IC, 3.7-5.3 V",
+  "description": "RGB LED with IC, 3.7-5.5 V (D-60)",
   "checked": "2026-11-29"
  },
  "D_1N4148W": {

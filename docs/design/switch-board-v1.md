@@ -21,7 +21,7 @@ underglow), D-57.
 | Columns | 74HC595 SOIC-16 (C431479), daisy-chained (Q7S → SER), 100 nF each | One register per 8 columns: 65 % = 2, full size = 3. Powered from `VLOGIC` (3.0 V; the 74HC595 runs from 2 V). `COL_CLK` gets 33 Ω series resistance at the first register (slow edges, contract) |
 | Rows | none | ≤ 8 rows straight to the core contacts; pull-downs are the MCU's |
 | Per-key light | OPSCO SK6812MINI-E (C5149201), reverse mount in a 3.4 × 3.0 mm cut-out at (0, +4.7 mm) of every key (Choc light window), 100 nF each (D-58) | One data chain snaking through the rows; alternate rows turned 180° so DOUT faces the next key |
-| Underglow | Worldsemi WS2812B-2020 (C52917434) on the underside, lens down, 100 nF each | End of the data chain (SWB-019) |
+| Underglow | OPSCO SK6812-EC20 (C2909058, 2 × 2 mm, 3.7–5.5 V) on the underside, lens down, 100 nF each (D-60) | End of the data chain (SWB-019) |
 | LED data | 74AHCT1G125 SOT-23-5 (C7484) from `LED_5V`, 330 Ω series, 100 kΩ pull-down on the input, 10 µF + 100 nF | Contact 18 `LED_DATA` (3.0 V from the core) to the first LED; the buffer is unpowered while `LED_5V` is off, so the chain draws nothing (SWB-020) |
 | Descriptor | M24C02-WDW6TP TSSOP-8 (C283436) at 0x50, `VLOGIC` (2.5–5.5 V part, runs at 3.0 V), 100 nF | E0–E2 to GND (0x50); the generator writes the image (GEN-002); programmed by the core over I²C at first start |
 | Port B | HX TYPE-C 16P L10.0 (C41427495, same footprint as the core's port A), 2 × USBLC6-2SC6 (D±, CC) | Back-left corner, mouth through the back wall (SWB-015). VBUS_B for 3 A to contacts 1–3 |
@@ -58,14 +58,14 @@ each part's package matches its footprint. The single source of truth for the sw
 
 | Check | Result |
 |---|---|
-| Supply ranges | SK6812MINI-E 3.7–5.5 V and WS2812B-2020 3.7–5.3 V on `LED_5V`; 74HC595 (2–6 V) and M24C02 (2.5–5.5 V) on 3.0 V; 74AHCT1G125 on `LED_5V` |
+| Supply ranges | SK6812MINI-E and SK6812-EC20, both 3.7–5.5 V, on `LED_5V`; 74HC595 (2–6 V) and M24C02 (2.5–5.5 V) on 3.0 V; 74AHCT1G125 on `LED_5V` |
 | Logic levels | 3.0 V `LED_DATA` → 74AHCT1G125 (TTL input, V<sub>IH</sub> 2.0 V) → 5 V data (LED V<sub>IH</sub> 0.7 · V<sub>DD</sub> = 3.5 V) ✓; 74HC595 outputs 3.0 V to the switches, rows read by the 3.0 V MCU ✓ |
 | I²C | EEPROM 0x50, MAX17048 0x36, BQ25628E 0x6A; one 4.7 kΩ pull-up pair on the core ✓ |
-| Margin to watch | WS2812B-2020 runs up to 5.3 V; on USB `LED_5V` follows VBUS. A compliant USB source gives at most 5.25 V, so this is inside the limit with little margin. An out-of-spec charger could reach the TPS2121 cut-off (≈ 5.9 V) — see OPEN-25 |
+| Supply margin | On USB `LED_5V` follows VBUS. USB-C sources stay ≤ 5.5 V; the core's TPS2121 cuts an input off above ≈ 5.57 V (D-60), so the LEDs never see much more than their 5.5 V limit |
 | Not stocked by JLCPCB | Kailh CPG135001S30 hot-swap socket (see above) |
 | Basic vs extended | Diode, resistors and capacitors are basic parts; LEDs, ICs, USB-C and ESD are extended (one setup fee per part type) |
 
 Stock counts were not re-read in bulk; re-check them in the JLCPCB order screen before ordering (last single checks:
-SK6812MINI-E 137 k, WS2812B-2020 624 k, 74HC595D(BJ) 38.9 k, M24C02 9.4 k, 74AHCT1G125 23 k, HX TYPE-C 16 k).
+SK6812MINI-E 137 k, 74HC595D(BJ) 38.9 k, M24C02 9.4 k, 74AHCT1G125 23 k, HX TYPE-C 16 k).
 - Stabilizers (SWB-003): Choc and MX-style stabilizer holes on 2u and wider keys, if they fit beside the sockets.
 - Mounting / soft-mount points (SWB-012): with the plate design (P1 mechanical).

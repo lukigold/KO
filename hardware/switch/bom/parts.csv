@@ -6,7 +6,7 @@ U_USBLC6,C5261088,USBLC6-2SC6,SOT-23-6,,no,USB ESD protection,2026-11-29
 J_USBC_HX,C41427495,HX TYPE-C 16P L10.0,SMD,,no,"USB-C receptacle, same part as core port A",2026-11-29
 J_CHOC_SOCKET,,Kailh CPG135001S30,SMD,,no,Choc v1/v2 hot-swap socket; not in the JLCPCB catalogue: consign or hand-solder (SWB-010),2026-11-29
 LED_SK6812,C5149201,SK6812MINI-E,SMD 3.2x2.8,,no,"reverse-mount RGB LED with IC, 3.7-5.5 V",2026-11-29
-LED_WS2020,C52917434,WS2812B-2020-V6,SMD2020-4P,,no,"RGB LED with IC, 3.7-5.3 V",2026-11-29
+LED_EC20,C2909058,SK6812-EC20,SMD 2x2,,no,"RGB LED with IC, 3.7-5.5 V (D-60)",2026-11-29
 D_1N4148W,C81598,1N4148W,SOD-123,4143105,yes,150mA 1A 1V@50mA 1uA@75V 400mW 4ns 75V Independent SOD-123 Switching Diodes ROHS,2026-11-29
 R_33_0402,C25105,0402WGF330JTCE,0402,basic,yes,-55℃~+155℃ 33Ω 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402 Chip Resistor - Surface M,2026-11-29
 R_330_0402,C25104,0402WGF3300TCE,0402,basic,yes,-55℃~+155℃ 330Ω 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402 Chip Resistor - Surface ,2026-11-29

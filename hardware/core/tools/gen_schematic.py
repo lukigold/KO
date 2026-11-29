@@ -472,17 +472,17 @@ s.add("#FLG301", "power:PWR_FLAG", "PWR_FLAG", {"1": "VBUS_A"}, in_bom=False)
 s.add("#FLG302", "power:PWR_FLAG", "PWR_FLAG", {"1": "VBUS_B"}, in_bom=False)
 # Either port can be the computer port (CORE-066, D-41). TPS2121: IN1 = port A has priority while VBUS_A > 4.0 V
 # (PR1 divider 100k/36k against VREF 1.06 V, CP2 grounded), IN2 = port B otherwise; OV1/OV2 cut an input above
-# 5.9 V (100k/22k); current limit 3.5 A (ILIM 30.1k); soft start 100 nF. ST is high for port A (open drain),
+# ~5.57 V (200k/47k, D-60: above USB-C vSafe5V 5.5 V, at the LEDs' 5.5 V limit); current limit 3.5 A (ILIM 30.1k); soft start 100 nF. ST is high for port A (open drain),
 # so it drives the TS3USB221A select directly: S high = 2D = port A, S low = 1D = port B.
 s.add("U303", "ko:TPS2121", "TPS2121", {"7": "VBUS_A", "2": "VBUS_B", "1": "VBUS", "8": "VBUS", "6": "MUXA_PR1",
     "3": "GND", "5": "MUXA_OV1", "4": "MUXA_OV2", "9": "USB_SEL", "10": "MUXA_ILIM", "11": "MUXA_SS", "12": "GND"},
     footprint="ko:Texas_RUX_VQFN-HR-12_2x2.5mm", **lcsc("U_TPS2121"))
 R(s, "R303", "100k", "R_100k_0402", "VBUS_A", "MUXA_PR1")
 R(s, "R304", "36k", "R_36k_0402", "MUXA_PR1", "GND")
-R(s, "R305", "100k", "R_100k_0402", "VBUS_A", "MUXA_OV1")
-R(s, "R306", "22k", "R_22k_0402", "MUXA_OV1", "GND")
-R(s, "R307", "100k", "R_100k_0402", "VBUS_B", "MUXA_OV2")
-R(s, "R308", "22k", "R_22k_0402", "MUXA_OV2", "GND")
+R(s, "R305", "200k", "R_200k_0402", "VBUS_A", "MUXA_OV1")
+R(s, "R306", "47k", "R_47k_0402", "MUXA_OV1", "GND")
+R(s, "R307", "200k", "R_200k_0402", "VBUS_B", "MUXA_OV2")
+R(s, "R308", "47k", "R_47k_0402", "MUXA_OV2", "GND")
 R(s, "R309", "30.1k", "R_30k1_0402", "MUXA_ILIM", "GND")
 R(s, "R310", "10k", "R_10k_0402", "USB_SEL", "3V0")
 C(s, "C301", "100n", "C_100n_0402_16V", "MUXA_SS")

@@ -122,7 +122,7 @@ def glow():
 
 
 SK = "LED_SK6812MINI-E_ReverseMount"
-WS = "LED_WS2812B-2020"
+EC = "LED_SK6812-EC20"
 
 
 def sk6812mini_e():
@@ -145,18 +145,19 @@ def sk6812mini_e():
     fp.write()
 
 
-def ws2812b_2020():
-    """Worldsemi WS2812B-2020-V6 (C52917434), 2 x 2 mm, mounted normally on the bottom, lens down (underglow).
-    Datasheet p. 2 "PCB solder pad": 0.7 x 0.7 pads, 1.13 mm between the columns, 0.40 mm between the rows;
-    top view: DI top-left, GND top-right, VDD bottom-left, DO bottom-right; pins 1 DO, 2 GND, 3 DI, 4 VDD."""
-    fp = FP(WS, "WS2812B-2020 addressable RGB LED 2 x 2 mm (underglow, bottom side)", "LED RGB addressable WS2812B 2020",
+def sk6812_ec20():
+    """OPSCO SK6812-EC20 (C2909058), 2 x 2 mm, mounted normally on the bottom, lens down (underglow), D-60.
+    Land pattern from the JLCPCB/EasyEDA library footprint LED-SMD_4P-L2.0-W2.0-BR: 0.8 x 0.8 mm pads,
+    1.3 mm centre to centre in both directions; top view: GND top-left, DOUT top-right, DIN bottom-left,
+    VDD bottom-right (pin 1); pins 1 VDD, 2 DOUT, 3 GND, 4 DIN. Supply 3.7-5.5 V."""
+    fp = FP(EC, "SK6812-EC20 addressable RGB LED 2 x 2 mm (underglow, bottom side)", "LED RGB addressable SK6812 2020",
             -1.8, 1.8)
-    for num, x, y in (("3", -0.915, -0.55), ("2", 0.915, -0.55), ("4", -0.915, 0.55), ("1", 0.915, 0.55)):
-        fp.pad(num, x, y, 0.7, 0.7)
+    for num, x, y in (("3", -0.65, -0.65), ("2", 0.65, -0.65), ("4", -0.65, 0.65), ("1", 0.65, 0.65)):
+        fp.pad(num, x, y, 0.8, 0.8)
     fp.rect(-1.0, -1.0, 1.0, 1.0, "F.Fab", 0.1)
-    fp.rect(-1.5, -1.2, 1.5, 1.2, "F.CrtYd", 0.05)
-    fp.circle(-1.5, -1.0, 0.1, "F.SilkS", 0.1)
-    boxes(WS, [(-1.0, -1.0, 0, 1.0, 1.0, 0.84, (0.95, 0.95, 0.95))])
+    fp.rect(-1.5, -1.5, 1.5, 1.5, "F.CrtYd", 0.05)
+    fp.circle(1.45, 1.25, 0.1, "F.SilkS", 0.1)
+    boxes(EC, [(-1.0, -1.0, 0, 1.0, 1.0, 0.9, (0.95, 0.95, 0.95))])
     fp.model()
     fp.write()
 
@@ -218,7 +219,7 @@ def main():
         shutil.rmtree(OUT)
     key()
     sk6812mini_e()
-    ws2812b_2020()
+    sk6812_ec20()
     castellated()
     copy_core("USB_C_Receptacle_HX_TYPE-C-16P_L10.0")
     print(f"footprints written to {OUT}")

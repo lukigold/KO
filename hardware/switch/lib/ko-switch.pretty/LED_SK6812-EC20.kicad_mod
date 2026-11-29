@@ -1,14 +1,14 @@
-(footprint "LED_WS2812B-2020"
+(footprint "LED_SK6812-EC20"
 	(version 20241229)
 	(generator "ko-gen")
 	(generator_version "9.0")
 	(layer "F.Cu")
-	(descr "WS2812B-2020 addressable RGB LED 2 x 2 mm (underglow, bottom side)")
-	(tags "LED RGB addressable WS2812B 2020")
+	(descr "SK6812-EC20 addressable RGB LED 2 x 2 mm (underglow, bottom side)")
+	(tags "LED RGB addressable SK6812 2020")
 	(property "Reference" "REF**"
 		(at 0 -1.8 0)
 		(layer "F.SilkS")
-		(uuid "9c53c2eb-39ba-5c7a-ae42-d652971f9a68")
+		(uuid "badb8ac8-7121-5b4b-9617-2a84800e506f")
 		(effects
 			(font
 				(size 1 1)
@@ -16,10 +16,10 @@
 			)
 		)
 	)
-	(property "Value" "LED_WS2812B-2020"
+	(property "Value" "LED_SK6812-EC20"
 		(at 0 1.8 0)
 		(layer "F.Fab")
-		(uuid "c6a462a9-50d4-5d6f-9553-6090793b69a4")
+		(uuid "f377d3de-1d52-5345-9850-329f7c2fd35a")
 		(effects
 			(font
 				(size 1 1)
@@ -31,7 +31,7 @@
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "4300a13d-1deb-53ec-a060-451f126181da")
+		(uuid "1dacef92-d09d-5914-975d-27faf9c327de")
 		(effects
 			(font
 				(size 1 1)
@@ -39,11 +39,11 @@
 			)
 		)
 	)
-	(property "Description" "WS2812B-2020 addressable RGB LED 2 x 2 mm (underglow, bottom side)"
+	(property "Description" "SK6812-EC20 addressable RGB LED 2 x 2 mm (underglow, bottom side)"
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "e2181fb1-04df-5c90-bbac-27d7ea77f79e")
+		(uuid "6d34d19f-ff8f-53b2-98bf-1a48e00ac5a8")
 		(effects
 			(font
 				(size 1 1)
@@ -53,28 +53,28 @@
 	)
 	(attr smd)
 	(pad "3" smd rect
-		(at -0.915 -0.55)
-		(size 0.7 0.7)
+		(at -0.65 -0.65)
+		(size 0.8 0.8)
 		(layers "F.Cu" "F.Paste" "F.Mask")
-		(uuid "0922a9b2-ba8b-5835-9e63-24d5ecbf2b43")
+		(uuid "b96b969e-fff5-5587-883c-dbb859bf6646")
 	)
 	(pad "2" smd rect
-		(at 0.915 -0.55)
-		(size 0.7 0.7)
+		(at 0.65 -0.65)
+		(size 0.8 0.8)
 		(layers "F.Cu" "F.Paste" "F.Mask")
-		(uuid "bdf20f99-c8eb-582d-af79-687dbd6919f6")
+		(uuid "6201b247-4f72-5bbd-b4b2-81648a41bac0")
 	)
 	(pad "4" smd rect
-		(at -0.915 0.55)
-		(size 0.7 0.7)
+		(at -0.65 0.65)
+		(size 0.8 0.8)
 		(layers "F.Cu" "F.Paste" "F.Mask")
-		(uuid "04326a2d-2748-52c7-a253-f198845cd69f")
+		(uuid "3eadabdb-9324-5fd1-8e10-22942810ddf8")
 	)
 	(pad "1" smd rect
-		(at 0.915 0.55)
-		(size 0.7 0.7)
+		(at 0.65 0.65)
+		(size 0.8 0.8)
 		(layers "F.Cu" "F.Paste" "F.Mask")
-		(uuid "e5469811-145e-54db-8d1c-663a1831f73e")
+		(uuid "ae413915-daec-586d-9080-38a17314922e")
 	)
 	(fp_line
 		(start -1 -1)
@@ -84,7 +84,7 @@
 			(type solid)
 		)
 		(layer "F.Fab")
-		(uuid "216ab5dc-1091-549a-ae2d-3f9d47ba81fb")
+		(uuid "a38aa5c9-4f2b-52e4-b4ec-cf8fc5569412")
 	)
 	(fp_line
 		(start 1 -1)
@@ -94,7 +94,7 @@
 			(type solid)
 		)
 		(layer "F.Fab")
-		(uuid "883876c9-4eab-5065-9c60-8efb3722c674")
+		(uuid "7d8b0363-a1a6-502d-8798-4572c595c85f")
 	)
 	(fp_line
 		(start 1 1)
@@ -104,7 +104,7 @@
 			(type solid)
 		)
 		(layer "F.Fab")
-		(uuid "78bf8bb2-076c-522d-aa8d-1d4b90412350")
+		(uuid "a31009ff-753b-5e50-a606-e5be5df041cd")
 	)
 	(fp_line
 		(start -1 1)
@@ -114,60 +114,60 @@
 			(type solid)
 		)
 		(layer "F.Fab")
-		(uuid "9cb502d9-1cfb-529e-aa01-31aef39be0ae")
+		(uuid "ca1c4f08-2e96-57fc-a47f-f5a4c0b9b8e7")
 	)
 	(fp_line
-		(start -1.5 -1.2)
-		(end 1.5 -1.2)
+		(start -1.5 -1.5)
+		(end 1.5 -1.5)
 		(stroke
 			(width 0.05)
 			(type solid)
 		)
 		(layer "F.CrtYd")
-		(uuid "edb00884-d37c-5384-a985-e1ef96645ffe")
+		(uuid "3e321e8f-7061-55ca-95fb-be2372cc62a7")
 	)
 	(fp_line
-		(start 1.5 -1.2)
-		(end 1.5 1.2)
+		(start 1.5 -1.5)
+		(end 1.5 1.5)
 		(stroke
 			(width 0.05)
 			(type solid)
 		)
 		(layer "F.CrtYd")
-		(uuid "a01ef216-65d3-5260-8da5-5ecdd17aa98b")
+		(uuid "a692cfd9-5022-53c8-acde-485f6424f39f")
 	)
 	(fp_line
-		(start 1.5 1.2)
-		(end -1.5 1.2)
+		(start 1.5 1.5)
+		(end -1.5 1.5)
 		(stroke
 			(width 0.05)
 			(type solid)
 		)
 		(layer "F.CrtYd")
-		(uuid "a1fb4369-d40e-5bce-92af-234bea5d3437")
+		(uuid "21369226-9686-5e3e-b9d2-7034be4cf8e4")
 	)
 	(fp_line
-		(start -1.5 1.2)
-		(end -1.5 -1.2)
+		(start -1.5 1.5)
+		(end -1.5 -1.5)
 		(stroke
 			(width 0.05)
 			(type solid)
 		)
 		(layer "F.CrtYd")
-		(uuid "b93946f5-7d67-5107-880b-d0d390572b5c")
+		(uuid "25f11713-fba7-58dd-ac03-0da89ef6445a")
 	)
 	(fp_circle
-		(center -1.5 -1)
-		(end -1.4 -1)
+		(center 1.45 1.25)
+		(end 1.55 1.25)
 		(stroke
 			(width 0.1)
 			(type solid)
 		)
 		(fill yes)
 		(layer "F.SilkS")
-		(uuid "64a89476-870b-522a-a404-18c06ae0ac20")
+		(uuid "a769485a-413c-5975-b16e-e380b865e7ec")
 	)
-	(model "${KIPRJMOD}/../lib/ko-switch.3dshapes/LED_WS2812B-2020.wrl"
+	(model "${KIPRJMOD}/../lib/ko-switch.3dshapes/LED_SK6812-EC20.wrl"
 		(offset
 			(xyz 0 0 0)
 		)

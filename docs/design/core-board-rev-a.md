@@ -40,7 +40,7 @@ Rev A is deliberately simple. Its job is a daily-usable wireless keyboard and pr
 
 | Rail | Source | Range | Max load | Consumers |
 |---|---|---|---|---|
-| VBUS | TPS2121: USB-C port A (priority above ≈ 4.0 V) or port B | 5 V (cut-off above ≈ 5.9 V) | 3 A (Type-C advertisement; TPS2121 limit ≈ 3.5 A; charger input limit follows it) | charger, V5 mux |
+| VBUS | TPS2121: USB-C port A (priority above ≈ 4.0 V) or port B | 5 V (cut-off above ≈ 5.57 V, 200 kΩ / 47 kΩ on OV1/OV2, D-60) | 3 A (Type-C advertisement; TPS2121 limit ≈ 3.5 A; charger input limit follows it) | charger, V5 mux |
 | SYS | BQ25628E power path | ≈ VBAT on battery; ≥ 3.5 V (VSYSMIN) on USB | ≈ 2 A | 3.0 V LDO, boost |
 | BAT | 1-cell LiPo, protected | 3.0–4.2 V | — | charger, fuel gauge |
 | 3V0 | TPS7A02 LDO, enabled by the power switch | 3.0 V | 200 mA | nRF52840, I²C devices, switch-board logic (shift registers, EEPROM, LED driver logic) |

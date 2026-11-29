@@ -525,7 +525,7 @@
 			(embedded_fonts no)
 		)
 	)
-	(text "Addressable RGB LEDs in data-chain order (D-58), read like text: DOUT of each LED drives DIN of the next. Per key an SK6812MINI-E (reverse mount), underglow WS2812B-2020 (facing down).\nEach LED has its 100 nF beside it (C3nn / C5nn); D3nn is the LED of key SWnn, D5nn are the underglow LEDs."
+	(text "Addressable RGB LEDs in data-chain order (D-58), read like text: DOUT of each LED drives DIN of the next. Per key an SK6812MINI-E (reverse mount), underglow SK6812-EC20 (facing down).\nEach LED has its 100 nF beside it (C3nn / C5nn); D3nn is the LED of key SWnn, D5nn are the underglow LEDs."
 		(exclude_from_sim no)
 		(at 20.32 15.24 0)
 		(effects

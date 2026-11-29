@@ -51,9 +51,9 @@ def build(b) -> Design:
         left=[("2", "DIN", "input")], right=[("4", "DOUT", "output")],
         top=[("3", "VDD", "power_in")], bottom=[("1", "GND", "power_in")]))
     d.add_symbol("kosw", ic_symbol(
-        "WS2812B-2020", ref="D", description="Addressable RGB LED 2 x 2 mm (Worldsemi WS2812B-2020-V6)",
-        left=[("3", "DIN", "input")], right=[("1", "DOUT", "output")],
-        top=[("4", "VDD", "power_in")], bottom=[("2", "GND", "power_in")]))
+        "SK6812-EC20", ref="D", description="Addressable RGB LED 2 x 2 mm (OPSCO SK6812-EC20)",
+        left=[("4", "DIN", "input")], right=[("2", "DOUT", "output")],
+        top=[("1", "VDD", "power_in")], bottom=[("3", "GND", "power_in")]))
 
     def R(s, ref, val, key, a, c):
         s.add(ref, "Device:R", val, {"1": a, "2": c}, footprint=FP_R, **lcsc(key))
@@ -160,17 +160,17 @@ def build(b) -> Design:
     for part in range(0, len(chain), per_sheet):
         s = d.sheet(f"LEDs {part + 1}-{min(len(chain), part + per_sheet)}", f"leds_{part // per_sheet + 1}.kicad_sch",
                     paper="A3", note="Addressable RGB LEDs in data-chain order (D-58), read like text: DOUT of each LED "
-                    "drives DIN of the next. Per key an SK6812MINI-E (reverse mount), underglow WS2812B-2020 (facing down).\n"
+                    "drives DIN of the next. Per key an SK6812MINI-E (reverse mount), underglow SK6812-EC20 (facing down).\n"
                     "Each LED has its 100 nF beside it (C3nn / C5nn); D3nn is the LED of key SWnn, D5nn are the underglow LEDs.")
         for i, (n, ref, kind, kid) in enumerate(chain[part:part + per_sheet]):
             col, row = i % per_row, i // per_row
             x, y = LX + LDX * col, LY + LDY * row
             din, dout = f"LED_D{n}", (f"LED_D{n + 1}" if n + 1 < len(chain) else "NC")
-            lib = "kosw:SK6812MINI-E" if kind == "key" else "kosw:WS2812B-2020"
-            s.add(ref, lib, "SK6812MINI-E" if kind == "key" else "WS2812B-2020",
+            lib = "kosw:SK6812MINI-E" if kind == "key" else "kosw:SK6812-EC20"
+            s.add(ref, lib, "SK6812MINI-E" if kind == "key" else "SK6812-EC20",
                   {"DIN": din, "DOUT": dout, "VDD": "LED_5V", "GND": "GND"},
-                  footprint=KO + ("LED_SK6812MINI-E_ReverseMount" if kind == "key" else "LED_WS2812B-2020"),
-                  **lcsc("LED_SK6812" if kind == "key" else "LED_WS2020"))
+                  footprint=KO + ("LED_SK6812MINI-E_ReverseMount" if kind == "key" else "LED_SK6812-EC20"),
+                  **lcsc("LED_SK6812" if kind == "key" else "LED_EC20"))
             s.fixed[ref] = (x, y, 0)
             s.text_at[ref] = ((-8.89, -6.35), (-8.89, -3.81), "right")
             cref = "C" + ref[1:]
