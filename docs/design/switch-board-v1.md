@@ -20,20 +20,18 @@ underglow), D-57.
 | Key | Kailh Choc hot-swap socket CPG1350 (Choc v1 + v2, SWB-017), 1N4148W SOD-123 (C81598, basic) | COL2ROW: column → switch → diode anode → cathode → row. One diode per key (SWB-006) |
 | Columns | 74HC595 SOIC-16 (C431479), daisy-chained (Q7S → SER), 100 nF each | One register per 8 columns: 65 % = 2, full size = 3. Powered from `VLOGIC` (3.0 V; the 74HC595 runs from 2 V). `COL_CLK` gets 33 Ω series resistance at the first register (slow edges, contract) |
 | Rows | none | ≤ 8 rows straight to the core contacts; pull-downs are the MCU's |
-| Per-key light | EKINGLUX E6CC1205RGBC3UDA (C2802677), reverse mount, common anode, at (0, +4.9 mm) of every key (D-39) | Anode on an SW line, R/G/B cathodes on three CS lines |
-| Underglow | Same LED, mounted on the underside facing down | On spare driver channels (SWB-019) |
-| LED driver | Lumissil IS31FL3741A QFN-60 7 × 7 (C2940604) | 9 SW × 39 CS = 13 × 9 = 117 RGB LEDs per driver. 65 % with underglow: 69 + underglow ≤ 117. Two drivers above 117 LEDs (ADDR = GND → 0x30, ADDR = SCL → 0x31). AVCC/PVCC from `LED_5V`, 1 µF + 100 nF at each of pins 14, 15, 25; RISET 10 kΩ (38 mA peak, firmware sets GCC); thermal pad to GND with vias. SW traces wider than CS (datasheet layout notes). The datasheet's optional 20/51 Ω per-colour resistors are left out; brightness and heat are limited by GCC |
-| I²C isolation | TI PCA9306 VSSOP-8 (C33196) | The driver is unpowered while `LED_5V` is off; its SDA/SCL must not load the shared bus (charger, fuel gauge, EEPROM). VREF1 = `VLOGIC`, VREF2 = `LED_5V` through 200 kΩ with EN tied to VREF2 (TI's application circuit): the switch opens when `LED_5V` is off. 10 kΩ pull-ups to `LED_5V` on the driver side. `LED_5V` off ⇒ the LED subsystem draws 0 µA (contract) |
+| Per-key light | OPSCO SK6812MINI-E (C5149201), reverse mount in a 3.4 × 3.0 mm cut-out at (0, +4.7 mm) of every key (Choc light window), 100 nF each (D-58) | One data chain snaking through the rows; alternate rows turned 180° so DOUT faces the next key |
+| Underglow | Worldsemi WS2812B-2020 (C52917434) on the underside, lens down, 100 nF each | End of the data chain (SWB-019) |
+| LED data | 74AHCT1G125 SOT-23-5 (C7484) from `LED_5V`, 330 Ω series, 100 kΩ pull-down on the input, 10 µF + 100 nF | Contact 18 `LED_DATA` (3.0 V from the core) to the first LED; the buffer is unpowered while `LED_5V` is off, so the chain draws nothing (SWB-020) |
 | Descriptor | BL24C02F SOT-23-5 (C7436803) at 0x50, `VLOGIC`, 100 nF | No address pins (fixed 0x50); the generator writes the image (GEN-002); programmed by the core over I²C at first start |
-| `LED_SDB` | to the driver's SDB, 100 kΩ pull-down | Driver in hardware shutdown unless the core raises it |
 | Port B | HX TYPE-C 16P L10.0 (C41427495, same footprint as the core's port A), 2 × USBLC6-2SC6 (D±, CC) | Back-left corner, mouth through the back wall (SWB-015). VBUS_B for 3 A to contacts 1–3 |
 | Core contacts | 33 castellated half holes on the right edge, 2.0 mm pitch, at the core's positions (SWB-016) | The core's back end level with the board's back edge |
 
-I²C addresses on the shared bus: EEPROM 0x50, LED drivers 0x30/0x31, core: MAX17048 0x36, BQ25628E 0x6A. No clash.
+I²C addresses on the shared bus: EEPROM 0x50, core: MAX17048 0x36, BQ25628E 0x6A. No clash.
 
 ## 3. Board
 
-- **Stackup:** 2 layers, 1.6 mm (SWB-013). All parts on the **bottom** side (single-sided assembly; switches and
+- **Stackup:** 4 layers, 1.6 mm (SWB-013): F.Cu switch side with the row and LED-data lines, In1 GND plane, In2 `LED_5V` plane, B.Cu parts. All parts on the **bottom** side (single-sided assembly; switches and
   plate on the top). Bottom-side heights stay under the battery foam (MECH-003; battery position: OPEN-11).
 - **Rules:** 0.15 mm track and clearance, 0.3/0.6 mm vias, matching the core (JLCPCB standard 2-layer rules allow
   0.127 mm). Power: `LED_5V`, SW lines and `VBUS_B` 0.5 mm or wider.

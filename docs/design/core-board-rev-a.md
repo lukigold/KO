@@ -119,7 +119,7 @@ Firmware board support must use exactly this map.
 | RSV_MISO, COL_LAT, COL_DAT, COL_CLK | P0.17, P0.21, P0.20, P0.22 (35, 36, 38, 40) | COL_CLK/COL_DAT = SPIM SCK/MOSI, COL_LAT = latch GPIO, RSV_MISO reserved (Hall-effect boards); full-speed pins |
 | RSV_INT | P0.24 (42) | Reserved for Hall-effect switch boards |
 | I2C_SDA, I2C_SCL | P0.19, P0.12 (37, 28) | TWIM, 4.7 kΩ pull-ups to 3V0. SDA moved from P0.06 (D-35); SCL moved from P0.08 (pad 24, walled in by unused pads) to the outer front row on the strip; SDA and SCL then swapped pins, in the order of the charger's pins (D-52) |
-| LED_SDB, LED_EN, BOOST_EN | P1.05, P1.06, P1.07 (48–50) LF | Static outputs; LED_EN and BOOST_EN have 100 kΩ pull-downs |
+| LED_SDB, LED_EN, BOOST_EN | P1.05, P1.06, P1.07 (48–50) LF | LED_SDB carries the addressable-LED data since D-58 (switch-board contact 18 `LED_DATA`, WS2812 timing from PWM or I2S); LED_EN and BOOST_EN static outputs; LED_EN and BOOST_EN have 100 kΩ pull-downs |
 | LED_FAULT, CHG_INT | P0.26 (7), P0.23 (41) | Open-drain inputs, 10 kΩ pull-ups. Moved from P1.10/P1.11 for routing (D-35), LED_FAULT from P0.28 (D-47), CHG_INT from P1.08 to the front row above the charger (D-51) |
 | FG_ALRT | P1.00 (56) | Open-drain input, 10 kΩ pull-up; inner front row, towards the fuel gauge (D-43). SWO is not used |
 | HAPTIC_EN | P0.25 (6) | Haptic pads J503 (CORE-064); from the back pad row north like LED_FAULT (D-50) |

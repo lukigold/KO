@@ -36,12 +36,12 @@ This pinout replaces the 24-pin FFC of the first rev A layout and is fixed from 
 | 6 | `USB_B_DP` | bidir | Port B D+ |
 | 7 | `GND` | — | Ground, shields the USB pair |
 | 8 | `VLOGIC` | core → SWB | Logic supply, 3.0 V ±5 % (core rail `3V0`), ≤ 50 mA. Switch-board logic must work from 2.7 V to 3.6 V |
-| 9 | `I2C_SCL` | core → SWB | LED driver(s) + descriptor EEPROM, 400 kHz (1 MHz allowed). Pull-ups (4.7 kΩ) on the core |
+| 9 | `I2C_SCL` | core → SWB | Descriptor EEPROM, 400 kHz (1 MHz allowed). Pull-ups (4.7 kΩ) on the core |
 | 10 | `I2C_SDA` | bidir | |
 | 11, 12, 13 | `GND` | — | Ground (also the LED return) |
 | 14, 15, 16 | `LED_5V` | core → SWB | Switched LED supply, ≤ 1.5 A total (≤ 0.5 A per contact), off by default |
 | 17 | `GND` | — | Ground (LED return) |
-| 18 | `LED_SDB` | core → SWB | LED driver hardware shutdown, active low |
+| 18 | `LED_DATA` | core → SWB | Data for the addressable LED chain, 3.0 V logic, buffered to 5 V on the switch board (D-58; was `LED_SDB`, the core net keeps that name until its next revision) |
 | 19, 20 | `ROW7`, `ROW6` | SWB → core | Matrix rows, read directly by MCU GPIOs (wake-capable, internal pull-downs) |
 | 21 | `CC1_B` | SWB → core | Port B CC1; Rd 5.1 kΩ and sensing on the core |
 | 22 | `ROW5` | SWB → core | Matrix row |
@@ -94,7 +94,7 @@ the MCU. Diodes run column → row (COL2ROW).
 | SWB-002 | Key pitch shall be 19.05 mm. | P1 | I |
 | SWB-003 | Keys 2u and wider shall have stabilizer footprints for both MX-style and Choc stabilizers. | P1 | I |
 | SWB-004 | Each key shall have one reverse-mount RGB LED placed for the switches' light windows; if one position cannot serve both families, Choc takes priority (OPEN-12). | P1 | T |
-| SWB-005 | LEDs shall be driven by I2C matrix LED driver(s) on the switch board, with hardware shutdown and a hard power cut. | P1 | M |
+| ~~SWB-005~~ | ~~LEDs shall be driven by I2C matrix LED driver(s) on the switch board, with hardware shutdown and a hard power cut.~~ Superseded by SWB-020 (D-58). | P1 | M |
 | SWB-006 | Every key shall have its own diode (full n-key rollover, no ghosting). | P1 | T |
 | SWB-007 | The matrix shall use ≤ 8 directly-read rows and shift-register-driven columns, so the interface is independent of keyboard size. | P1 | T |
 | SWB-008 | A descriptor EEPROM shall carry the data listed above; the generator writes it; the firmware configures itself from it. | P1 | T |
@@ -109,3 +109,4 @@ the MCU. Diodes run column → row (COL2ROW).
 | SWB-017 | Each key position shall accept a Kailh Choc v1/v2 hot-swap socket (CPG1350); the key footprint takes both switch generations (D-38). | P1 | T |
 | SWB-018 | The generator shall build a switch board for every size, style and standard the layout builder offers, from the builder's KO layout file; v1 starts with the owner's 65 % ISO-CH board. | P1 | T |
 | SWB-019 | With underglow selected in the layout file, the board shall carry underglow RGB LEDs on its underside on spare LED-driver channels (D-40 A, GEN-014). | P1 | T |
+| SWB-020 | Per-key and underglow LEDs shall be addressable RGB LEDs in one data chain from contact 18, powered only from `LED_5V` (so they draw nothing while the rail is off), with the data buffered to 5 V by a buffer that is unpowered with the rail (D-58). | P1 | T |
