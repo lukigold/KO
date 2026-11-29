@@ -269,6 +269,14 @@ class Sheet:
     paper: str = "A3"
     note: str = ""
     parts: list[Part] = field(default_factory=list)
+    # drawn layout (optional): parts at fixed positions with explicit wires; pins listed in `wired` get no stub
+    fixed: dict = field(default_factory=dict)          # ref -> (x, y, rot)
+    wired: dict = field(default_factory=dict)          # ref -> set of pin numbers wired by `wires`
+    wires: list = field(default_factory=list)          # ((x1, y1), (x2, y2))
+    junctions: list = field(default_factory=list)      # (x, y)
+    labels: list = field(default_factory=list)         # (x, y, net, (ux, uy)) at a wire end
+    texts: list = field(default_factory=list)          # (x, y, text, size)
+    text_at: dict = field(default_factory=dict)        # ref -> ((ref dx, dy), (value dx, dy), justify)
 
     def add(self, ref, lib_id, value, pins, **kw) -> Part:
         p = Part(ref, lib_id, value, pins, **kw)
@@ -431,10 +439,14 @@ class _SheetWriter:
         return len(net) * FONT * 0.85 + (3.5 if net in self.global_nets else 1.0)
 
     def render(self) -> str:
-        for paper in ("A4", "A3", "A2") if self.d.layout == "blocks" else dict.fromkeys([self.s.paper, "A4", "A3"]):
+        papers = [self.s.paper] if self.s.fixed else (("A4", "A3", "A2") if self.d.layout == "blocks"
+                                                       else dict.fromkeys([self.s.paper, "A4", "A3"]))
+        for paper in papers:
             try:
                 self.items, self.lib_ids, self.pwr = [], {}, 0
                 self.s.paper = paper
+                if self.s.fixed:
+                    return self._render_fixed()
                 return self._render_blocks() if self.d.layout == "blocks" else self._render()
             except _NoFit:
                 continue
@@ -675,6 +687,36 @@ class _SheetWriter:
             r = 0 if rot_xy(top_pin.x, top_pin.y, 0)[1] < 0 else 180
             self.place(c, csym, cpins, cnets, snap(cx + 10.16 * i), snap(oy + sym_b[1] + 3.81), cbbox, False, rot=r)
 
+    def _render_fixed(self) -> str:
+        w, h = PAPER[self.s.paper]
+        if self.s.note:
+            self.items.append(_text(self.s.note, 20.32, 15.24, self.u("note"), 1.8))
+        for part in self.s.parts:
+            sym = self.d.symbol(part.lib_id)
+            pins = symbol_pins(sym)
+            nets = self.d.resolve_pins(part)
+            x, y, rot = self.s.fixed[part.ref]
+            if x > w - 20 or y > h - 45:
+                raise _NoFit()
+            side_pins = any(p.outward()[0] != 0 for p in pins)
+            self.place(part, sym, pins, nets, snap(x), snap(y), symbol_bbox(sym, pins), side_pins, rot=rot,
+                       skip=self.s.wired.get(part.ref, set()))
+        for i, (a, b) in enumerate(self.s.wires):
+            self.wire((snap(a[0]), snap(a[1])), (snap(b[0]), snap(b[1])), f"fw{i}")
+        for i, (x, y) in enumerate(self.s.junctions):
+            self.items.append(["junction", ["at", fmt(snap(x)), fmt(snap(y))], ["diameter", "0"],
+                               ["color", "0", "0", "0", "0"], ["uuid", Str(self.u("j", str(i)))]])
+        for i, (x, y, net, u) in enumerate(self.s.labels):
+            if net == "GND":
+                self.gnd(snap(x), snap(y), {(0, 1): 0, (0, -1): 180, (1, 0): 90, (-1, 0): 270}[u], f"fl{i}")
+            elif net in self.d.power_nets:
+                self.power(snap(x), snap(y), net, {(0, -1): 0, (0, 1): 180, (1, 0): 270, (-1, 0): 90}[u], f"fl{i}")
+            else:
+                self.label(snap(x), snap(y), net, u, f"fl{i}")
+        for i, (x, y, t, size) in enumerate(self.s.texts):
+            self.items.append(_text(t, snap(x), snap(y), self.u("ft", str(i)), size))
+        return self._finish()
+
     def _finish(self) -> str:
         lib_symbols = ["lib_symbols"]
         for lib_id, sym in sorted(self.lib_ids.items()):
@@ -706,6 +748,9 @@ class _SheetWriter:
             ref_at, val_at, just = (ox, oy + by0 - 1.27), (ox, oy + by1 + 2.54), None
         else:
             ref_at, val_at, just = (ox + bx1 + 1.27, oy - 1.27), (ox + bx1 + 1.27, oy + 1.27), "left"
+        if part.ref in self.s.text_at:
+            (rdx, rdy), (vdx, vdy), just = self.s.text_at[part.ref]
+            ref_at, val_at = (ox + rdx, oy + rdy), (ox + vdx, oy + vdy)
         hidden_ref = part.ref.startswith("#")
         props = [
             ["property", Str("Reference"), Str(part.ref), ["at", fmt(ref_at[0]), fmt(ref_at[1]), "0"],
@@ -720,7 +765,7 @@ class _SheetWriter:
             props.append(["property", Str("LCSC"), Str(part.lcsc), ["at", fmt(ox), fmt(oy), "0"], effects(hide=True)])
         if part.mpn:
             props.append(["property", Str("MPN"), Str(part.mpn), ["at", fmt(ox), fmt(oy), "0"], effects(hide=True)])
-        if rot and not side_pins:                 # two-pin parts turned on their side: ref above, value below
+        if rot and not side_pins and part.ref not in self.s.text_at:   # two-pin parts on their side
             ref_at, val_at, just = (ox, oy - 2.54), (ox, oy + 2.54), None
             props[0][3] = ["at", fmt(ref_at[0]), fmt(ref_at[1]), "0"]
             props[1][3] = ["at", fmt(val_at[0]), fmt(val_at[1]), "0"]

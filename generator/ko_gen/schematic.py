@@ -13,7 +13,7 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "hardware" / "tools"))
-from kisch.schematic import Design, ic_symbol  # noqa: E402
+from kisch.schematic import Design, ic_symbol, symbol_pins  # noqa: E402
 
 PARTS = {r["key"]: r for r in csv.DictReader(open(ROOT / "hardware" / "switch" / "bom" / "parts.csv"))}
 FIXED = {   # verified by hand where the API search does not find the MPN (date of the check)
@@ -126,35 +126,87 @@ def build(b) -> Design:
         R(s, "R5", "100k", "R_100k_0402", "LED_DATA", "GND")
         C(s, "C4", "100n", "C_100n_0402", "LED_5V")
         C(s, "C5", "10u", "C_10u_0805", "LED_5V", fp=FP_C0805)
-    # ---------------------------------------------------------------- keys (one sheet per row)
+    # ---------------------------------------------------------------- key matrix, drawn as a grid
     keys = keys_sorted(b)
-    for r in range(b.rows):
-        s = d.sheet(f"Keys row {r}", f"keys_row{r}.kicad_sch", paper="A3",
-                    note=f"Row {r}: socket (Choc v1/v2 hot-swap) and diode per key, COL2ROW (SWB-006).")
-        for k in (k for k in keys if k.row == r):
-            node = f"K_{k.id}"
-            s.add(f"SW{k.ref}", "Switch:SW_Push", k.id, {"1": f"COL{k.col}", "2": node},
-                  footprint=KO + "Key_Choc_V1V2_Hotswap_CPG1350", **lcsc("J_CHOC_SOCKET"))
-            s.add(f"D{100 + k.ref}", "Device:D", "1N4148W", {"A": node, "K": f"ROW{r}"},
-                  footprint="Diode_SMD:D_SOD-123", **lcsc("D_1N4148W"))
+    DX, DY, X0, Y0 = 20.32, 25.4, 45.72, 50.8
+    width = X0 + DX * b.cols + 30
+    s = d.sheet("Key matrix", "key_matrix.kicad_sch", paper="A3" if width < 400 else "A2", note=(
+        "Key matrix, COL2ROW (SWB-006, SWB-007): a column line (from the 74HC595 chain) feeds the socket of every key in "
+        "that column; socket -> diode anode -> cathode on the row line (read by the MCU).\n"
+        "Drawn as on the board: columns left to right, rows top to bottom. Socket = Kailh CPG1350 for Choc v1/v2."))
+    col_y, row_x = {}, {}
+    for k in keys:
+        xc, yr = X0 + DX * k.col, Y0 + DY * (k.row + 1)
+        ys = yr - 10.16
+        sw, dd, node = f"SW{k.ref}", f"D{100 + k.ref}", f"K_{k.id}"
+        s.add(sw, "Switch:SW_Push", k.id, {"1": f"COL{k.col}", "2": node},
+              footprint=KO + "Key_Choc_V1V2_Hotswap_CPG1350", **lcsc("J_CHOC_SOCKET"))
+        s.add(dd, "Device:D", "1N4148W", {"A": node, "K": f"ROW{k.row}"},
+              footprint="Diode_SMD:D_SOD-123", **lcsc("D_1N4148W"))
+        s.fixed[sw] = (xc + 5.08, ys, 0)                       # pin 1 at (xc, ys), pin 2 at (xc + 10.16, ys)
+        s.fixed[dd] = (xc + 10.16, ys + 6.35, 90)              # anode up at ys + 2.54, cathode on the row line
+        s.wired[sw] = {"1", "2"}
+        s.wired[dd] = {"1", "2"}
+        s.wires.append(((xc + 10.16, ys), (xc + 10.16, ys + 2.54)))
+        col_y.setdefault(k.col, []).append(ys)
+        row_x.setdefault(k.row, []).append(xc + 10.16)
+    for c, ys in col_y.items():                                 # column line: label on top, taps at each socket
+        xc = X0 + DX * c
+        pts = [Y0 - 2.54] + sorted(ys)
+        for y0, y1 in zip(pts, pts[1:]):
+            s.wires.append(((xc, y0), (xc, y1)))
+        s.junctions += [(xc, y) for y in sorted(ys)[:-1]]
+        s.labels.append((xc, Y0 - 2.54, f"COL{c}", (0, -1)))
+    for r, xs in row_x.items():                                 # row line: label at the left, taps at each cathode
+        yr = Y0 + DY * (r + 1)
+        pts = [X0 - 12.7] + sorted(xs)
+        for x0, x1 in zip(pts, pts[1:]):
+            s.wires.append(((x0, yr), (x1, yr)))
+        s.junctions += [(x, yr) for x in sorted(xs)[:-1]]
+        s.labels.append((X0 - 12.7, yr, f"ROW{r}", (-1, 0)))
 
-    # ---------------------------------------------------------------- LEDs (data chain, D-58)
+    # ---------------------------------------------------------------- LEDs: the data chain drawn as a chain
     chain = sorted([(k.led[0], f"D{300 + k.ref}", "key", k.id) for k in keys if k.led]
                    + [(g.led[0], f"D{500 + i + 1}", "glow", "") for i, g in enumerate(b.glow) if g.led])
-    per_sheet = 24
+    per_row, per_sheet = 8, 40
+    LX, LY, LDX, LDY = 40.64, 50.8, 45.72, 40.64
     for part in range(0, len(chain), per_sheet):
         s = d.sheet(f"LEDs {part + 1}-{min(len(chain), part + per_sheet)}", f"leds_{part // per_sheet + 1}.kicad_sch",
-                    paper="A3", note="Addressable RGB LEDs in data-chain order (D-58): per-key SK6812MINI-E reverse mount, "
-                    "underglow WS2812B-2020 facing down; 100 nF at every LED.")
-        for n, ref, kind, kid in chain[part:part + per_sheet]:
-            dout = f"LED_D{n + 1}" if n + 1 < len(chain) else "NC"
-            if kind == "key":
-                s.add(ref, "kosw:SK6812MINI-E", "SK6812MINI-E", {"DIN": f"LED_D{n}", "DOUT": dout, "VDD": "LED_5V",
-                      "GND": "GND"}, footprint=KO + "LED_SK6812MINI-E_ReverseMount", **lcsc("LED_SK6812"))
-            else:
-                s.add(ref, "kosw:WS2812B-2020", "WS2812B-2020", {"DIN": f"LED_D{n}", "DOUT": dout, "VDD": "LED_5V",
-                      "GND": "GND"}, footprint=KO + "LED_WS2812B-2020", **lcsc("LED_WS2020"))
-            C(s, "C" + ref[1:], "100n", "C_100n_0402", "LED_5V")
+                    paper="A3", note="Addressable RGB LEDs in data-chain order (D-58), read like text: DOUT of each LED "
+                    "drives DIN of the next. Per key an SK6812MINI-E (reverse mount), underglow WS2812B-2020 (facing down).\n"
+                    "Each LED has its 100 nF beside it (C3nn / C5nn); D3nn is the LED of key SWnn, D5nn are the underglow LEDs.")
+        for i, (n, ref, kind, kid) in enumerate(chain[part:part + per_sheet]):
+            col, row = i % per_row, i // per_row
+            x, y = LX + LDX * col, LY + LDY * row
+            din, dout = f"LED_D{n}", (f"LED_D{n + 1}" if n + 1 < len(chain) else "NC")
+            lib = "kosw:SK6812MINI-E" if kind == "key" else "kosw:WS2812B-2020"
+            s.add(ref, lib, "SK6812MINI-E" if kind == "key" else "WS2812B-2020",
+                  {"DIN": din, "DOUT": dout, "VDD": "LED_5V", "GND": "GND"},
+                  footprint=KO + ("LED_SK6812MINI-E_ReverseMount" if kind == "key" else "LED_WS2812B-2020"),
+                  **lcsc("LED_SK6812" if kind == "key" else "LED_WS2020"))
+            s.fixed[ref] = (x, y, 0)
+            s.text_at[ref] = ((-8.89, -6.35), (-8.89, -3.81), "right")
+            cref = "C" + ref[1:]
+            C(s, cref, "100n", "C_100n_0402", "LED_5V")
+            s.fixed[cref] = (x + 15.24, y + 12.7, 0)             # below the data line, not across it
+            pins = {p.number: p for p in symbol_pins(d.symbol(lib))}
+            p_in = next(p for p in pins.values() if p.name == "DIN")
+            p_out = next(p for p in pins.values() if p.name == "DOUT")
+            ix, iy = x + p_in.x, y - p_in.y
+            ox, oy = x + p_out.x, y - p_out.y
+            s.wired[ref] = {p_in.number, p_out.number}
+            first_in_row, last_in_row = col == 0, (col == per_row - 1 or i == len(chain[part:part + per_sheet]) - 1)
+            if first_in_row:                                     # row start: label on a short lead
+                s.wires.append(((ix - 5.08, iy), (ix, iy)))
+                s.labels.append((ix - 5.08, iy, din, (-1, 0)))
+            if dout == "NC":
+                s.wired[ref].discard(p_out.number)
+            elif last_in_row:
+                s.wires.append(((ox, oy), (ox + 5.08, oy)))
+                s.labels.append((ox + 5.08, oy, dout, (1, 0)))
+            else:                                                # to the next LED's DIN
+                nx = LX + LDX * (col + 1) + p_in.x
+                s.wires.append(((ox, oy), (nx, oy)))
     return d
 
 

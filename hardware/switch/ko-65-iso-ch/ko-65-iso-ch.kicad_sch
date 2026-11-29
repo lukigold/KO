@@ -123,8 +123,8 @@
 		(fill
 			(color 0 0 0 0.0000)
 		)
-		(uuid "eb8fb269-2769-5d56-b238-221287a358fb")
-		(property "Sheetname" "Keys row 0"
+		(uuid "d9ec0076-899a-55b1-96fb-ac67489e64f3")
+		(property "Sheetname" "Key matrix"
 			(at 203.2 50.1 0)
 			(effects
 				(font
@@ -133,7 +133,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Sheetfile" "keys_row0.kicad_sch"
+		(property "Sheetfile" "key_matrix.kicad_sch"
 			(at 203.2 76.8 0)
 			(effects
 				(font
@@ -165,8 +165,8 @@
 		(fill
 			(color 0 0 0 0.0000)
 		)
-		(uuid "1e3f45bb-9a54-51d8-b185-ccf89890c8a6")
-		(property "Sheetname" "Keys row 1"
+		(uuid "85d09c82-369f-5e45-980b-d025e40a9d90")
+		(property "Sheetname" "LEDs 1-40"
 			(at 25.4 100.9 0)
 			(effects
 				(font
@@ -175,7 +175,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Sheetfile" "keys_row1.kicad_sch"
+		(property "Sheetfile" "leds_1.kicad_sch"
 			(at 25.4 127.6 0)
 			(effects
 				(font
@@ -207,8 +207,8 @@
 		(fill
 			(color 0 0 0 0.0000)
 		)
-		(uuid "df79f9f3-d6e5-5921-818e-e32d569b3d5e")
-		(property "Sheetname" "Keys row 2"
+		(uuid "4debd653-9c9b-5b28-86f2-e5737590153c")
+		(property "Sheetname" "LEDs 41-80"
 			(at 114.3 100.9 0)
 			(effects
 				(font
@@ -217,7 +217,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Sheetfile" "keys_row2.kicad_sch"
+		(property "Sheetfile" "leds_2.kicad_sch"
 			(at 114.3 127.6 0)
 			(effects
 				(font
@@ -249,8 +249,8 @@
 		(fill
 			(color 0 0 0 0.0000)
 		)
-		(uuid "de57f367-0716-5e7c-a126-8501f126e373")
-		(property "Sheetname" "Keys row 3"
+		(uuid "f5e2aa8e-40d5-51a7-9c68-b2cec14ee94a")
+		(property "Sheetname" "LEDs 81-87"
 			(at 203.2 100.9 0)
 			(effects
 				(font
@@ -259,7 +259,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Sheetfile" "keys_row3.kicad_sch"
+		(property "Sheetfile" "leds_3.kicad_sch"
 			(at 203.2 127.6 0)
 			(effects
 				(font
@@ -272,216 +272,6 @@
 			(project "ko-65-iso-ch"
 				(path "/0f3cfe9b-4165-512d-ba1f-8c453f7326fe"
 					(page "7")
-				)
-			)
-		)
-	)
-	(sheet
-		(at 25.4 152.4)
-		(size 63.5 25.4)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(stroke
-			(width 0.1524)
-			(type solid)
-		)
-		(fill
-			(color 0 0 0 0.0000)
-		)
-		(uuid "d1f39e8c-bbbc-54ae-8399-c7f9224d1c88")
-		(property "Sheetname" "Keys row 4"
-			(at 25.4 151.7 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Sheetfile" "keys_row4.kicad_sch"
-			(at 25.4 178.4 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(instances
-			(project "ko-65-iso-ch"
-				(path "/0f3cfe9b-4165-512d-ba1f-8c453f7326fe"
-					(page "8")
-				)
-			)
-		)
-	)
-	(sheet
-		(at 114.3 152.4)
-		(size 63.5 25.4)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(stroke
-			(width 0.1524)
-			(type solid)
-		)
-		(fill
-			(color 0 0 0 0.0000)
-		)
-		(uuid "85d09c82-369f-5e45-980b-d025e40a9d90")
-		(property "Sheetname" "LEDs 1-24"
-			(at 114.3 151.7 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Sheetfile" "leds_1.kicad_sch"
-			(at 114.3 178.4 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(instances
-			(project "ko-65-iso-ch"
-				(path "/0f3cfe9b-4165-512d-ba1f-8c453f7326fe"
-					(page "9")
-				)
-			)
-		)
-	)
-	(sheet
-		(at 203.2 152.4)
-		(size 63.5 25.4)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(stroke
-			(width 0.1524)
-			(type solid)
-		)
-		(fill
-			(color 0 0 0 0.0000)
-		)
-		(uuid "4debd653-9c9b-5b28-86f2-e5737590153c")
-		(property "Sheetname" "LEDs 25-48"
-			(at 203.2 151.7 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Sheetfile" "leds_2.kicad_sch"
-			(at 203.2 178.4 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(instances
-			(project "ko-65-iso-ch"
-				(path "/0f3cfe9b-4165-512d-ba1f-8c453f7326fe"
-					(page "10")
-				)
-			)
-		)
-	)
-	(sheet
-		(at 25.4 203.2)
-		(size 63.5 25.4)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(stroke
-			(width 0.1524)
-			(type solid)
-		)
-		(fill
-			(color 0 0 0 0.0000)
-		)
-		(uuid "f5e2aa8e-40d5-51a7-9c68-b2cec14ee94a")
-		(property "Sheetname" "LEDs 49-72"
-			(at 25.4 202.5 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Sheetfile" "leds_3.kicad_sch"
-			(at 25.4 229.2 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(instances
-			(project "ko-65-iso-ch"
-				(path "/0f3cfe9b-4165-512d-ba1f-8c453f7326fe"
-					(page "11")
-				)
-			)
-		)
-	)
-	(sheet
-		(at 114.3 203.2)
-		(size 63.5 25.4)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(stroke
-			(width 0.1524)
-			(type solid)
-		)
-		(fill
-			(color 0 0 0 0.0000)
-		)
-		(uuid "049024ff-8cf2-5356-82fc-2e95efc9dba0")
-		(property "Sheetname" "LEDs 73-87"
-			(at 114.3 202.5 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Sheetfile" "leds_4.kicad_sch"
-			(at 114.3 229.2 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(instances
-			(project "ko-65-iso-ch"
-				(path "/0f3cfe9b-4165-512d-ba1f-8c453f7326fe"
-					(page "12")
 				)
 			)
 		)
