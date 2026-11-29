@@ -2118,7 +2118,7 @@
 			(embedded_fonts no)
 		)
 	)
-	(text "BMD-340 (nRF52840) in normal (LV) mode: VCC = VCCH = 3.0 V. USB PHY powered from VBUS (pin 66).\nPins marked (LF) are 'standard drive, low frequency I/O only': used for rows and static signals. SPI, I2C and UART use full-speed pins.\n32.768 kHz crystal ECS-.327-12.5-34B (CL 12.5 pF) with 18 pF load capacitors. I2C pull-ups 4.7 kOhm to 3V0."
+	(text "BMD-340 (nRF52840) in normal (LV) mode: VCC = VCCH = 3.0 V. USB PHY powered from VBUS (pin 66).\nPins marked (LF) are 'standard drive, low frequency I/O only': used for rows and static signals. SPI, I2C and UART use full-speed pins.\n32.768 kHz crystal ECS-.327-12.5-34B (CL 12.5 pF) with 18 pF load capacitors. I2C pull-ups 4.7 kOhm to 3V0.\nPCB blocks: B13 radio module + decoupling, B14 crystal, B08 I2C pull-ups."
 		(exclude_from_sim no)
 		(at 20.32 15.24 0)
 		(effects

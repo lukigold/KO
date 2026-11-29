@@ -2222,7 +2222,7 @@
 			(embedded_fonts no)
 		)
 	)
-	(text "Solder pads for wires (D-43): SWD (J501), haptic driver (J503, CORE-064), underglow strip (J504), with test points\non the remaining rails and USB (CORE-063). The rev A expansion header was dropped with the strip layout (D-42)."
+	(text "Solder pads for wires (D-43): SWD (J501), haptic driver (J503, CORE-064), underglow strip (J504), with test points\non the remaining rails and USB (CORE-063). The rev A expansion header was dropped with the strip layout (D-42).\nPCB blocks: B16 SWD pads, B17 haptic pads, B18 underglow port; test points TP5xx sit on their nets."
 		(exclude_from_sim no)
 		(at 20.32 15.24 0)
 		(effects

@@ -2283,7 +2283,7 @@
 		)
 		(uuid "b3ab8cdb-094b-5049-ba36-cf403a1a0d7a")
 	)
-	(text "1  3.0 V LDO TPS7A0230  -  on/off by the power switch pads J103"
+	(text "B09  3.0 V LDO TPS7A0230  -  on/off by the power switch pads J103"
 		(exclude_from_sim no)
 		(at 27.94 43.18 0)
 		(effects
@@ -2307,7 +2307,7 @@
 		)
 		(uuid "2f711194-eafc-5114-8ae5-6642d9382457")
 	)
-	(text "2  5 V boost TPS61023  -  from the battery (SYS), enabled by the MCU"
+	(text "B10  5 V boost TPS61023  -  from the battery (SYS), enabled by the MCU"
 		(exclude_from_sim no)
 		(at 210.82 43.18 0)
 		(effects
@@ -2331,7 +2331,7 @@
 		)
 		(uuid "23bf8d86-5fc4-540d-8ff3-5915797fd92b")
 	)
-	(text "3  5 V mux TPS2116  -  VBUS while USB is present, else the boost"
+	(text "B11  5 V mux TPS2116  -  VBUS while USB is present, else the boost"
 		(exclude_from_sim no)
 		(at 27.94 147.32 0)
 		(effects
@@ -2355,7 +2355,7 @@
 		)
 		(uuid "7610860c-9e3d-575e-a75a-7cdd879e8466")
 	)
-	(text "4  LED rail switch AP22653  -  1.7 A limit, 0 uA when off"
+	(text "B12  LED rail switch AP22653  -  1.7 A limit, 0 uA when off"
 		(exclude_from_sim no)
 		(at 210.82 147.32 0)
 		(effects

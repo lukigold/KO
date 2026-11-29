@@ -263,7 +263,7 @@
         "microvia_diameter": 0.3,
         "microvia_drill": 0.1,
         "name": "Power",
-        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "pcb_color": "rgb(220, 40, 40)",
         "priority": 1,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
         "track_width": 0.6,
@@ -281,7 +281,7 @@
         "microvia_diameter": 0.3,
         "microvia_drill": 0.1,
         "name": "Supply",
-        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "pcb_color": "rgb(240, 150, 20)",
         "priority": 1,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
         "track_width": 0.3,
@@ -299,7 +299,7 @@
         "microvia_diameter": 0.3,
         "microvia_drill": 0.1,
         "name": "USB",
-        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "pcb_color": "rgb(40, 110, 230)",
         "priority": 0,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
         "track_width": 0.2,
@@ -365,6 +365,14 @@
       {
         "netclass": "USB",
         "pattern": "USB_D*"
+      },
+      {
+        "netclass": "USB",
+        "pattern": "USB_A_D*"
+      },
+      {
+        "netclass": "USB",
+        "pattern": "USB_B_D*"
       }
     ]
   },

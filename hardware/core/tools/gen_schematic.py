@@ -58,10 +58,10 @@ def draw_rails_sheet(s):
     passive sits next to the pin it serves; the wires inside the sheet come from the schematic router."""
     s.paper = "A3"
     s.autowire = True
-    s.boxes += [(25.4, 40.64, 200.66, 137.16, "1  3.0 V LDO TPS7A0230  -  on/off by the power switch pads J103"),
-                (208.28, 40.64, 401.32, 137.16, "2  5 V boost TPS61023  -  from the battery (SYS), enabled by the MCU"),
-                (25.4, 144.78, 200.66, 238.76, "3  5 V mux TPS2116  -  VBUS while USB is present, else the boost"),
-                (208.28, 144.78, 401.32, 238.76, "4  LED rail switch AP22653  -  1.7 A limit, 0 uA when off")]
+    s.boxes += [(25.4, 40.64, 200.66, 137.16, "B09  3.0 V LDO TPS7A0230  -  on/off by the power switch pads J103"),
+                (208.28, 40.64, 401.32, 137.16, "B10  5 V boost TPS61023  -  from the battery (SYS), enabled by the MCU"),
+                (25.4, 144.78, 200.66, 238.76, "B11  5 V mux TPS2116  -  VBUS while USB is present, else the boost"),
+                (208.28, 144.78, 401.32, 238.76, "B12  LED rail switch AP22653  -  1.7 A limit, 0 uA when off")]
     s.fixed.update({
         "J103": (60.96, 91.44, 180), "R107": (83.82, 99.06, 0), "U103": (124.46, 86.36, 0),
         "C110": (101.6, 73.66, 0), "C111": (147.32, 96.52, 0),
@@ -80,10 +80,10 @@ def draw_usb_sheet(s):
     s.paper = "A3"
     s.autowire = True
     F = s.fixed
-    s.boxes += [(25.4, 40.64, 152.4, 160.02, "1  USB-C port A  (computer or charger)  -  receptacle, ESD, CC 5.1k"),
-                (25.4, 167.64, 152.4, 236.22, "2  Port B  -  arrives from the switch board (contacts 1-6, 21, 23)"),
-                (160.02, 40.64, 284.48, 236.22, "3  VBUS mux TPS2121  -  port A first, else port B"),
-                (292.1, 40.64, 401.32, 236.22, "4  USB data switch TS3USB221A  -  data from the powered port")]
+    s.boxes += [(25.4, 40.64, 152.4, 160.02, "B01  USB-C port A  (computer or charger)  -  receptacle, ESD, CC 5.1k"),
+                (25.4, 167.64, 152.4, 236.22, "B02  Port B  -  arrives from the switch board (contacts 1-6, 21, 23)"),
+                (160.02, 40.64, 284.48, 236.22, "B03  VBUS mux TPS2121  -  port A first, else port B"),
+                (292.1, 40.64, 401.32, 236.22, "B04  USB data switch TS3USB221A  -  data from the powered port")]
     F.update({"J301": (55.88, 101.6, 0), "U301": (106.68, 81.28, 0), "U302": (106.68, 119.38, 0),
               "R301": (132.08, 132.08, 0), "R302": (142.24, 132.08, 0), "C302": (121.92, 144.78, 0),
               "R311": (50.8, 200.66, 0), "R312": (66.04, 200.66, 0), "C303": (88.9, 200.66, 0),
@@ -334,7 +334,8 @@ def TP(sheet, ref, net):
 s = design.sheet("Battery and charger", "power.kicad_sch", paper="A4", note=(
     "Battery and charger (CORE-001...006). BQ25628E charges the 1-cell LiPo from VBUS and powers SYS through its power path.\n"
     "ILIM = 5.1 kOhm limits input to 490 mA until firmware reads the USB-C current advertisement (CC1/CC2) and raises IINDPM.\n"
-    "TS network RT1 5.23 kOhm / RT2 30.1 kOhm for a 103AT 10 kOhm NTC taped to the cell (J102). MAX17048 at I2C 0x36, charger at 0x6A."))
+    "TS network RT1 5.23 kOhm / RT2 30.1 kOhm for a 103AT 10 kOhm NTC taped to the cell (J102). MAX17048 at I2C 0x36, charger at 0x6A.\n"
+    "PCB blocks (frames on the PCB, docs/design/core-routing-guide.md): B05 charger, B06 fuel gauge, B07 battery connector."))
 s.add("U101", "ko:BQ25628E", "BQ25628E", {
     "18": "VBUS", "17": "CHG_PMID", "4": "CHG_ILIM", "14": "CHG_CE", "7": "CHG_QON", "12": "I2C_SDA",
     "13": "I2C_SCL", "11": "CHG_INT", "3": "NC", "10": "NC", "16": "CHG_SW", "1": "CHG_BTST",
@@ -421,7 +422,8 @@ draw_rails_sheet(s)
 s = design.sheet("MCU and radio", "mcu_radio.kicad_sch", paper="A4", note=(
     "BMD-340 (nRF52840) in normal (LV) mode: VCC = VCCH = 3.0 V. USB PHY powered from VBUS (pin 66).\n"
     "Pins marked (LF) are 'standard drive, low frequency I/O only': used for rows and static signals. SPI, I2C and UART use full-speed pins.\n"
-    "32.768 kHz crystal ECS-.327-12.5-34B (CL 12.5 pF) with 18 pF load capacitors. I2C pull-ups 4.7 kOhm to 3V0."))
+    "32.768 kHz crystal ECS-.327-12.5-34B (CL 12.5 pF) with 18 pF load capacitors. I2C pull-ups 4.7 kOhm to 3V0.\n"
+    "PCB blocks: B13 radio module + decoupling, B14 crystal, B08 I2C pull-ups."))
 s.add("U201", "ko:BMD-340", "BMD-340-A-R", {
     # pins chosen for the 16 mm strip (D-43): the module's left pad column sits at the castellated edge and only
     # keeps its fixed-function pins (VCC, VBUS, USB); rows leave through the front pad row; port B's CC lines and
@@ -454,7 +456,7 @@ R(s, "R202", "4.7k", "R_4k7_0402", "I2C_SCL", "3V0")
 s = design.sheet("USB", "usb.kicad_sch", paper="A4", note=(
     "USB-C port A on the core (sink only, 5.1 kOhm Rd on CC1/CC2; CC1/CC2 also to MCU analog inputs for the source's\n"
     "current advertisement). Port B arrives from the switch board through the castellated contacts (its ESD sits there).\n"
-    "TPS2121 picks VBUS: port A while VBUS_A > 4.0 V, else port B; cut-off above 5.9 V, limit 3.5 A. Its ST pin\n"
+    "TPS2121 picks VBUS: port A while VBUS_A > 4.0 V, else port B; cut-off above 5.57 V (D-60), limit 3.5 A. Its ST pin\n"
     "(USB_SEL, high = port A) switches the TS3USB221A, so the data comes from the port that powers the board (CORE-066)."))
 s.add("J301", "Connector:USB_C_Receptacle_USB2.0_16P", "USB-C A", {
     "VBUS": "VBUS_A", "GND": "GND", "SHIELD": "GND", "CC1": "CC1", "CC2": "CC2", "A6": "USB_A_DP", "B6": "USB_A_DP",
@@ -509,7 +511,8 @@ SWB_PINOUT = {  # docs/contracts/switch-board.md - castellated contacts, v2 (D-4
 s = design.sheet("Switch board connector", "switchboard_conn.kicad_sch", paper="A4", note=(
     "33 castellated contacts on the core strip's left edge, soldered to the switch board's right edge (D-41).\n"
     "Pinout fixed by docs/contracts/switch-board.md (VLOGIC = 3V0 rail). Contacts 1-9 bring USB-C port B from the switch board.\n"
-    "Rows are read with the nRF52840's internal pull-downs (columns driven high through the shift-register chain)."))
+    "Rows are read with the nRF52840's internal pull-downs (columns driven high through the shift-register chain).\n"
+    "PCB block: B15 (J401 with C401 at 3V0 and C402 at LED_5V)."))
 s.add("J401", "Connector_Generic:Conn_01x33", "SWITCH BOARD", SWB_PINOUT,
       footprint="ko:Castellated_1x33_P2.00mm_Edge_1-17_18-33", in_bom=False, description="Castellated edge, no part")
 C(s, "C401", "100n", "C_100n_0402_16V", "3V0")
@@ -519,7 +522,8 @@ C(s, "C402", "10u", "C_10u_0603_10V", "LED_5V")
 
 s = design.sheet("Service and expansion", "service.kicad_sch", paper="A4", note=(
     "Solder pads for wires (D-43): SWD (J501), haptic driver (J503, CORE-064), underglow strip (J504), with test points\n"
-    "on the remaining rails and USB (CORE-063). The rev A expansion header was dropped with the strip layout (D-42)."))
+    "on the remaining rails and USB (CORE-063). The rev A expansion header was dropped with the strip layout (D-42).\n"
+    "PCB blocks: B16 SWD pads, B17 haptic pads, B18 underglow port; test points TP5xx sit on their nets."))
 s.add("J501", "Connector_Generic:Conn_01x05", "SWD PADS", {
     "1": "3V0", "2": "SWCLK", "3": "SWDIO", "4": "GND", "5": "NRESET"},   # pad order: D-46
     footprint="ko:WireGrid_SWD", in_bom=False, description="SWD wires to a debug probe (first flash, recovery)")

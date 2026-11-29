@@ -2730,7 +2730,7 @@
 		)
 		(uuid "1ee9ec94-98d6-5291-873c-acdddd771c0d")
 	)
-	(text "1  USB-C port A  (computer or charger)  -  receptacle, ESD, CC 5.1k"
+	(text "B01  USB-C port A  (computer or charger)  -  receptacle, ESD, CC 5.1k"
 		(exclude_from_sim no)
 		(at 27.94 43.18 0)
 		(effects
@@ -2754,7 +2754,7 @@
 		)
 		(uuid "eeb40da3-c2a4-5be4-8575-53ef8885fc35")
 	)
-	(text "2  Port B  -  arrives from the switch board (contacts 1-6, 21, 23)"
+	(text "B02  Port B  -  arrives from the switch board (contacts 1-6, 21, 23)"
 		(exclude_from_sim no)
 		(at 27.94 170.18 0)
 		(effects
@@ -2778,7 +2778,7 @@
 		)
 		(uuid "2f2df733-6681-527b-bfc2-8b6f4cb34e5c")
 	)
-	(text "3  VBUS mux TPS2121  -  port A first, else port B"
+	(text "B03  VBUS mux TPS2121  -  port A first, else port B"
 		(exclude_from_sim no)
 		(at 162.56 43.18 0)
 		(effects
@@ -2802,7 +2802,7 @@
 		)
 		(uuid "d202cc9a-be82-5fc3-92d6-2c8e399ee175")
 	)
-	(text "4  USB data switch TS3USB221A  -  data from the powered port"
+	(text "B04  USB data switch TS3USB221A  -  data from the powered port"
 		(exclude_from_sim no)
 		(at 294.64 43.18 0)
 		(effects
@@ -2813,7 +2813,7 @@
 		)
 		(uuid "2d73f3ec-ef6c-5782-9682-510f290599fc")
 	)
-	(text "USB-C port A on the core (sink only, 5.1 kOhm Rd on CC1/CC2; CC1/CC2 also to MCU analog inputs for the source's\ncurrent advertisement). Port B arrives from the switch board through the castellated contacts (its ESD sits there).\nTPS2121 picks VBUS: port A while VBUS_A > 4.0 V, else port B; cut-off above 5.9 V, limit 3.5 A. Its ST pin\n(USB_SEL, high = port A) switches the TS3USB221A, so the data comes from the port that powers the board (CORE-066)."
+	(text "USB-C port A on the core (sink only, 5.1 kOhm Rd on CC1/CC2; CC1/CC2 also to MCU analog inputs for the source's\ncurrent advertisement). Port B arrives from the switch board through the castellated contacts (its ESD sits there).\nTPS2121 picks VBUS: port A while VBUS_A > 4.0 V, else port B; cut-off above 5.57 V (D-60), limit 3.5 A. Its ST pin\n(USB_SEL, high = port A) switches the TS3USB221A, so the data comes from the port that powers the board (CORE-066)."
 		(exclude_from_sim no)
 		(at 20.32 15.24 0)
 		(effects

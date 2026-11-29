@@ -1686,7 +1686,7 @@
 			(embedded_fonts no)
 		)
 	)
-	(text "33 castellated contacts on the core strip's left edge, soldered to the switch board's right edge (D-41).\nPinout fixed by docs/contracts/switch-board.md (VLOGIC = 3V0 rail). Contacts 1-9 bring USB-C port B from the switch board.\nRows are read with the nRF52840's internal pull-downs (columns driven high through the shift-register chain)."
+	(text "33 castellated contacts on the core strip's left edge, soldered to the switch board's right edge (D-41).\nPinout fixed by docs/contracts/switch-board.md (VLOGIC = 3V0 rail). Contacts 1-9 bring USB-C port B from the switch board.\nRows are read with the nRF52840's internal pull-downs (columns driven high through the shift-register chain).\nPCB block: B15 (J401 with C401 at 3V0 and C402 at LED_5V)."
 		(exclude_from_sim no)
 		(at 20.32 15.24 0)
 		(effects
