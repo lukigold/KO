@@ -2460,6 +2460,147 @@
 			)
 		)
 	)
+	(symbol
+		(lib_id "Device:R")
+		(at 20.32 111.76 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "3dfd4e63-dab3-5916-a252-9a324939209f")
+		(property "Reference" "R1"
+			(at 22.606 110.49 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "33"
+			(at 22.606 113.03 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 20.32 111.76 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 20.32 111.76 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 20.32 111.76 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C25105"
+			(at 20.32 111.76 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "0402WGF330JTCE"
+			(at 20.32 111.76 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "caab39d9-259e-57ae-87fa-b3b163909655")
+		)
+		(pin "2"
+			(uuid "82d202bb-c8da-55dd-a0bd-e47303ea4218")
+		)
+		(instances
+			(project "ko-65-iso-ch"
+				(path "/0f3cfe9b-4165-512d-ba1f-8c453f7326fe/303d9020-5538-57fa-bb3d-888fca139826"
+					(reference "R1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 20.32 107.95)
+			(xy 20.32 105.41)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8552335c-414b-5bda-9d7d-2025541ecc83")
+	)
+	(global_label "COL_CLK"
+		(shape passive)
+		(at 20.32 105.41 90)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "47424d7f-f270-540a-9429-e731d2fe1d21")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 20.32 105.41 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 20.32 115.57)
+			(xy 20.32 118.11)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f175aece-5fbe-5445-99cb-2239c7754676")
+	)
+	(label "COL_SCK"
+		(at 20.32 118.11 270)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "c0ce0083-19e7-5da8-b829-0413bfdd7391")
+	)
 	(text "U10  74HC595"
 		(exclude_from_sim no)
 		(at 20.32 33.02 0)
@@ -5349,161 +5490,9 @@
 			)
 		)
 	)
-	(text "U4  74AHCT1G125"
-		(exclude_from_sim no)
-		(at 220.98 33.02 0)
-		(effects
-			(font
-				(size 1.6 1.6)
-			)
-			(justify left top)
-		)
-		(uuid "1bfb3056-5c21-5048-8533-50e2f03192e7")
-	)
 	(symbol
 		(lib_id "Device:R")
-		(at 22.86 116.84 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "3dfd4e63-dab3-5916-a252-9a324939209f")
-		(property "Reference" "R1"
-			(at 25.146 115.57 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "33"
-			(at 25.146 118.11 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
-			(at 22.86 116.84 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 22.86 116.84 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" ""
-			(at 22.86 116.84 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "LCSC" "C25105"
-			(at 22.86 116.84 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "MPN" "0402WGF330JTCE"
-			(at 22.86 116.84 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "caab39d9-259e-57ae-87fa-b3b163909655")
-		)
-		(pin "2"
-			(uuid "82d202bb-c8da-55dd-a0bd-e47303ea4218")
-		)
-		(instances
-			(project "ko-65-iso-ch"
-				(path "/0f3cfe9b-4165-512d-ba1f-8c453f7326fe/303d9020-5538-57fa-bb3d-888fca139826"
-					(reference "R1")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 22.86 113.03)
-			(xy 22.86 110.49)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "8552335c-414b-5bda-9d7d-2025541ecc83")
-	)
-	(global_label "COL_CLK"
-		(shape passive)
-		(at 22.86 110.49 90)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "47424d7f-f270-540a-9429-e731d2fe1d21")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 22.86 110.49 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 22.86 120.65)
-			(xy 22.86 123.19)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f175aece-5fbe-5445-99cb-2239c7754676")
-	)
-	(label "COL_SCK"
-		(at 22.86 123.19 270)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "c0ce0083-19e7-5da8-b829-0413bfdd7391")
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 35.56 116.84 0)
+		(at 223.52 96.52 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -5511,7 +5500,7 @@
 		(dnp no)
 		(uuid "101e3798-4fd6-5d8f-b47b-1eb2f9abf9a7")
 		(property "Reference" "R5"
-			(at 37.846 115.57 0)
+			(at 225.806 95.25 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5520,7 +5509,7 @@
 			)
 		)
 		(property "Value" "100k"
-			(at 37.846 118.11 0)
+			(at 225.806 97.79 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5529,7 +5518,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
-			(at 35.56 116.84 0)
+			(at 223.52 96.52 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5538,7 +5527,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 35.56 116.84 0)
+			(at 223.52 96.52 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5547,7 +5536,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 35.56 116.84 0)
+			(at 223.52 96.52 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5556,7 +5545,7 @@
 			)
 		)
 		(property "LCSC" "C25741"
-			(at 35.56 116.84 0)
+			(at 223.52 96.52 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5565,7 +5554,7 @@
 			)
 		)
 		(property "MPN" "0402WGF1003TCE"
-			(at 35.56 116.84 0)
+			(at 223.52 96.52 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5590,8 +5579,8 @@
 	)
 	(wire
 		(pts
-			(xy 35.56 113.03)
-			(xy 35.56 110.49)
+			(xy 223.52 92.71)
+			(xy 223.52 90.17)
 		)
 		(stroke
 			(width 0)
@@ -5601,7 +5590,7 @@
 	)
 	(global_label "LED_DATA"
 		(shape passive)
-		(at 35.56 110.49 90)
+		(at 223.52 90.17 90)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -5611,7 +5600,7 @@
 		)
 		(uuid "8a0f44c2-e33c-55fd-8414-11922e1def9c")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 35.56 110.49 0)
+			(at 223.52 90.17 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5622,8 +5611,8 @@
 	)
 	(wire
 		(pts
-			(xy 35.56 120.65)
-			(xy 35.56 123.19)
+			(xy 223.52 100.33)
+			(xy 223.52 102.87)
 		)
 		(stroke
 			(width 0)
@@ -5633,7 +5622,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 35.56 123.19 0)
+		(at 223.52 102.87 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -5641,7 +5630,7 @@
 		(dnp no)
 		(uuid "edd4a952-9a31-5938-8dae-4ed0647cbd78")
 		(property "Reference" "#PWR0328"
-			(at 35.56 123.19 0)
+			(at 223.52 102.87 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5650,7 +5639,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 35.56 127 0)
+			(at 223.52 106.68 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5658,7 +5647,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 35.56 123.19 0)
+			(at 223.52 102.87 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5667,7 +5656,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 35.56 123.19 0)
+			(at 223.52 102.87 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5676,7 +5665,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 35.56 123.19 0)
+			(at 223.52 102.87 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5695,6 +5684,17 @@
 				)
 			)
 		)
+	)
+	(text "U4  74AHCT1G125"
+		(exclude_from_sim no)
+		(at 220.98 33.02 0)
+		(effects
+			(font
+				(size 1.6 1.6)
+			)
+			(justify left top)
+		)
+		(uuid "1bfb3056-5c21-5048-8533-50e2f03192e7")
 	)
 	(embedded_fonts no)
 )

@@ -2868,6 +2868,356 @@
 			)
 		)
 	)
+	(symbol
+		(lib_id "Connector_Generic:Conn_01x02")
+		(at 35.56 86.36 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(uuid "f13f7ec2-8e34-5aa2-a3b4-39abf6501223")
+		(property "Reference" "J103"
+			(at 35.56 83.82 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "POWER SWITCH PADS"
+			(at 35.56 92.71 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "ko:WirePads_Switch"
+			(at 35.56 86.36 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 35.56 86.36 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Off-board power switch (SPST) soldered to pads"
+			(at 35.56 86.36 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "71cf3250-6e20-5729-baf9-6e9379f55082")
+		)
+		(pin "2"
+			(uuid "8888b917-9919-5165-8d4e-575ad30141e6")
+		)
+		(instances
+			(project "ko-core"
+				(path "/4614d36d-5410-5c37-b004-d94cd6991feb/b98ebd50-00cc-5c82-bdfb-00fea3e30061"
+					(reference "J103")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 30.48 86.36)
+			(xy 27.94 86.36)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7f45e86c-5162-54d1-8e4f-8964f5e86f20")
+	)
+	(symbol
+		(lib_id "ko:PWR_SYS")
+		(at 27.94 86.36 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "6b457c9f-8212-51d6-a8b6-102cd0fc7f41")
+		(property "Reference" "#PWR0306"
+			(at 27.94 86.36 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "SYS"
+			(at 24.13 86.36 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 27.94 86.36 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 27.94 86.36 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 27.94 86.36 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "8578a38e-8ee6-533e-9ff6-fa19817e697b")
+		)
+		(instances
+			(project "ko-core"
+				(path "/4614d36d-5410-5c37-b004-d94cd6991feb/b98ebd50-00cc-5c82-bdfb-00fea3e30061"
+					(reference "#PWR0306")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 30.48 88.9)
+			(xy 27.94 88.9)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3b42a80c-6b46-592b-9182-54a489dc716a")
+	)
+	(label "PWR_EN"
+		(at 27.94 88.9 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "4ddc1115-19a5-501a-abec-1d86de953522")
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 43.18 93.98 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "7e901a95-4a26-5c28-b899-ef55ba15590e")
+		(property "Reference" "R107"
+			(at 45.466 92.71 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "1M"
+			(at 45.466 95.25 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 43.18 93.98 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 43.18 93.98 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 43.18 93.98 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C26083"
+			(at 43.18 93.98 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "0402WGF1004TCE"
+			(at 43.18 93.98 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "d6029c73-c950-59c3-a9cf-008400e2ae42")
+		)
+		(pin "2"
+			(uuid "04ec90ab-6769-5a32-bd8f-30023a25017f")
+		)
+		(instances
+			(project "ko-core"
+				(path "/4614d36d-5410-5c37-b004-d94cd6991feb/b98ebd50-00cc-5c82-bdfb-00fea3e30061"
+					(reference "R107")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 43.18 90.17)
+			(xy 43.18 87.63)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "39d256bf-1d67-5255-ac87-1ed20921840c")
+	)
+	(label "PWR_EN"
+		(at 43.18 87.63 90)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "0c226a02-6a93-5a44-a227-c26850a307d1")
+	)
+	(wire
+		(pts
+			(xy 43.18 97.79)
+			(xy 43.18 100.33)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "32a0cc62-5775-5cd0-b973-59ada34a7a3c")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 43.18 100.33 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "793f805c-cdfc-56c5-9ffe-ea26a4be07b2")
+		(property "Reference" "#PWR0307"
+			(at 43.18 100.33 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 43.18 104.14 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 43.18 100.33 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 43.18 100.33 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 43.18 100.33 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "a63e79d3-a04f-59e1-a65d-3e0212854a2d")
+		)
+		(instances
+			(project "ko-core"
+				(path "/4614d36d-5410-5c37-b004-d94cd6991feb/b98ebd50-00cc-5c82-bdfb-00fea3e30061"
+					(reference "#PWR0307")
+					(unit 1)
+				)
+			)
+		)
+	)
 	(text "U103  TPS7A0230 (3.0 V)"
 		(exclude_from_sim no)
 		(at 20.32 33.02 0)
@@ -2996,7 +3346,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "de7a9b93-b9ef-535d-a7a4-349b275d4c2c")
-		(property "Reference" "#PWR0306"
+		(property "Reference" "#PWR0308"
 			(at 93.98 59.69 0)
 			(effects
 				(font
@@ -3046,7 +3396,7 @@
 		(instances
 			(project "ko-core"
 				(path "/4614d36d-5410-5c37-b004-d94cd6991feb/b98ebd50-00cc-5c82-bdfb-00fea3e30061"
-					(reference "#PWR0306")
+					(reference "#PWR0308")
 					(unit 1)
 				)
 			)
@@ -3104,7 +3454,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "86db5436-04d6-5255-ab49-a3d12137e5d1")
-		(property "Reference" "#PWR0307"
+		(property "Reference" "#PWR0309"
 			(at 119.38 60.96 0)
 			(effects
 				(font
@@ -3154,7 +3504,7 @@
 		(instances
 			(project "ko-core"
 				(path "/4614d36d-5410-5c37-b004-d94cd6991feb/b98ebd50-00cc-5c82-bdfb-00fea3e30061"
-					(reference "#PWR0307")
+					(reference "#PWR0309")
 					(unit 1)
 				)
 			)
@@ -3202,7 +3552,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "b211b43f-7897-5c06-b061-8aac5022430e")
-		(property "Reference" "#PWR0308"
+		(property "Reference" "#PWR0310"
 			(at 106.68 71.12 0)
 			(effects
 				(font
@@ -3252,7 +3602,7 @@
 		(instances
 			(project "ko-core"
 				(path "/4614d36d-5410-5c37-b004-d94cd6991feb/b98ebd50-00cc-5c82-bdfb-00fea3e30061"
-					(reference "#PWR0308")
+					(reference "#PWR0310")
 					(unit 1)
 				)
 			)
@@ -3396,7 +3746,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "332116b4-a618-5ba9-bb75-c80b2b0e6366")
-		(property "Reference" "#PWR0309"
+		(property "Reference" "#PWR0311"
 			(at 139.7 58.42 0)
 			(effects
 				(font
@@ -3446,7 +3796,7 @@
 		(instances
 			(project "ko-core"
 				(path "/4614d36d-5410-5c37-b004-d94cd6991feb/b98ebd50-00cc-5c82-bdfb-00fea3e30061"
-					(reference "#PWR0309")
+					(reference "#PWR0311")
 					(unit 1)
 				)
 			)
@@ -3559,7 +3909,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "edc0e932-d77f-5b54-90bc-ed50459806a8")
-		(property "Reference" "#PWR0310"
+		(property "Reference" "#PWR0312"
 			(at 162.56 48.26 0)
 			(effects
 				(font
@@ -3609,7 +3959,7 @@
 		(instances
 			(project "ko-core"
 				(path "/4614d36d-5410-5c37-b004-d94cd6991feb/b98ebd50-00cc-5c82-bdfb-00fea3e30061"
-					(reference "#PWR0310")
+					(reference "#PWR0312")
 					(unit 1)
 				)
 			)
@@ -3635,7 +3985,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "6d99cff7-ab62-530e-b0e9-0f01435e1b1c")
-		(property "Reference" "#PWR0311"
+		(property "Reference" "#PWR0313"
 			(at 162.56 60.96 0)
 			(effects
 				(font
@@ -3685,7 +4035,7 @@
 		(instances
 			(project "ko-core"
 				(path "/4614d36d-5410-5c37-b004-d94cd6991feb/b98ebd50-00cc-5c82-bdfb-00fea3e30061"
-					(reference "#PWR0311")
+					(reference "#PWR0313")
 					(unit 1)
 				)
 			)
@@ -3798,7 +4148,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "b2c8c0a9-8f7a-5460-800d-6599b481983d")
-		(property "Reference" "#PWR0312"
+		(property "Reference" "#PWR0314"
 			(at 172.72 48.26 0)
 			(effects
 				(font
@@ -3848,7 +4198,7 @@
 		(instances
 			(project "ko-core"
 				(path "/4614d36d-5410-5c37-b004-d94cd6991feb/b98ebd50-00cc-5c82-bdfb-00fea3e30061"
-					(reference "#PWR0312")
+					(reference "#PWR0314")
 					(unit 1)
 				)
 			)
@@ -3874,7 +4224,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "5c5c1f29-3a05-5429-883a-becc3aa1204d")
-		(property "Reference" "#PWR0313"
+		(property "Reference" "#PWR0315"
 			(at 172.72 60.96 0)
 			(effects
 				(font
@@ -3924,7 +4274,572 @@
 		(instances
 			(project "ko-core"
 				(path "/4614d36d-5410-5c37-b004-d94cd6991feb/b98ebd50-00cc-5c82-bdfb-00fea3e30061"
-					(reference "#PWR0313")
+					(reference "#PWR0315")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 83.82 91.44 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "842600ad-5bac-5655-b3ef-4870b0bec22e")
+		(property "Reference" "R108"
+			(at 86.106 90.17 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "1M"
+			(at 86.106 92.71 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 83.82 91.44 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 83.82 91.44 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 83.82 91.44 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C26083"
+			(at 83.82 91.44 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "0402WGF1004TCE"
+			(at 83.82 91.44 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "d27dcc51-fb0e-5150-b2dd-929532c647f0")
+		)
+		(pin "2"
+			(uuid "340452d0-b748-5ba5-a26f-59dfff50be46")
+		)
+		(instances
+			(project "ko-core"
+				(path "/4614d36d-5410-5c37-b004-d94cd6991feb/b98ebd50-00cc-5c82-bdfb-00fea3e30061"
+					(reference "R108")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 83.82 87.63)
+			(xy 83.82 85.09)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "372a4b18-6189-52de-ad2b-556a930b1f34")
+	)
+	(symbol
+		(lib_id "ko:PWR_VBOOST")
+		(at 83.82 85.09 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "c6dccdaf-af5d-5007-bbf7-f7bf3436f835")
+		(property "Reference" "#PWR0316"
+			(at 83.82 85.09 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "VBOOST"
+			(at 83.82 81.28 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 83.82 85.09 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 83.82 85.09 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 83.82 85.09 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "1eeb0bf1-00a8-5027-b711-909bbd0b224e")
+		)
+		(instances
+			(project "ko-core"
+				(path "/4614d36d-5410-5c37-b004-d94cd6991feb/b98ebd50-00cc-5c82-bdfb-00fea3e30061"
+					(reference "#PWR0316")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 83.82 95.25)
+			(xy 83.82 97.79)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "57f1e656-5932-5b09-a9bb-1b0fc6c7c682")
+	)
+	(label "BST_FB"
+		(at 83.82 97.79 270)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "376b06ff-44a3-5bc0-b843-71042f729ca4")
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 96.52 93.98 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "c6e08b38-9b1c-5be1-bbb7-794c5526b6ee")
+		(property "Reference" "R109"
+			(at 98.806 92.71 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "133k"
+			(at 98.806 95.25 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 96.52 93.98 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 96.52 93.98 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 96.52 93.98 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C25753"
+			(at 96.52 93.98 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "0402WGF1333TCE"
+			(at 96.52 93.98 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "14eae47a-6e7d-566a-bc67-f704dbda2b19")
+		)
+		(pin "2"
+			(uuid "51834a74-98e4-5309-adfa-fc234c03cb59")
+		)
+		(instances
+			(project "ko-core"
+				(path "/4614d36d-5410-5c37-b004-d94cd6991feb/b98ebd50-00cc-5c82-bdfb-00fea3e30061"
+					(reference "R109")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 96.52 90.17)
+			(xy 96.52 87.63)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b8334b3c-91af-5027-bafd-3817d9b75967")
+	)
+	(label "BST_FB"
+		(at 96.52 87.63 90)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "fc8de9e7-4c94-5479-b2a9-24222a060310")
+	)
+	(wire
+		(pts
+			(xy 96.52 97.79)
+			(xy 96.52 100.33)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "cc236273-aa8a-55ae-b660-f653d018825d")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 96.52 100.33 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "0a0ff4a1-2cba-5342-98bd-587bd787cb12")
+		(property "Reference" "#PWR0317"
+			(at 96.52 100.33 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 96.52 104.14 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 96.52 100.33 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 96.52 100.33 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 96.52 100.33 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "91885d4f-f898-5632-a372-e3d9f60501af")
+		)
+		(instances
+			(project "ko-core"
+				(path "/4614d36d-5410-5c37-b004-d94cd6991feb/b98ebd50-00cc-5c82-bdfb-00fea3e30061"
+					(reference "#PWR0317")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 109.22 99.06 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "edf5ac41-3c01-5939-b098-9cccec5333eb")
+		(property "Reference" "R110"
+			(at 111.506 97.79 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100k"
+			(at 111.506 100.33 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 109.22 99.06 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 109.22 99.06 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 109.22 99.06 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C25741"
+			(at 109.22 99.06 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "0402WGF1003TCE"
+			(at 109.22 99.06 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "b4e371b8-b2d9-53c0-a3db-7f97c2636e06")
+		)
+		(pin "2"
+			(uuid "6fd340d7-dfd0-5c17-a5c8-a055dbe1eab9")
+		)
+		(instances
+			(project "ko-core"
+				(path "/4614d36d-5410-5c37-b004-d94cd6991feb/b98ebd50-00cc-5c82-bdfb-00fea3e30061"
+					(reference "R110")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 109.22 95.25)
+			(xy 109.22 92.71)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "479b4e92-b3aa-5991-8d3b-32653d0461e7")
+	)
+	(global_label "BOOST_EN"
+		(shape passive)
+		(at 109.22 92.71 90)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "c4101f4f-5d38-5c09-8ab2-c4ab83d60d5d")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 109.22 92.71 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 109.22 102.87)
+			(xy 109.22 105.41)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "114920a0-75f4-508e-bc5d-90de388fa97a")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 109.22 105.41 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "23e15937-598b-548e-82d1-f4310f4def3b")
+		(property "Reference" "#PWR0318"
+			(at 109.22 105.41 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 109.22 109.22 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 109.22 105.41 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 109.22 105.41 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 109.22 105.41 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "f9e25a48-6f9f-580e-ae51-38f92121d867")
+		)
+		(instances
+			(project "ko-core"
+				(path "/4614d36d-5410-5c37-b004-d94cd6991feb/b98ebd50-00cc-5c82-bdfb-00fea3e30061"
+					(reference "#PWR0318")
 					(unit 1)
 				)
 			)
@@ -4064,7 +4979,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "67839c49-aea9-5170-b5ea-43dcc12154c6")
-		(property "Reference" "#PWR0314"
+		(property "Reference" "#PWR0319"
 			(at 198.12 59.69 0)
 			(effects
 				(font
@@ -4114,7 +5029,7 @@
 		(instances
 			(project "ko-core"
 				(path "/4614d36d-5410-5c37-b004-d94cd6991feb/b98ebd50-00cc-5c82-bdfb-00fea3e30061"
-					(reference "#PWR0314")
+					(reference "#PWR0319")
 					(unit 1)
 				)
 			)
@@ -4140,7 +5055,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "083e2fe8-e503-57f1-b378-7db81d19cc3e")
-		(property "Reference" "#PWR0315"
+		(property "Reference" "#PWR0320"
 			(at 198.12 62.23 0)
 			(effects
 				(font
@@ -4190,7 +5105,7 @@
 		(instances
 			(project "ko-core"
 				(path "/4614d36d-5410-5c37-b004-d94cd6991feb/b98ebd50-00cc-5c82-bdfb-00fea3e30061"
-					(reference "#PWR0315")
+					(reference "#PWR0320")
 					(unit 1)
 				)
 			)
@@ -4216,7 +5131,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "87dcd83d-558d-5d6f-a9b3-7afe56b709cd")
-		(property "Reference" "#PWR0316"
+		(property "Reference" "#PWR0321"
 			(at 198.12 64.77 0)
 			(effects
 				(font
@@ -4266,7 +5181,7 @@
 		(instances
 			(project "ko-core"
 				(path "/4614d36d-5410-5c37-b004-d94cd6991feb/b98ebd50-00cc-5c82-bdfb-00fea3e30061"
-					(reference "#PWR0316")
+					(reference "#PWR0321")
 					(unit 1)
 				)
 			)
@@ -4314,7 +5229,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "6a6d9064-7dc6-5673-a4cd-719e11d565c2")
-		(property "Reference" "#PWR0317"
+		(property "Reference" "#PWR0322"
 			(at 223.52 62.23 0)
 			(effects
 				(font
@@ -4364,7 +5279,7 @@
 		(instances
 			(project "ko-core"
 				(path "/4614d36d-5410-5c37-b004-d94cd6991feb/b98ebd50-00cc-5c82-bdfb-00fea3e30061"
-					(reference "#PWR0317")
+					(reference "#PWR0322")
 					(unit 1)
 				)
 			)
@@ -4394,7 +5309,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "f8cbf82c-a353-5eae-bbb3-c151206a7f67")
-		(property "Reference" "#PWR0318"
+		(property "Reference" "#PWR0323"
 			(at 210.82 76.2 0)
 			(effects
 				(font
@@ -4444,7 +5359,7 @@
 		(instances
 			(project "ko-core"
 				(path "/4614d36d-5410-5c37-b004-d94cd6991feb/b98ebd50-00cc-5c82-bdfb-00fea3e30061"
-					(reference "#PWR0318")
+					(reference "#PWR0323")
 					(unit 1)
 				)
 			)
@@ -4557,7 +5472,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "f6d1c891-0a48-52f8-bb25-b983c59e70b3")
-		(property "Reference" "#PWR0319"
+		(property "Reference" "#PWR0324"
 			(at 233.68 48.26 0)
 			(effects
 				(font
@@ -4607,7 +5522,7 @@
 		(instances
 			(project "ko-core"
 				(path "/4614d36d-5410-5c37-b004-d94cd6991feb/b98ebd50-00cc-5c82-bdfb-00fea3e30061"
-					(reference "#PWR0319")
+					(reference "#PWR0324")
 					(unit 1)
 				)
 			)
@@ -4633,7 +5548,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "b4f735b5-7f36-54e9-a974-2b4da9abf4b5")
-		(property "Reference" "#PWR0320"
+		(property "Reference" "#PWR0325"
 			(at 233.68 60.96 0)
 			(effects
 				(font
@@ -4683,7 +5598,7 @@
 		(instances
 			(project "ko-core"
 				(path "/4614d36d-5410-5c37-b004-d94cd6991feb/b98ebd50-00cc-5c82-bdfb-00fea3e30061"
-					(reference "#PWR0320")
+					(reference "#PWR0325")
 					(unit 1)
 				)
 			)
@@ -4796,7 +5711,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "028f0167-81bf-5c01-a740-fb3c0ce10edd")
-		(property "Reference" "#PWR0321"
+		(property "Reference" "#PWR0326"
 			(at 243.84 48.26 0)
 			(effects
 				(font
@@ -4846,7 +5761,7 @@
 		(instances
 			(project "ko-core"
 				(path "/4614d36d-5410-5c37-b004-d94cd6991feb/b98ebd50-00cc-5c82-bdfb-00fea3e30061"
-					(reference "#PWR0321")
+					(reference "#PWR0326")
 					(unit 1)
 				)
 			)
@@ -4872,7 +5787,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "ca0ecfc9-1009-5c34-9184-289da4dade0b")
-		(property "Reference" "#PWR0322"
+		(property "Reference" "#PWR0327"
 			(at 243.84 60.96 0)
 			(effects
 				(font
@@ -4922,7 +5837,7 @@
 		(instances
 			(project "ko-core"
 				(path "/4614d36d-5410-5c37-b004-d94cd6991feb/b98ebd50-00cc-5c82-bdfb-00fea3e30061"
-					(reference "#PWR0322")
+					(reference "#PWR0327")
 					(unit 1)
 				)
 			)
@@ -5035,7 +5950,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "526961f8-ae82-5251-8bcb-88bb30eb176d")
-		(property "Reference" "#PWR0323"
+		(property "Reference" "#PWR0328"
 			(at 254 48.26 0)
 			(effects
 				(font
@@ -5085,7 +6000,7 @@
 		(instances
 			(project "ko-core"
 				(path "/4614d36d-5410-5c37-b004-d94cd6991feb/b98ebd50-00cc-5c82-bdfb-00fea3e30061"
-					(reference "#PWR0323")
+					(reference "#PWR0328")
 					(unit 1)
 				)
 			)
@@ -5111,7 +6026,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "85de784b-1c6f-5d3e-80b3-63d42cbcbb8a")
-		(property "Reference" "#PWR0324"
+		(property "Reference" "#PWR0329"
 			(at 254 60.96 0)
 			(effects
 				(font
@@ -5161,7 +6076,377 @@
 		(instances
 			(project "ko-core"
 				(path "/4614d36d-5410-5c37-b004-d94cd6991feb/b98ebd50-00cc-5c82-bdfb-00fea3e30061"
-					(reference "#PWR0324")
+					(reference "#PWR0329")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 190.5 96.52 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "6e355999-4b21-5f8b-8a26-1e905ceb3e0a")
+		(property "Reference" "R111"
+			(at 192.786 95.25 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100k"
+			(at 192.786 97.79 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 190.5 96.52 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 190.5 96.52 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 190.5 96.52 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C25741"
+			(at 190.5 96.52 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "0402WGF1003TCE"
+			(at 190.5 96.52 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "d519d950-69a0-592b-8091-4dfc47033643")
+		)
+		(pin "2"
+			(uuid "5ba5c278-38f3-5b15-8d06-ae7ee3d04b50")
+		)
+		(instances
+			(project "ko-core"
+				(path "/4614d36d-5410-5c37-b004-d94cd6991feb/b98ebd50-00cc-5c82-bdfb-00fea3e30061"
+					(reference "R111")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 190.5 92.71)
+			(xy 190.5 90.17)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9657f9cd-7339-56bb-84b2-9a076b6299fa")
+	)
+	(symbol
+		(lib_id "ko:PWR_VBUS")
+		(at 190.5 90.17 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "f9330c60-b037-521b-94fb-8dbac96716b5")
+		(property "Reference" "#PWR0330"
+			(at 190.5 90.17 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "VBUS"
+			(at 190.5 86.36 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 190.5 90.17 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 190.5 90.17 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 190.5 90.17 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "6ace59af-4184-5df7-b816-d776775fc726")
+		)
+		(instances
+			(project "ko-core"
+				(path "/4614d36d-5410-5c37-b004-d94cd6991feb/b98ebd50-00cc-5c82-bdfb-00fea3e30061"
+					(reference "#PWR0330")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 190.5 100.33)
+			(xy 190.5 102.87)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c920df35-d2f3-54e3-a9ff-5d285bf3fda5")
+	)
+	(label "MUX_PR1"
+		(at 190.5 102.87 270)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "fce2820b-abe9-5cb7-a812-8ebfeebf8066")
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 203.2 101.6 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "b31d8169-5d28-57e9-8b66-9833d4710b2e")
+		(property "Reference" "R112"
+			(at 205.486 100.33 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "33k"
+			(at 205.486 102.87 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 203.2 101.6 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 203.2 101.6 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 203.2 101.6 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C25779"
+			(at 203.2 101.6 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "0402WGF3302TCE"
+			(at 203.2 101.6 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "da4dfc79-d71e-5161-9c79-bf1516aafa41")
+		)
+		(pin "2"
+			(uuid "2b51e723-4e2b-57b1-aaaa-84b928a15502")
+		)
+		(instances
+			(project "ko-core"
+				(path "/4614d36d-5410-5c37-b004-d94cd6991feb/b98ebd50-00cc-5c82-bdfb-00fea3e30061"
+					(reference "R112")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 203.2 97.79)
+			(xy 203.2 95.25)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "de104dfa-9010-5ad3-9bc6-9f67e0b671e8")
+	)
+	(label "MUX_PR1"
+		(at 203.2 95.25 90)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "fdbca489-df13-500c-9383-b628f94db992")
+	)
+	(wire
+		(pts
+			(xy 203.2 105.41)
+			(xy 203.2 107.95)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "557346f6-dc64-5bfd-9373-decf342c7284")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 203.2 107.95 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "c1da70f3-27eb-5af5-bc77-ca5669026dc2")
+		(property "Reference" "#PWR0331"
+			(at 203.2 107.95 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 203.2 111.76 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 203.2 107.95 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 203.2 107.95 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 203.2 107.95 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "b029e9a7-b359-55c8-8d8d-576125ad07ce")
+		)
+		(instances
+			(project "ko-core"
+				(path "/4614d36d-5410-5c37-b004-d94cd6991feb/b98ebd50-00cc-5c82-bdfb-00fea3e30061"
+					(reference "#PWR0331")
 					(unit 1)
 				)
 			)
@@ -5295,7 +6580,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "7ca32a24-58b5-5215-bbc3-0cae8e777d0c")
-		(property "Reference" "#PWR0325"
+		(property "Reference" "#PWR0332"
 			(at 281.94 59.69 0)
 			(effects
 				(font
@@ -5345,7 +6630,7 @@
 		(instances
 			(project "ko-core"
 				(path "/4614d36d-5410-5c37-b004-d94cd6991feb/b98ebd50-00cc-5c82-bdfb-00fea3e30061"
-					(reference "#PWR0325")
+					(reference "#PWR0332")
 					(unit 1)
 				)
 			)
@@ -5403,7 +6688,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "5427e5e6-dbdd-52a3-93dd-f15a7bd3b3a1")
-		(property "Reference" "#PWR0326"
+		(property "Reference" "#PWR0333"
 			(at 312.42 58.42 0)
 			(effects
 				(font
@@ -5453,7 +6738,7 @@
 		(instances
 			(project "ko-core"
 				(path "/4614d36d-5410-5c37-b004-d94cd6991feb/b98ebd50-00cc-5c82-bdfb-00fea3e30061"
-					(reference "#PWR0326")
+					(reference "#PWR0333")
 					(unit 1)
 				)
 			)
@@ -5511,7 +6796,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "9c5a8fda-8ac3-52cd-a64e-e11ec92699e0")
-		(property "Reference" "#PWR0327"
+		(property "Reference" "#PWR0334"
 			(at 297.18 71.12 0)
 			(effects
 				(font
@@ -5561,7 +6846,7 @@
 		(instances
 			(project "ko-core"
 				(path "/4614d36d-5410-5c37-b004-d94cd6991feb/b98ebd50-00cc-5c82-bdfb-00fea3e30061"
-					(reference "#PWR0327")
+					(reference "#PWR0334")
 					(unit 1)
 				)
 			)
@@ -5705,7 +6990,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "cea501e0-2744-5652-979e-61217939a0c6")
-		(property "Reference" "#PWR0328"
+		(property "Reference" "#PWR0335"
 			(at 332.74 63.5 0)
 			(effects
 				(font
@@ -5755,7 +7040,7 @@
 		(instances
 			(project "ko-core"
 				(path "/4614d36d-5410-5c37-b004-d94cd6991feb/b98ebd50-00cc-5c82-bdfb-00fea3e30061"
-					(reference "#PWR0328")
+					(reference "#PWR0335")
 					(unit 1)
 				)
 			)
@@ -5868,7 +7153,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "24ea79d7-188f-51e0-afb3-c11c2cfcc1b1")
-		(property "Reference" "#PWR0329"
+		(property "Reference" "#PWR0336"
 			(at 355.6 48.26 0)
 			(effects
 				(font
@@ -5918,7 +7203,7 @@
 		(instances
 			(project "ko-core"
 				(path "/4614d36d-5410-5c37-b004-d94cd6991feb/b98ebd50-00cc-5c82-bdfb-00fea3e30061"
-					(reference "#PWR0329")
+					(reference "#PWR0336")
 					(unit 1)
 				)
 			)
@@ -5944,7 +7229,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "c472e622-a431-5846-8125-092001ee2f38")
-		(property "Reference" "#PWR0330"
+		(property "Reference" "#PWR0337"
 			(at 355.6 60.96 0)
 			(effects
 				(font
@@ -5994,7 +7279,7 @@
 		(instances
 			(project "ko-core"
 				(path "/4614d36d-5410-5c37-b004-d94cd6991feb/b98ebd50-00cc-5c82-bdfb-00fea3e30061"
-					(reference "#PWR0330")
+					(reference "#PWR0337")
 					(unit 1)
 				)
 			)
@@ -6107,7 +7392,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "c913f3c9-8e66-571b-bce8-8f38179a6acb")
-		(property "Reference" "#PWR0331"
+		(property "Reference" "#PWR0338"
 			(at 365.76 48.26 0)
 			(effects
 				(font
@@ -6157,7 +7442,7 @@
 		(instances
 			(project "ko-core"
 				(path "/4614d36d-5410-5c37-b004-d94cd6991feb/b98ebd50-00cc-5c82-bdfb-00fea3e30061"
-					(reference "#PWR0331")
+					(reference "#PWR0338")
 					(unit 1)
 				)
 			)
@@ -6183,7 +7468,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "71e10394-1602-5693-ad5a-4657d28e2e64")
-		(property "Reference" "#PWR0332"
+		(property "Reference" "#PWR0339"
 			(at 365.76 60.96 0)
 			(effects
 				(font
@@ -6233,7 +7518,7 @@
 		(instances
 			(project "ko-core"
 				(path "/4614d36d-5410-5c37-b004-d94cd6991feb/b98ebd50-00cc-5c82-bdfb-00fea3e30061"
-					(reference "#PWR0332")
+					(reference "#PWR0339")
 					(unit 1)
 				)
 			)
@@ -6346,7 +7631,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "09fde587-cac0-54cd-aaf3-6a5f191f4298")
-		(property "Reference" "#PWR0333"
+		(property "Reference" "#PWR0340"
 			(at 375.92 48.26 0)
 			(effects
 				(font
@@ -6396,7 +7681,7 @@
 		(instances
 			(project "ko-core"
 				(path "/4614d36d-5410-5c37-b004-d94cd6991feb/b98ebd50-00cc-5c82-bdfb-00fea3e30061"
-					(reference "#PWR0333")
+					(reference "#PWR0340")
 					(unit 1)
 				)
 			)
@@ -6422,7 +7707,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "ddf24cf2-7569-5a95-bd14-8b14837b0ec4")
-		(property "Reference" "#PWR0334"
+		(property "Reference" "#PWR0341"
 			(at 375.92 60.96 0)
 			(effects
 				(font
@@ -6472,1302 +7757,6 @@
 		(instances
 			(project "ko-core"
 				(path "/4614d36d-5410-5c37-b004-d94cd6991feb/b98ebd50-00cc-5c82-bdfb-00fea3e30061"
-					(reference "#PWR0334")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(text "U106  AP22653"
-		(exclude_from_sim no)
-		(at 271.78 33.02 0)
-		(effects
-			(font
-				(size 1.6 1.6)
-			)
-			(justify left top)
-		)
-		(uuid "1172a9c3-b2c9-5479-ac41-ccf6626b30f3")
-	)
-	(symbol
-		(lib_id "Connector_Generic:Conn_01x02")
-		(at 38.1 96.52 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(dnp no)
-		(uuid "f13f7ec2-8e34-5aa2-a3b4-39abf6501223")
-		(property "Reference" "J103"
-			(at 38.1 93.98 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "POWER SWITCH PADS"
-			(at 38.1 102.87 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "ko:WirePads_Switch"
-			(at 38.1 96.52 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 38.1 96.52 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Off-board power switch (SPST) soldered to pads"
-			(at 38.1 96.52 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "71cf3250-6e20-5729-baf9-6e9379f55082")
-		)
-		(pin "2"
-			(uuid "8888b917-9919-5165-8d4e-575ad30141e6")
-		)
-		(instances
-			(project "ko-core"
-				(path "/4614d36d-5410-5c37-b004-d94cd6991feb/b98ebd50-00cc-5c82-bdfb-00fea3e30061"
-					(reference "J103")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 33.02 96.52)
-			(xy 30.48 96.52)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "7f45e86c-5162-54d1-8e4f-8964f5e86f20")
-	)
-	(symbol
-		(lib_id "ko:PWR_SYS")
-		(at 30.48 96.52 90)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "6b457c9f-8212-51d6-a8b6-102cd0fc7f41")
-		(property "Reference" "#PWR0335"
-			(at 30.48 96.52 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Value" "SYS"
-			(at 26.67 96.52 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 30.48 96.52 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 30.48 96.52 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" ""
-			(at 30.48 96.52 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "8578a38e-8ee6-533e-9ff6-fa19817e697b")
-		)
-		(instances
-			(project "ko-core"
-				(path "/4614d36d-5410-5c37-b004-d94cd6991feb/b98ebd50-00cc-5c82-bdfb-00fea3e30061"
-					(reference "#PWR0335")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 33.02 99.06)
-			(xy 30.48 99.06)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "3b42a80c-6b46-592b-9182-54a489dc716a")
-	)
-	(label "PWR_EN"
-		(at 30.48 99.06 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "4ddc1115-19a5-501a-abec-1d86de953522")
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 45.72 104.14 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "7e901a95-4a26-5c28-b899-ef55ba15590e")
-		(property "Reference" "R107"
-			(at 48.006 102.87 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "1M"
-			(at 48.006 105.41 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
-			(at 45.72 104.14 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 45.72 104.14 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" ""
-			(at 45.72 104.14 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "LCSC" "C26083"
-			(at 45.72 104.14 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "MPN" "0402WGF1004TCE"
-			(at 45.72 104.14 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "d6029c73-c950-59c3-a9cf-008400e2ae42")
-		)
-		(pin "2"
-			(uuid "04ec90ab-6769-5a32-bd8f-30023a25017f")
-		)
-		(instances
-			(project "ko-core"
-				(path "/4614d36d-5410-5c37-b004-d94cd6991feb/b98ebd50-00cc-5c82-bdfb-00fea3e30061"
-					(reference "R107")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 45.72 100.33)
-			(xy 45.72 97.79)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "39d256bf-1d67-5255-ac87-1ed20921840c")
-	)
-	(label "PWR_EN"
-		(at 45.72 97.79 90)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "0c226a02-6a93-5a44-a227-c26850a307d1")
-	)
-	(wire
-		(pts
-			(xy 45.72 107.95)
-			(xy 45.72 110.49)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "32a0cc62-5775-5cd0-b973-59ada34a7a3c")
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 45.72 110.49 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "793f805c-cdfc-56c5-9ffe-ea26a4be07b2")
-		(property "Reference" "#PWR0336"
-			(at 45.72 110.49 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Value" "GND"
-			(at 45.72 114.3 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 45.72 110.49 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 45.72 110.49 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" ""
-			(at 45.72 110.49 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "a63e79d3-a04f-59e1-a65d-3e0212854a2d")
-		)
-		(instances
-			(project "ko-core"
-				(path "/4614d36d-5410-5c37-b004-d94cd6991feb/b98ebd50-00cc-5c82-bdfb-00fea3e30061"
-					(reference "#PWR0336")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 58.42 101.6 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "842600ad-5bac-5655-b3ef-4870b0bec22e")
-		(property "Reference" "R108"
-			(at 60.706 100.33 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "1M"
-			(at 60.706 102.87 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
-			(at 58.42 101.6 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 58.42 101.6 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" ""
-			(at 58.42 101.6 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "LCSC" "C26083"
-			(at 58.42 101.6 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "MPN" "0402WGF1004TCE"
-			(at 58.42 101.6 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "d27dcc51-fb0e-5150-b2dd-929532c647f0")
-		)
-		(pin "2"
-			(uuid "340452d0-b748-5ba5-a26f-59dfff50be46")
-		)
-		(instances
-			(project "ko-core"
-				(path "/4614d36d-5410-5c37-b004-d94cd6991feb/b98ebd50-00cc-5c82-bdfb-00fea3e30061"
-					(reference "R108")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 58.42 97.79)
-			(xy 58.42 95.25)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "372a4b18-6189-52de-ad2b-556a930b1f34")
-	)
-	(symbol
-		(lib_id "ko:PWR_VBOOST")
-		(at 58.42 95.25 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "c6dccdaf-af5d-5007-bbf7-f7bf3436f835")
-		(property "Reference" "#PWR0337"
-			(at 58.42 95.25 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Value" "VBOOST"
-			(at 58.42 91.44 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 58.42 95.25 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 58.42 95.25 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" ""
-			(at 58.42 95.25 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "1eeb0bf1-00a8-5027-b711-909bbd0b224e")
-		)
-		(instances
-			(project "ko-core"
-				(path "/4614d36d-5410-5c37-b004-d94cd6991feb/b98ebd50-00cc-5c82-bdfb-00fea3e30061"
-					(reference "#PWR0337")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 58.42 105.41)
-			(xy 58.42 107.95)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "57f1e656-5932-5b09-a9bb-1b0fc6c7c682")
-	)
-	(label "BST_FB"
-		(at 58.42 107.95 270)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "376b06ff-44a3-5bc0-b843-71042f729ca4")
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 71.12 104.14 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "c6e08b38-9b1c-5be1-bbb7-794c5526b6ee")
-		(property "Reference" "R109"
-			(at 73.406 102.87 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "133k"
-			(at 73.406 105.41 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
-			(at 71.12 104.14 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 71.12 104.14 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" ""
-			(at 71.12 104.14 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "LCSC" "C25753"
-			(at 71.12 104.14 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "MPN" "0402WGF1333TCE"
-			(at 71.12 104.14 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "14eae47a-6e7d-566a-bc67-f704dbda2b19")
-		)
-		(pin "2"
-			(uuid "51834a74-98e4-5309-adfa-fc234c03cb59")
-		)
-		(instances
-			(project "ko-core"
-				(path "/4614d36d-5410-5c37-b004-d94cd6991feb/b98ebd50-00cc-5c82-bdfb-00fea3e30061"
-					(reference "R109")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 71.12 100.33)
-			(xy 71.12 97.79)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "b8334b3c-91af-5027-bafd-3817d9b75967")
-	)
-	(label "BST_FB"
-		(at 71.12 97.79 90)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "fc8de9e7-4c94-5479-b2a9-24222a060310")
-	)
-	(wire
-		(pts
-			(xy 71.12 107.95)
-			(xy 71.12 110.49)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "cc236273-aa8a-55ae-b660-f653d018825d")
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 71.12 110.49 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "0a0ff4a1-2cba-5342-98bd-587bd787cb12")
-		(property "Reference" "#PWR0338"
-			(at 71.12 110.49 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Value" "GND"
-			(at 71.12 114.3 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 71.12 110.49 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 71.12 110.49 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" ""
-			(at 71.12 110.49 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "91885d4f-f898-5632-a372-e3d9f60501af")
-		)
-		(instances
-			(project "ko-core"
-				(path "/4614d36d-5410-5c37-b004-d94cd6991feb/b98ebd50-00cc-5c82-bdfb-00fea3e30061"
-					(reference "#PWR0338")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 83.82 109.22 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "edf5ac41-3c01-5939-b098-9cccec5333eb")
-		(property "Reference" "R110"
-			(at 86.106 107.95 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "100k"
-			(at 86.106 110.49 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
-			(at 83.82 109.22 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 83.82 109.22 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" ""
-			(at 83.82 109.22 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "LCSC" "C25741"
-			(at 83.82 109.22 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "MPN" "0402WGF1003TCE"
-			(at 83.82 109.22 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "b4e371b8-b2d9-53c0-a3db-7f97c2636e06")
-		)
-		(pin "2"
-			(uuid "6fd340d7-dfd0-5c17-a5c8-a055dbe1eab9")
-		)
-		(instances
-			(project "ko-core"
-				(path "/4614d36d-5410-5c37-b004-d94cd6991feb/b98ebd50-00cc-5c82-bdfb-00fea3e30061"
-					(reference "R110")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 83.82 105.41)
-			(xy 83.82 102.87)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "479b4e92-b3aa-5991-8d3b-32653d0461e7")
-	)
-	(global_label "BOOST_EN"
-		(shape passive)
-		(at 83.82 102.87 90)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "c4101f4f-5d38-5c09-8ab2-c4ab83d60d5d")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 83.82 102.87 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 83.82 113.03)
-			(xy 83.82 115.57)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "114920a0-75f4-508e-bc5d-90de388fa97a")
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 83.82 115.57 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "23e15937-598b-548e-82d1-f4310f4def3b")
-		(property "Reference" "#PWR0339"
-			(at 83.82 115.57 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Value" "GND"
-			(at 83.82 119.38 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 83.82 115.57 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 83.82 115.57 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" ""
-			(at 83.82 115.57 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "f9e25a48-6f9f-580e-ae51-38f92121d867")
-		)
-		(instances
-			(project "ko-core"
-				(path "/4614d36d-5410-5c37-b004-d94cd6991feb/b98ebd50-00cc-5c82-bdfb-00fea3e30061"
-					(reference "#PWR0339")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 99.06 101.6 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "6e355999-4b21-5f8b-8a26-1e905ceb3e0a")
-		(property "Reference" "R111"
-			(at 101.346 100.33 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "100k"
-			(at 101.346 102.87 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
-			(at 99.06 101.6 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 99.06 101.6 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" ""
-			(at 99.06 101.6 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "LCSC" "C25741"
-			(at 99.06 101.6 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "MPN" "0402WGF1003TCE"
-			(at 99.06 101.6 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "d519d950-69a0-592b-8091-4dfc47033643")
-		)
-		(pin "2"
-			(uuid "5ba5c278-38f3-5b15-8d06-ae7ee3d04b50")
-		)
-		(instances
-			(project "ko-core"
-				(path "/4614d36d-5410-5c37-b004-d94cd6991feb/b98ebd50-00cc-5c82-bdfb-00fea3e30061"
-					(reference "R111")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 99.06 97.79)
-			(xy 99.06 95.25)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "9657f9cd-7339-56bb-84b2-9a076b6299fa")
-	)
-	(symbol
-		(lib_id "ko:PWR_VBUS")
-		(at 99.06 95.25 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "f9330c60-b037-521b-94fb-8dbac96716b5")
-		(property "Reference" "#PWR0340"
-			(at 99.06 95.25 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Value" "VBUS"
-			(at 99.06 91.44 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 99.06 95.25 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 99.06 95.25 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" ""
-			(at 99.06 95.25 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "6ace59af-4184-5df7-b816-d776775fc726")
-		)
-		(instances
-			(project "ko-core"
-				(path "/4614d36d-5410-5c37-b004-d94cd6991feb/b98ebd50-00cc-5c82-bdfb-00fea3e30061"
-					(reference "#PWR0340")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 99.06 105.41)
-			(xy 99.06 107.95)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "c920df35-d2f3-54e3-a9ff-5d285bf3fda5")
-	)
-	(label "MUX_PR1"
-		(at 99.06 107.95 270)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "fce2820b-abe9-5cb7-a812-8ebfeebf8066")
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 111.76 106.68 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "b31d8169-5d28-57e9-8b66-9833d4710b2e")
-		(property "Reference" "R112"
-			(at 114.046 105.41 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "33k"
-			(at 114.046 107.95 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
-			(at 111.76 106.68 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 111.76 106.68 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" ""
-			(at 111.76 106.68 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "LCSC" "C25779"
-			(at 111.76 106.68 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "MPN" "0402WGF3302TCE"
-			(at 111.76 106.68 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "da4dfc79-d71e-5161-9c79-bf1516aafa41")
-		)
-		(pin "2"
-			(uuid "2b51e723-4e2b-57b1-aaaa-84b928a15502")
-		)
-		(instances
-			(project "ko-core"
-				(path "/4614d36d-5410-5c37-b004-d94cd6991feb/b98ebd50-00cc-5c82-bdfb-00fea3e30061"
-					(reference "R112")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 111.76 102.87)
-			(xy 111.76 100.33)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "de104dfa-9010-5ad3-9bc6-9f67e0b671e8")
-	)
-	(label "MUX_PR1"
-		(at 111.76 100.33 90)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "fdbca489-df13-500c-9383-b628f94db992")
-	)
-	(wire
-		(pts
-			(xy 111.76 110.49)
-			(xy 111.76 113.03)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "557346f6-dc64-5bfd-9373-decf342c7284")
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 111.76 113.03 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "c1da70f3-27eb-5af5-bc77-ca5669026dc2")
-		(property "Reference" "#PWR0341"
-			(at 111.76 113.03 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Value" "GND"
-			(at 111.76 116.84 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 111.76 113.03 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 111.76 113.03 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" ""
-			(at 111.76 113.03 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "b029e9a7-b359-55c8-8d8d-576125ad07ce")
-		)
-		(instances
-			(project "ko-core"
-				(path "/4614d36d-5410-5c37-b004-d94cd6991feb/b98ebd50-00cc-5c82-bdfb-00fea3e30061"
 					(reference "#PWR0341")
 					(unit 1)
 				)
@@ -7776,7 +7765,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 124.46 106.68 0)
+		(at 271.78 96.52 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -7784,7 +7773,7 @@
 		(dnp no)
 		(uuid "6e40050d-5a11-58f5-bca9-e18e4ebefc11")
 		(property "Reference" "R114"
-			(at 126.746 105.41 0)
+			(at 274.066 95.25 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7793,7 +7782,7 @@
 			)
 		)
 		(property "Value" "100k"
-			(at 126.746 107.95 0)
+			(at 274.066 97.79 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7802,7 +7791,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
-			(at 124.46 106.68 0)
+			(at 271.78 96.52 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7811,7 +7800,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 124.46 106.68 0)
+			(at 271.78 96.52 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7820,7 +7809,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 124.46 106.68 0)
+			(at 271.78 96.52 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7829,7 +7818,7 @@
 			)
 		)
 		(property "LCSC" "C25741"
-			(at 124.46 106.68 0)
+			(at 271.78 96.52 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7838,7 +7827,7 @@
 			)
 		)
 		(property "MPN" "0402WGF1003TCE"
-			(at 124.46 106.68 0)
+			(at 271.78 96.52 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7863,8 +7852,8 @@
 	)
 	(wire
 		(pts
-			(xy 124.46 102.87)
-			(xy 124.46 100.33)
+			(xy 271.78 92.71)
+			(xy 271.78 90.17)
 		)
 		(stroke
 			(width 0)
@@ -7874,7 +7863,7 @@
 	)
 	(global_label "LED_EN"
 		(shape passive)
-		(at 124.46 100.33 90)
+		(at 271.78 90.17 90)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -7884,7 +7873,7 @@
 		)
 		(uuid "6451c914-cc30-5fba-a62e-30bad3930fe3")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 124.46 100.33 0)
+			(at 271.78 90.17 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7895,8 +7884,8 @@
 	)
 	(wire
 		(pts
-			(xy 124.46 110.49)
-			(xy 124.46 113.03)
+			(xy 271.78 100.33)
+			(xy 271.78 102.87)
 		)
 		(stroke
 			(width 0)
@@ -7906,7 +7895,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 124.46 113.03 0)
+		(at 271.78 102.87 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -7914,7 +7903,7 @@
 		(dnp no)
 		(uuid "0c78411f-8ead-5ffb-bac8-6ac0cc24f072")
 		(property "Reference" "#PWR0342"
-			(at 124.46 113.03 0)
+			(at 271.78 102.87 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7923,7 +7912,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 124.46 116.84 0)
+			(at 271.78 106.68 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7931,7 +7920,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 124.46 113.03 0)
+			(at 271.78 102.87 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7940,7 +7929,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 124.46 113.03 0)
+			(at 271.78 102.87 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7949,7 +7938,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 124.46 113.03 0)
+			(at 271.78 102.87 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7971,7 +7960,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 137.16 111.76 0)
+		(at 287.02 101.6 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -7979,7 +7968,7 @@
 		(dnp no)
 		(uuid "0d6ac277-7fc9-5a5c-8b02-bfcf17e1f543")
 		(property "Reference" "R115"
-			(at 139.446 110.49 0)
+			(at 289.306 100.33 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7988,7 +7977,7 @@
 			)
 		)
 		(property "Value" "10k"
-			(at 139.446 113.03 0)
+			(at 289.306 102.87 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7997,7 +7986,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
-			(at 137.16 111.76 0)
+			(at 287.02 101.6 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8006,7 +7995,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 137.16 111.76 0)
+			(at 287.02 101.6 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8015,7 +8004,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 137.16 111.76 0)
+			(at 287.02 101.6 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8024,7 +8013,7 @@
 			)
 		)
 		(property "LCSC" "C25744"
-			(at 137.16 111.76 0)
+			(at 287.02 101.6 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8033,7 +8022,7 @@
 			)
 		)
 		(property "MPN" "0402WGF1002TCE"
-			(at 137.16 111.76 0)
+			(at 287.02 101.6 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8058,8 +8047,8 @@
 	)
 	(wire
 		(pts
-			(xy 137.16 107.95)
-			(xy 137.16 105.41)
+			(xy 287.02 97.79)
+			(xy 287.02 95.25)
 		)
 		(stroke
 			(width 0)
@@ -8069,7 +8058,7 @@
 	)
 	(global_label "LED_FAULT"
 		(shape passive)
-		(at 137.16 105.41 90)
+		(at 287.02 95.25 90)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -8079,7 +8068,7 @@
 		)
 		(uuid "a8ae1d55-ead6-5908-ae2d-a7f3705f69e5")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 137.16 105.41 0)
+			(at 287.02 95.25 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8090,8 +8079,8 @@
 	)
 	(wire
 		(pts
-			(xy 137.16 115.57)
-			(xy 137.16 118.11)
+			(xy 287.02 105.41)
+			(xy 287.02 107.95)
 		)
 		(stroke
 			(width 0)
@@ -8101,7 +8090,7 @@
 	)
 	(symbol
 		(lib_id "ko:PWR_3V0")
-		(at 137.16 118.11 180)
+		(at 287.02 107.95 180)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -8109,7 +8098,7 @@
 		(dnp no)
 		(uuid "f4f6db6c-1a28-52a6-adf6-113916bde93b")
 		(property "Reference" "#PWR0343"
-			(at 137.16 118.11 0)
+			(at 287.02 107.95 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8118,7 +8107,7 @@
 			)
 		)
 		(property "Value" "3V0"
-			(at 137.16 121.92 0)
+			(at 287.02 111.76 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8126,7 +8115,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 137.16 118.11 0)
+			(at 287.02 107.95 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8135,7 +8124,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 137.16 118.11 0)
+			(at 287.02 107.95 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8144,7 +8133,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 137.16 118.11 0)
+			(at 287.02 107.95 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8164,9 +8153,20 @@
 			)
 		)
 	)
+	(text "U106  AP22653"
+		(exclude_from_sim no)
+		(at 271.78 33.02 0)
+		(effects
+			(font
+				(size 1.6 1.6)
+			)
+			(justify left top)
+		)
+		(uuid "1172a9c3-b2c9-5479-ac41-ccf6626b30f3")
+	)
 	(symbol
 		(lib_id "power:PWR_FLAG")
-		(at 149.86 93.98 0)
+		(at 22.86 127 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
@@ -8174,7 +8174,7 @@
 		(dnp no)
 		(uuid "5b3f34bb-b7af-5217-93a8-84849a0d7a8e")
 		(property "Reference" "#FLG101"
-			(at 152.146 92.71 0)
+			(at 25.146 125.73 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8184,7 +8184,7 @@
 			)
 		)
 		(property "Value" "PWR_FLAG"
-			(at 152.146 95.25 0)
+			(at 25.146 128.27 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8193,7 +8193,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 149.86 93.98 0)
+			(at 22.86 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8202,7 +8202,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 149.86 93.98 0)
+			(at 22.86 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8211,7 +8211,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 149.86 93.98 0)
+			(at 22.86 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8233,8 +8233,8 @@
 	)
 	(wire
 		(pts
-			(xy 149.86 93.98)
-			(xy 149.86 96.52)
+			(xy 22.86 127)
+			(xy 22.86 129.54)
 		)
 		(stroke
 			(width 0)
@@ -8244,7 +8244,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 149.86 96.52 0)
+		(at 22.86 129.54 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -8252,7 +8252,7 @@
 		(dnp no)
 		(uuid "34547805-ebf3-529f-b164-e45377ce288f")
 		(property "Reference" "#PWR0344"
-			(at 149.86 96.52 0)
+			(at 22.86 129.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8261,7 +8261,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 149.86 100.33 0)
+			(at 22.86 133.35 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8269,7 +8269,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 149.86 96.52 0)
+			(at 22.86 129.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8278,7 +8278,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 149.86 96.52 0)
+			(at 22.86 129.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8287,7 +8287,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 149.86 96.52 0)
+			(at 22.86 129.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)

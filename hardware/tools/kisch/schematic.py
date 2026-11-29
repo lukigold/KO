@@ -582,8 +582,26 @@ class _SheetWriter:
             else:
                 rest.append(p)
 
+        # parts that are neither inline nor decoupling join the IC they share most nets with (drawn under it)
+        sat = {a.ref: [] for a in anchors}
+        loose = []
+        for p in rest:
+            pn = set(info[p.ref][2].values()) - power - {"NC"}
+            best, score = None, 0
+            for a in anchors:
+                an = set(info[a.ref][2].values())
+                for (ar, _pin), (ip, _q) in inline.items():        # nets of the IC's inline parts count too
+                    if ar == a.ref:
+                        an |= set(info[ip.ref][2].values())
+                sc = len(pn & an)
+                if sc > score:
+                    best, score = a, sc
+            (sat[best.ref] if best else loose).append(p)
+        rest = loose
+
         blocks = []                                        # (anchor, x0, y0, x1, y1) in anchor-local coordinates
         capx = {}
+        satpos = {}
         for a in anchors:
             sym, pins, nets, (bx0, by0, bx1, by1) = info[a.ref]
             ex0, ey0, ex1, ey1 = bx0 - 2.54, by0 - 7.62, bx1 + 2.54, by1 + 2.54
@@ -605,6 +623,10 @@ class _SheetWriter:
                 ey0 = min(ey0, by0 - 12.7)
                 ey1 = max(ey1, by0 + 12.7)
             ex1 = max(ex1, ex0 + len(f"{a.ref}  {a.value}") * 1.6 * 0.9 + 5.08)    # room for the block title
+            sw, sh = self._sat_size(sat[a.ref], info)
+            satpos[a.ref] = (ex0, ey1 + 5.08)
+            ex1 = max(ex1, ex0 + sw)
+            ey1 = ey1 + (sh + 5.08 if sh else 0)
             blocks.append((a, ex0, ey0 - 5.08, ex1, ey1))
 
         x, y, row_h = left, top, 0.0
@@ -616,6 +638,8 @@ class _SheetWriter:
                 raise _NoFit()
             ox, oy = snap(x - ex0, 2.54), snap(y - ey0, 2.54)
             self._draw_block(a, ox, oy, info, inline, decap[a.ref], members, ox + capx[a.ref])
+            sx0, sy0 = satpos[a.ref]
+            self._draw_sat(sat[a.ref], info, ox + sx0, oy + sy0)
             self.items.append(_text(f"{a.ref}  {a.value}", snap(x, 2.54), snap(y, 2.54), self.u("title", a.ref), 1.6))
             x += bw
             row_h = max(row_h, bh)
@@ -645,6 +669,37 @@ class _SheetWriter:
             x += pw
             row_h = max(row_h, ph)
         return self._finish()
+
+    def _sat_extent(self, part, info):
+        sym, pins, nets, (bx0, by0, bx1, by1) = info[part.ref]
+        ex0, ey0, ex1, ey1 = bx0, by0, bx1, by1
+        for pin in pins:
+            ux, uy = pin.outward()
+            reach = self._reach(nets[pin.number])
+            px, py = pin.x + ux * reach, -pin.y + uy * reach
+            ex0, ex1 = min(ex0, px, pin.x - 1), max(ex1, px, pin.x + 1)
+            ey0, ey1 = min(ey0, py, -pin.y - 1), max(ey1, py, -pin.y + 1)
+        side_pins = any(q.outward()[0] != 0 for q in pins)
+        if not side_pins:
+            ex1 = max(ex1, bx1 + 2 + max(len(part.ref), len(part.value)) * FONT * 0.8)
+        ey0 -= 5.08 if side_pins else 0
+        ey1 += 2.54 if side_pins else 0
+        return ex0, ey0, ex1, ey1, side_pins
+
+    def _sat_size(self, parts, info):
+        w, h = 0.0, 0.0
+        for p in parts:
+            ex0, ey0, ex1, ey1, _ = self._sat_extent(p, info)
+            w += ex1 - ex0 + 5.08
+            h = max(h, ey1 - ey0 + 2.54)
+        return w, h
+
+    def _draw_sat(self, parts, info, x, y):
+        for p in parts:
+            sym, pins, nets, bbox = info[p.ref]
+            ex0, ey0, ex1, ey1, side_pins = self._sat_extent(p, info)
+            self.place(p, sym, pins, nets, snap(x - ex0, 2.54), snap(y - ey0, 2.54), bbox, side_pins)
+            x += ex1 - ex0 + 5.08
 
     def _draw_block(self, a, ox, oy, info, inline, caps, members, cap_x):
         sym, pins, nets, bbox = info[a.ref]
