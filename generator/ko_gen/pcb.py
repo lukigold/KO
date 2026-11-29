@@ -230,6 +230,22 @@ def build(b, outdir: pathlib.Path) -> None:
     cx, cy, _ = control_area(b)
     t.SetPosition(pt(cx, cy + 7.0))
     board.Add(t)
+    # functional groups: one per key (socket, diode, LED, its capacitor) and the blocks
+    import sys as _sys
+    _sys.path.insert(0, str(ROOT / "hardware" / "tools"))
+    import pcb_groups
+    groups = {f"Key {k.id}": [f"SW{k.ref}", f"D{100 + k.ref}", f"D{300 + k.ref}", f"C{300 + k.ref}"]
+              for k in sorted(b.keys, key=lambda k: k.ref)}
+    groups.update({f"Underglow {i + 1}": [f"D{500 + i + 1}", f"C{500 + i + 1}"] for i in range(len(b.glow))})
+    groups.update({
+        "USB-C port B (receptacle, ESD) -> core contacts 1-6, 21, 23": ["J2", "U1", "U2"],
+        "Column shift registers 74HC595": [f"U{10 + i}" for i in range(b.regs)] + [f"C{10 + i}" for i in range(b.regs)]
+                                          + ["R1"],
+        "Descriptor EEPROM": ["U3", "C3"],
+        "LED data buffer (contact 18 -> first LED)": ["U4", "R2", "R5", "C4", "C5"],
+        "Core contacts (castellated)": ["J1"],
+    })
+    pcb_groups.apply(board, groups)
     pro = outdir / f"{b.slug}.kicad_pro"
     if pro.exists() and "board" not in json.loads(pro.read_text()):
         pro.unlink()                                 # let KiCad write a full project file with its defaults

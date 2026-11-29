@@ -52,6 +52,27 @@ def pinxy(sheet, ref, num):
     return (round(x + dx, 4), round(y + dy, 4))
 
 
+def draw_usb_sheet(s):
+    """USB sheet in four framed blocks, left to right in signal order: port A (receptacle, ESD, CC Rd),
+    port B (arrives from the switch board: CC Rd and VBUS_B capacitor here), the VBUS mux, the data switch.
+    Parts at fixed places; the wires inside the sheet come from the schematic router."""
+    s.paper = "A3"
+    s.autowire = True
+    F = s.fixed
+    s.boxes += [(25.4, 40.64, 152.4, 160.02, "1  USB-C port A  (computer or charger)  -  receptacle, ESD, CC 5.1k"),
+                (25.4, 167.64, 152.4, 236.22, "2  Port B  -  arrives from the switch board (contacts 1-6, 21, 23)"),
+                (160.02, 40.64, 284.48, 236.22, "3  VBUS mux TPS2121  -  port A first, else port B"),
+                (292.1, 40.64, 401.32, 236.22, "4  USB data switch TS3USB221A  -  data from the powered port")]
+    F.update({"J301": (55.88, 101.6, 0), "U301": (106.68, 81.28, 0), "U302": (106.68, 119.38, 0),
+              "R301": (132.08, 132.08, 0), "R302": (142.24, 132.08, 0), "C302": (121.92, 144.78, 0),
+              "R311": (50.8, 200.66, 0), "R312": (66.04, 200.66, 0), "C303": (88.9, 200.66, 0),
+              "#FLG301": (40.64, 147.32, 0), "#FLG302": (111.76, 200.66, 0),
+              "U303": (215.9, 104.14, 0), "R303": (175.26, 157.48, 0), "R304": (185.42, 157.48, 0),
+              "R305": (200.66, 157.48, 0), "R306": (210.82, 157.48, 0), "R307": (226.06, 157.48, 0),
+              "R308": (236.22, 157.48, 0), "R309": (254.0, 157.48, 0), "C301": (266.7, 157.48, 0),
+              "U304": (342.9, 111.76, 0), "C304": (370.84, 81.28, 0), "R310": (320.04, 160.02, 0)})
+
+
 def draw_charger_sheet(s):
     """Battery and charger, drawn by hand: the charger in the middle with its parts on wires, the left-side parts
     in a staircase (top pin farthest out) so no wire crosses another; SW -> L101 -> SYS as one loop with the BTST
@@ -451,6 +472,8 @@ C(s, "C304", "100n", "C_100n_0402_16V", "3V0")
 # Port B CC: Rd here on the core, sensed by P0.04/P0.05 (AIN2/AIN3); its ESD array sits at the receptacle on the switch board.
 R(s, "R311", "5.1k", "R_5k1_0402", "CC1_B", "GND")
 R(s, "R312", "5.1k", "R_5k1_0402", "CC2_B", "GND")
+
+draw_usb_sheet(s)
 
 # --------------------------------------------------------------------------- sheet: switch board connector
 

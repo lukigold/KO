@@ -277,6 +277,8 @@ class Sheet:
     labels: list = field(default_factory=list)         # (x, y, net, (ux, uy)) at a wire end
     texts: list = field(default_factory=list)          # (x, y, text, size)
     text_at: dict = field(default_factory=dict)        # ref -> ((ref dx, dy), (value dx, dy), justify)
+    boxes: list = field(default_factory=list)          # (x0, y0, x1, y1, title): framed functional blocks
+    autowire: bool = False                             # fixed layout: wire the remaining sheet-local nets too
 
     def add(self, ref, lib_id, value, pins, **kw) -> Part:
         p = Part(ref, lib_id, value, pins, **kw)
@@ -763,6 +765,19 @@ class _SheetWriter:
 
     def _render_fixed(self) -> str:
         w, h = PAPER[self.s.paper]
+        if self.s.autowire:
+            cnt = {}
+            for p in self.s.parts:
+                for net in self.d.resolve_pins(p).values():
+                    cnt[net] = cnt.get(net, 0) + 1
+            self.local_nets = {n for n, c in cnt.items() if c >= 2 and n not in self.global_nets
+                               and n not in self.d.power_nets and n not in ("GND", "NC")}
+        for i, (x0, y0, x1, y1, title) in enumerate(self.s.boxes):
+            self.items.append(["rectangle", ["start", fmt(x0), fmt(y0)], ["end", fmt(x1), fmt(y1)],
+                               ["stroke", ["width", "0.3"], ["type", "dash"], ["color", "60", "90", "160", "1"]],
+                               ["fill", ["type", "none"]], ["uuid", Str(self.u("box", str(i)))]])
+            self.items.append(_text(title, x0 + 2.54, y0 + 2.54, self.u("boxt", str(i)), 2.2))
+            self.marks.append((x0 + 2.0, y0 + 1.5, len(title) * 2.2, 4.0))
         if self.s.note:
             self.items.append(_text(self.s.note, 20.32, 15.24, self.u("note"), 1.8))
         for part in self.s.parts:
@@ -799,6 +814,10 @@ class _SheetWriter:
                 self.label(snap(x), snap(y), net, u, f"fl{i}")
         for i, (x, y, t, size) in enumerate(self.s.texts):
             self.items.append(_text(t, snap(x), snap(y), self.u("ft", str(i)), size))
+        if self.s.autowire:
+            self._autowire()
+            if self.failed:
+                print(f"  {self.s.name}: labels kept for {', '.join(sorted(set(self.failed)))}")
         return self._finish()
 
     # ------------------------------------------------------------------ schematic router (autowire)
