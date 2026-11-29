@@ -32,8 +32,8 @@ import maze  # noqa: E402
 from pcb import MB, ML, OX, OY, mm  # noqa: E402
 
 LINE_OWN, LINE_ROW, LINE_SPARE = 7.6, 8.6, (9.4, 10.1, 10.8)
-LAYER = {"F.Cu": 0, "In2.Cu": 1, "B.Cu": 2}
-KLAYER = [pcbnew.F_Cu, pcbnew.In2_Cu, pcbnew.B_Cu]
+LAYER = {"F.Cu": 0, "B.Cu": 1}                 # In2 stays a whole LED_5V plane: the maze routes on F and B
+KLAYER = [pcbnew.F_Cu, pcbnew.B_Cu]
 VIA = (0.6, 0.3)
 
 
@@ -179,6 +179,17 @@ def structured(board, b) -> int:
             cu.track(net, pcbnew.B_Cu, (x, y), v, 0.3 if num in ("1", "3") else 0.2)
             cu.via(net, *v)
             n += 2
+    # the LED's 100 nF: LED_5V and GND vias beside its pads (y + 7.3, between the data line and the row line)
+    for k in b.keys:
+        if not k.led:
+            continue
+        ref = f"C{300 + k.ref}"
+        for num in ("1", "2"):
+            x, y, net = pad_xy(board, ref, num)
+            v = (x + (0.8 if x > ML + k.x else -0.8), y)
+            cu.track(net, pcbnew.B_Cu, (x, y), v, 0.3)
+            cu.via(net, *v)
+            n += 2
     # data hops between neighbours of one row (same nominal line)
     order = sorted((k for k in b.keys if k.led), key=lambda k: k.led[0])
     for a, c in zip(order, order[1:]):
@@ -240,7 +251,15 @@ def gnd_fanout(board, router) -> int:
         planes[board.FindNet("LED_5V").GetNetCode()] = board.FindNet("LED_5V")
     bv = router.base_via(VIA[0] / 2, VIA[1])
     bt = router.base_track(0.15)
-    placed = []
+    placed = [(pcbnew.ToMM(t.GetPosition().x) - OX, pcbnew.ToMM(t.GetPosition().y) - OY) for t in board.GetTracks()
+              if t.GetClass() == "PCB_VIA"]
+    placed_stubs = []
+
+    def seg_pt(ax, ay, bx, by, qx, qy):                 # distance from via q to stub a-b
+        dx_, dy_ = bx - ax, by - ay
+        ll_ = dx_ * dx_ + dy_ * dy_
+        t_ = 0 if ll_ == 0 else max(0.0, min(1.0, ((qx - ax) * dx_ + (qy - ay) * dy_) / ll_))
+        return math.hypot(ax + t_ * dx_ - qx, ay + t_ * dy_ - qy)
     cu = Copper(board)
     n = 0
     for fp in board.GetFootprints():
@@ -267,15 +286,23 @@ def gnd_fanout(board, router) -> int:
                     i, j = router.cell(vx + OX, vy + OY)
                     if not (0 <= i < router.nx and 0 <= j < router.ny):
                         continue
-                    if bv[j, i] not in (maze.FREE, code) or any(math.hypot(vx - a, vy - b_) < 0.95 for a, b_ in placed):
+                    if bv[j, i] not in (maze.FREE, code) or any(math.hypot(vx - a, vy - b_) < 0.95 for a, b_ in placed) \
+                            or any(seg_pt(*st, vx, vy) < 0.65 for st in placed_stubs):
                         continue
                     steps = 8
-                    ok = all(bt[2][router.cell(OX + px + (vx - px) * s / steps, OY + py + (vy - py) * s / steps)[::-1]]
+                    ok = all(bt[len(KLAYER) - 1][router.cell(OX + px + (vx - px) * s / steps, OY + py + (vy - py) * s / steps)[::-1]]
                              in (maze.FREE, code) for s in range(steps + 1))
+                    def seg_d(cx_, cy_):
+                        dx_, dy_ = vx - px, vy - py
+                        ll_ = dx_ * dx_ + dy_ * dy_
+                        t_ = 0 if ll_ == 0 else max(0.0, min(1.0, ((cx_ - px) * dx_ + (cy_ - py) * dy_) / ll_))
+                        return math.hypot(px + t_ * dx_ - cx_, py + t_ * dy_ - cy_)
+                    ok = ok and all(seg_d(a, b_) >= 0.65 for a, b_ in placed)
                     if ok:
                         cu.track(gnd, pcbnew.B_Cu, (px, py), (vx, vy), 0.3)
                         cu.via(gnd, vx, vy)
                         placed.append((vx, vy))
+                        placed_stubs.append((px, py, vx, vy))
                         n += 1
                         done = True
                         break
@@ -304,18 +331,18 @@ def ends(item, board=None):
                 c = t.GetPosition()
                 vx, vy = pcbnew.ToMM(c.x), pcbnew.ToMM(c.y)
                 if math.hypot(vx - x, vy - y) < 10.0:
-                    extra += [(vx, vy, li) for li in range(3)]
+                    extra += [(vx, vy, li) for li in range(len(KLAYER))]
         if extra:
             return ends(item) + extra
     x, y = item["pos"]["x"], item["pos"]["y"]           # KiCad page mm, as the router works in
     if " of J1" in d:                                   # castellated contact: start inside its copper, off the edge
-        return [(x - 1.2, y, li) for li in range(3)]
+        return [(x - 1.2, y, li) for li in range(len(KLAYER))]
     if "PTH pad" in d or d.startswith("Via"):
-        return [(x, y, li) for li in range(3)]
+        return [(x, y, li) for li in range(len(KLAYER))]
     for name, li in LAYER.items():
         if f"on {name}" in d:
             return [(x, y, li)]
-    return [(x, y, li) for li in range(3)]
+    return [(x, y, li) for li in range(len(KLAYER))]
 
 
 def half_width(board, net: str, ends_desc: str) -> float:
