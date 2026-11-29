@@ -32,7 +32,10 @@ COLOURS = {"Power": "rgba(220, 40, 40, 1.000)", "Supply": "rgba(240, 150, 20, 1.
            "USB": "rgba(40, 110, 230, 1.000)"}
 USB_PATTERNS = ["USB_D*", "USB_A_D*", "USB_B_D*"]
 SKIP_NETS = {"GND", ""}
-COMMON = {"3V0", "I2C_SCL", "I2C_SDA"}      # reach almost every block: named once in the legend header
+COMMON = {"3V0", "I2C_SCL", "I2C_SDA"}
+SILK_FONT = "Univers Next Pro Light"   # owner's choice; KiCad needs the font installed to show and plot it
+SILK_H = 0.8                           # mm, reference designators on the silkscreen
+SILK_EDGE = 0.4                        # mm, silkscreen to board edge      # reach almost every block: named once in the legend header
 
 
 def strip_old(text: str) -> str:
@@ -102,6 +105,94 @@ def connections(board, pcbnew):
 def fmt_con(c: dict) -> str:
     items = sorted(c.items(), key=lambda kv: (not kv[0].startswith("B"), kv[0]))
     return "; ".join(f"{k} ({', '.join(sorted(v))})" for k, v in items)
+
+
+def place_refs(board, pcbnew):
+    """Every part gets its reference on the silkscreen of its side, at the first free spot around it
+    (not on pads, other silkscreen or the edge); with no free spot it stays on the Fab layer only."""
+    mm, to = pcbnew.FromMM, pcbnew.ToMM
+    edge = board.GetBoardEdgesBoundingBox()
+    lo_x, lo_y = to(edge.GetLeft()) + SILK_EDGE, to(edge.GetTop()) + SILK_EDGE
+    hi_x, hi_y = to(edge.GetRight()) - SILK_EDGE, to(edge.GetBottom()) - SILK_EDGE
+    F, B = pcbnew.F_SilkS, pcbnew.B_SilkS
+
+    def bb(item, grow=0.0):
+        b = item.GetBoundingBox()
+        return (to(b.GetLeft()) - grow, to(b.GetTop()) - grow, to(b.GetRight()) + grow, to(b.GetBottom()) + grow)
+
+    def hit(a, b):
+        return a[0] < b[2] and b[0] < a[2] and a[1] < b[3] and b[1] < a[3]
+
+    obst = {F: [], B: []}
+    for fp in board.GetFootprints():
+        for g in fp.GraphicalItems():
+            if g.GetLayer() in obst and g.GetClass() != "PCB_TEXT":
+                obst[g.GetLayer()].append(bb(g, 0.05) + (fp.GetReference(),))
+        for p in fp.Pads():
+            for cu, sl in ((pcbnew.F_Cu, F), (pcbnew.B_Cu, B)):
+                if p.IsOnLayer(cu):
+                    obst[sl].append(bb(p, 0.12))
+    for d in board.GetDrawings():
+        if d.GetLayer() in obst:
+            obst[d.GetLayer()].append(bb(d, 0.05))
+
+    shown, hidden = 0, []
+    fps = sorted(board.GetFootprints(), key=lambda f: (not f.GetReference().startswith("U"), f.GetReference()))
+    for fp in fps:
+        ref, t = fp.GetReference(), fp.Reference()
+        if ref.startswith("TP") or ref == "J401":
+            t.SetVisible(False)
+            continue
+        layer = B if fp.IsFlipped() else F
+        t.SetLayer(layer)
+        t.SetMirrored(layer == B)
+        t.SetTextSize(pcbnew.VECTOR2I(mm(SILK_H), mm(SILK_H)))
+        t.SetTextThickness(mm(SILK_H * 0.1))
+        t.SetKeepUpright(True)
+        t.SetVisible(True)
+        cy = fp.GetBoundingBox(False, False)
+        x0, y0, x1, y1 = to(cy.GetLeft()), to(cy.GetTop()), to(cy.GetRight()), to(cy.GetBottom())
+        placed = False
+        for ang in (0, 90):
+            t.SetTextAngleDegrees(fp.GetOrientationDegrees() * 0 + ang)
+            t.SetPosition(pcbnew.VECTOR2I(0, 0))
+            b0 = bb(t)
+            w, h = b0[2] - b0[0], b0[3] - b0[1]
+            xm, ym, g = (x0 + x1) / 2, (y0 + y1) / 2, 0.1
+            for cx, cyy in ((xm, y0 - h / 2 - g), (xm, y1 + h / 2 + g), (x0 - w / 2 - g, ym), (x1 + w / 2 + g, ym),
+                            (x0 + w / 2, y0 - h / 2 - g), (x1 - w / 2, y1 + h / 2 + g), (xm, ym)):
+                t.SetPosition(pcbnew.VECTOR2I(mm(cx), mm(cyy)))
+                b = bb(t, 0.05)
+                if b[0] >= lo_x and b[1] >= lo_y and b[2] <= hi_x and b[3] <= hi_y and \
+                        not any(hit(b, o) for o in obst[layer]
+                                if not (len(o) == 5 and o[4] == ref and (cx, cyy) == (xm, ym))):
+                    obst[layer].append(b)
+                    placed = True
+                    break
+            if placed:
+                break
+        if placed:
+            shown += 1
+        else:                                   # no room: reference on the assembly drawing only
+            t.SetLayer(pcbnew.B_Fab if layer == B else pcbnew.F_Fab)
+            t.SetTextAngleDegrees(0)
+            t.SetPosition(fp.GetPosition())
+            hidden.append(ref)
+    return shown, hidden
+
+
+def set_font():
+    """Set the font face of all silkscreen texts (references and board texts) in the file."""
+    text = PCB.read_text()
+    face = f'(face "{SILK_FONT}")'
+
+    def fix(m):
+        blk = re.sub(r'\(face "[^"]*"\)\s*', "", m.group(0))
+        return blk.replace("(font", f"(font\n\t\t\t\t\t{face}", 1) if re.search(r'"[FB]\.Silk', blk) else blk
+
+    text = re.sub(r'\(property "Reference".*?\(effects.*?\(font', fix, text, flags=re.S)
+    text = re.sub(r'\n\t\(gr_text .*?\(effects.*?\(font', fix, text, flags=re.S)
+    PCB.write_text(text)
 
 
 def main():
@@ -189,7 +280,10 @@ def main():
             text(ln, col_x, y + k * step, size if k else size * 1.15, ld, bold=(k == 0))
         y += need
 
+    shown, hidden = place_refs(board, pcbnew)
     board.Save(str(PCB))
+    set_font()
+    print(f"silkscreen references: {shown} placed, {len(hidden)} without room (Fab layer only): {' '.join(hidden)}")
     write_guide(con)
     print(f"{len(BLOCKS)} blocks annotated; guide written to {GUIDE.relative_to(ROOT)}")
     sys.stdout.flush()
