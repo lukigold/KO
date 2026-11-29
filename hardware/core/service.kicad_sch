@@ -3352,7 +3352,7 @@
 	(wire
 		(pts
 			(xy 134.62 55.88)
-			(xy 137.16 55.88)
+			(xy 144.78 55.88)
 		)
 		(stroke
 			(width 0)
@@ -3360,9 +3360,20 @@
 		)
 		(uuid "01325c0e-7a1d-558f-872c-7ffd8bbee13a")
 	)
+	(label "UG_BUF"
+		(at 144.78 55.88 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "3e869c1e-f464-5e3f-a543-9408d2d9f3d2")
+	)
 	(symbol
 		(lib_id "Device:R")
-		(at 140.97 55.88 90)
+		(at 148.59 55.88 90)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -3370,7 +3381,7 @@
 		(dnp no)
 		(uuid "66b266c1-39ae-557c-bf8a-a6a753a293c3")
 		(property "Reference" "R501"
-			(at 140.97 53.34 0)
+			(at 148.59 53.34 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3378,7 +3389,7 @@
 			)
 		)
 		(property "Value" "330"
-			(at 140.97 58.42 0)
+			(at 148.59 58.42 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3386,7 +3397,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
-			(at 140.97 55.88 0)
+			(at 148.59 55.88 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3395,7 +3406,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 140.97 55.88 0)
+			(at 148.59 55.88 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3404,7 +3415,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 140.97 55.88 0)
+			(at 148.59 55.88 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3413,7 +3424,7 @@
 			)
 		)
 		(property "LCSC" "C25104"
-			(at 140.97 55.88 0)
+			(at 148.59 55.88 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3422,7 +3433,7 @@
 			)
 		)
 		(property "MPN" "0402WGF3300TCE"
-			(at 140.97 55.88 0)
+			(at 148.59 55.88 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3447,8 +3458,8 @@
 	)
 	(wire
 		(pts
-			(xy 144.78 55.88)
-			(xy 147.32 55.88)
+			(xy 152.4 55.88)
+			(xy 154.94 55.88)
 		)
 		(stroke
 			(width 0)
@@ -3457,7 +3468,7 @@
 		(uuid "cce84fb8-f84a-5019-9a9d-6575b3f23315")
 	)
 	(label "UG_DOUT"
-		(at 147.32 55.88 0)
+		(at 154.94 55.88 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -3469,7 +3480,7 @@
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 161.29 53.34 0)
+		(at 181.61 53.34 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -3477,7 +3488,7 @@
 		(dnp no)
 		(uuid "4909d4b9-3efa-5538-9d06-7bf0c887858a")
 		(property "Reference" "C501"
-			(at 164.592 52.07 0)
+			(at 184.912 52.07 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3486,7 +3497,7 @@
 			)
 		)
 		(property "Value" "100n"
-			(at 164.592 54.61 0)
+			(at 184.912 54.61 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3495,7 +3506,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
-			(at 161.29 53.34 0)
+			(at 181.61 53.34 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3504,7 +3515,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 161.29 53.34 0)
+			(at 181.61 53.34 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3513,7 +3524,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 161.29 53.34 0)
+			(at 181.61 53.34 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3522,7 +3533,7 @@
 			)
 		)
 		(property "LCSC" "C1525"
-			(at 161.29 53.34 0)
+			(at 181.61 53.34 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3531,7 +3542,7 @@
 			)
 		)
 		(property "MPN" "CL05B104KO5NNNC"
-			(at 161.29 53.34 0)
+			(at 181.61 53.34 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3556,8 +3567,8 @@
 	)
 	(wire
 		(pts
-			(xy 161.29 49.53)
-			(xy 161.29 46.99)
+			(xy 181.61 49.53)
+			(xy 181.61 46.99)
 		)
 		(stroke
 			(width 0)
@@ -3567,7 +3578,7 @@
 	)
 	(symbol
 		(lib_id "ko:PWR_LED_5V")
-		(at 161.29 46.99 0)
+		(at 181.61 46.99 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -3575,7 +3586,7 @@
 		(dnp no)
 		(uuid "756943b3-c473-51e9-b5e1-15428c0972d2")
 		(property "Reference" "#PWR0709"
-			(at 161.29 46.99 0)
+			(at 181.61 46.99 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3584,7 +3595,7 @@
 			)
 		)
 		(property "Value" "LED_5V"
-			(at 161.29 43.18 0)
+			(at 181.61 43.18 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3592,7 +3603,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 161.29 46.99 0)
+			(at 181.61 46.99 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3601,7 +3612,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 161.29 46.99 0)
+			(at 181.61 46.99 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3610,7 +3621,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 161.29 46.99 0)
+			(at 181.61 46.99 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3632,8 +3643,8 @@
 	)
 	(wire
 		(pts
-			(xy 161.29 57.15)
-			(xy 161.29 59.69)
+			(xy 181.61 57.15)
+			(xy 181.61 59.69)
 		)
 		(stroke
 			(width 0)
@@ -3643,7 +3654,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 161.29 59.69 0)
+		(at 181.61 59.69 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -3651,7 +3662,7 @@
 		(dnp no)
 		(uuid "33b736a1-a9d1-5c6d-bbe0-9d8df8b98c5c")
 		(property "Reference" "#PWR0710"
-			(at 161.29 59.69 0)
+			(at 181.61 59.69 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3660,7 +3671,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 161.29 63.5 0)
+			(at 181.61 63.5 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3668,7 +3679,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 161.29 59.69 0)
+			(at 181.61 59.69 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3677,7 +3688,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 161.29 59.69 0)
+			(at 181.61 59.69 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3686,7 +3697,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 161.29 59.69 0)
+			(at 181.61 59.69 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3719,7 +3730,7 @@
 	)
 	(symbol
 		(lib_id "Connector_Generic:Conn_01x03")
-		(at 195.58 50.8 0)
+		(at 215.9 50.8 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
@@ -3727,7 +3738,7 @@
 		(dnp no)
 		(uuid "2cc5a0f6-6c53-51d5-9718-1c9a441d85e6")
 		(property "Reference" "J504"
-			(at 195.58 45.72 0)
+			(at 215.9 45.72 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3735,7 +3746,7 @@
 			)
 		)
 		(property "Value" "UNDERGLOW PADS"
-			(at 195.58 57.15 0)
+			(at 215.9 57.15 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3743,7 +3754,7 @@
 			)
 		)
 		(property "Footprint" "ko:WirePads_Underglow"
-			(at 195.58 50.8 0)
+			(at 215.9 50.8 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3752,7 +3763,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 195.58 50.8 0)
+			(at 215.9 50.8 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3761,7 +3772,7 @@
 			)
 		)
 		(property "Description" "Addressable LED strip soldered to pads"
-			(at 195.58 50.8 0)
+			(at 215.9 50.8 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3789,8 +3800,8 @@
 	)
 	(wire
 		(pts
-			(xy 190.5 48.26)
-			(xy 187.96 48.26)
+			(xy 210.82 48.26)
+			(xy 208.28 48.26)
 		)
 		(stroke
 			(width 0)
@@ -3800,7 +3811,7 @@
 	)
 	(symbol
 		(lib_id "ko:PWR_LED_5V")
-		(at 187.96 48.26 90)
+		(at 208.28 48.26 90)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -3808,7 +3819,7 @@
 		(dnp no)
 		(uuid "3bae8260-c3a3-5b8e-87a1-477cd0e732fd")
 		(property "Reference" "#PWR0711"
-			(at 187.96 48.26 0)
+			(at 208.28 48.26 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3817,7 +3828,7 @@
 			)
 		)
 		(property "Value" "LED_5V"
-			(at 184.15 48.26 0)
+			(at 204.47 48.26 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3825,7 +3836,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 187.96 48.26 0)
+			(at 208.28 48.26 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3834,7 +3845,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 187.96 48.26 0)
+			(at 208.28 48.26 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3843,7 +3854,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 187.96 48.26 0)
+			(at 208.28 48.26 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3865,8 +3876,8 @@
 	)
 	(wire
 		(pts
-			(xy 190.5 50.8)
-			(xy 187.96 50.8)
+			(xy 210.82 50.8)
+			(xy 208.28 50.8)
 		)
 		(stroke
 			(width 0)
@@ -3875,7 +3886,7 @@
 		(uuid "71903b55-ab23-5fc8-a03c-2b3aeb411938")
 	)
 	(label "UG_DOUT"
-		(at 187.96 50.8 180)
+		(at 208.28 50.8 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -3887,8 +3898,8 @@
 	)
 	(wire
 		(pts
-			(xy 190.5 53.34)
-			(xy 187.96 53.34)
+			(xy 210.82 53.34)
+			(xy 208.28 53.34)
 		)
 		(stroke
 			(width 0)
@@ -3898,7 +3909,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 187.96 53.34 270)
+		(at 208.28 53.34 270)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -3906,7 +3917,7 @@
 		(dnp no)
 		(uuid "b984755e-0728-5ec8-9058-d32f7ec4ce55")
 		(property "Reference" "#PWR0712"
-			(at 187.96 53.34 0)
+			(at 208.28 53.34 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3915,7 +3926,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 184.15 53.34 0)
+			(at 204.47 53.34 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3923,7 +3934,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 187.96 53.34 0)
+			(at 208.28 53.34 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3932,7 +3943,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 187.96 53.34 0)
+			(at 208.28 53.34 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3941,7 +3952,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 187.96 53.34 0)
+			(at 208.28 53.34 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3963,7 +3974,7 @@
 	)
 	(text "J504  UNDERGLOW PADS"
 		(exclude_from_sim no)
-		(at 177.8 33.02 0)
+		(at 198.12 33.02 0)
 		(effects
 			(font
 				(size 1.6 1.6)

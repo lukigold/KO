@@ -499,6 +499,22 @@ class _SheetWriter:
             return STUB + 5.0
         return STUB + self.label_len(net)
 
+    def _wire_len(self, net, extra=0.0):
+        """Inline wire long enough to carry the net's label above it (the PCB keeps the schematic's net names);
+        `extra` staggers neighbouring inline parts so their texts do not overlap."""
+        return snap(max(self.WIRE, len(net) * FONT * 0.85 + 2.54) + extra, 2.54)
+
+    def _stagger(self, a, pins, inline):
+        """Extra wire length per inline pin: alternate pins of one side 12.7 mm further out."""
+        out, count = {}, {}
+        for pin in sorted(pins, key=lambda p: (p.outward(), -p.y if p.outward()[1] == 0 else p.x)):
+            if (a.ref, pin.number) in inline:
+                side = pin.outward()
+                k = count.get(side, 0)
+                out[pin.number] = 12.7 * (k % 2)
+                count[side] = k + 1
+        return out
+
     def _render_blocks(self) -> str:
         w, h = PAPER[self.s.paper]
         left, top, right, bottom = 20.32, 33.02, w - 20.32, h - 45.72
@@ -566,7 +582,7 @@ class _SheetWriter:
                 if (a.ref, pin.number) in inline:
                     pp, q = inline[(a.ref, pin.number)]
                     far = next(x for x in info[pp.ref][1] if x.number != q.number)
-                    reach = STUB + self.WIRE + 7.62 + self._reach(info[pp.ref][2][far.number])
+                    reach = STUB + self._wire_len(nets[pin.number], 12.7) + 7.62 + self._reach(info[pp.ref][2][far.number])
                 px, py = dx + ux * reach, dy + uy * reach
                 ex0, ex1 = min(ex0, px - (2.54 if uy else 0)), max(ex1, px + (2.54 if uy else 0))
                 ey0, ey1 = min(ey0, py - (2.54 if ux else 0)), max(ey1, py + (2.54 if ux else 0))
@@ -621,6 +637,7 @@ class _SheetWriter:
     def _draw_block(self, a, ox, oy, info, inline, caps, members, cap_x):
         sym, pins, nets, bbox = info[a.ref]
         skip = {pin.number for pin in pins if (a.ref, pin.number) in inline}
+        stagger = self._stagger(a, pins, inline)
         side_pins = any(q.outward()[0] != 0 for q in pins)
         self.place(a, sym, pins, nets, ox, oy, bbox, side_pins, skip=skip)
         for pin in pins:
@@ -630,14 +647,13 @@ class _SheetWriter:
             P = (snap(ox + dx), snap(oy + dy))
             u = pin.outward()
             E = (snap(P[0] + u[0] * STUB), snap(P[1] + u[1] * STUB))
-            J = (snap(E[0] + u[0] * self.WIRE), snap(E[1] + u[1] * self.WIRE))
+            net = nets[pin.number]
+            wl = self._wire_len(net, stagger.get(pin.number, 0.0))
+            J = (snap(E[0] + u[0] * wl), snap(E[1] + u[1] * wl))
             tag = f"{a.ref}.{pin.number}"
             self.wire(P, E, tag + "s")
             self.wire(E, J, tag + "j")
-            net = nets[pin.number]
-            if members.get(net, 0) > 2 or net in self.global_nets:
-                lu = (0, -1) if u[1] == 0 else (1, 0)
-                self.label(E[0], E[1], net, lu, tag + "l")
+            self.label(J[0], J[1], net, (-u[0], -u[1]), tag + "l")    # text runs back over the wire
             pp, q = inline[(a.ref, pin.number)]
             psym, ppins, pnets, pbbox = info[pp.ref]
             far = next(x for x in ppins if x.number != q.number)
