@@ -21,6 +21,7 @@ from kisch.sexpr import find, find_all, parse
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 LIB = ROOT / "hardware" / "switch" / "lib" / "ko-switch.pretty"
 OX, OY = 100.0, 100.0
+LED_Y = 4.7                              # per-key LED below the switch centre (Choc light window, D-58)
 ML, MF, MB, MR = 1.0, 2.5, 8.0, 3.0      # key area margins: left, front (lines behind the front row), back (port B band, OPEN-24), right
 NETCLASSES = {
     "Default": {"track_width": 0.2, "clearance": 0.15, "via_diameter": 0.6, "via_drill": 0.3},
@@ -28,7 +29,7 @@ NETCLASSES = {
     "LEDsw": {"track_width": 0.4, "clearance": 0.15, "via_diameter": 0.6, "via_drill": 0.3},
     "USB": {"track_width": 0.3, "clearance": 0.15, "via_diameter": 0.6, "via_drill": 0.3},
 }
-PATTERNS = [("Power", "VBUS_B"), ("Power", "LED_5V"), ("LEDsw", "D*_SW*"), ("USB", "USB_B_D*")]
+PATTERNS = [("Power", "VBUS_B"), ("Power", "LED_5V"), ("USB", "USB_B_D*")]
 
 
 def mm(v: float) -> int:
@@ -89,32 +90,25 @@ def placements(b) -> dict:
         x, y = ML + k.x, MB + k.y
         P[f"SW{k.ref}"] = (x, y, 0, "T")
         P[f"D{100 + k.ref}"] = (x + 7.6, y + 5.0, 90, "B")         # SOD-123 upright, anode north (checked below)
-        P[f"D{300 + k.ref}"] = (x, y + 4.9, 0, "B")
+        if k.led:                                                  # SK6812MINI-E under the Choc light window
+            P[f"D{300 + k.ref}"] = (x, y + LED_Y, 0 if k.led[1] else 180, "B")   # DOUT towards the next key
+            P[f"C{300 + k.ref}"] = (x, y + LED_Y + 2.6, 0, "B")
     for i, g in enumerate(b.glow):
         P[f"D{500 + i + 1}"] = (ML + g.x, MB + g.y, 0, "B")
+        P[f"C{500 + i + 1}"] = (ML + g.x + 2.4, MB + g.y, 90, "B")
     W = ML + b.width + MR
     P["J1"] = (W, 1.0, 0, "T")
     P["J2"] = (ML + 9.0, 5.0, 0, "B")                              # port B, mouth through the back edge
     P["U1"] = (ML + 18.0, 3.5, 0, "B")
     P["U2"] = (ML + 22.5, 3.5, 0, "B")
+    # LED data buffer in the back band at the right end, where the chain starts (top row, right end)
+    P["U4"] = (W - 14.0, 4.0, 0, "B")
+    P["R2"] = (W - 10.8, 4.0, 0, "B")
+    P["R5"] = (W - 17.0, 4.0, 90, "B")
+    P["C4"] = (W - 14.0, 6.6, 0, "B")
+    P["C5"] = (W - 21.0, 4.0, 90, "B")
     cx, cy, half = control_area(b)
-    # left of the space bar's switch: LED driver(s) with their caps; right of it: registers, EEPROM, PCA9306
-    lx = cx - 22.0
-    for n in range(b.drivers):
-        dx = lx - n * 14.0
-        P[f"U{20 + n}"] = (dx, cy, 0, "B")
-        # the package's signals fan out to a ring of vias about 7 mm out (route.py); its parts sit outside it
-        P[f"R{20 + n}"] = (dx - 10.0, cy + 4.6, 0, "B")              # ISET
-        for j in range(6):                                          # supply caps beside the left fan
-            P[f"C{20 + 10 * n + j}"] = (dx - 10.0, cy - 3.0 + 1.2 * j, 0, "B")
-    P["C5"] = (lx - 10.3, cy - 4.8, 0, "B")
-    P["U4"] = (lx + 12.5, cy - 3.0, 0, "B")
-    P["R2"] = (lx + 12.5, cy - 5.6, 0, "B")
-    P["C4"] = (lx + 12.5, cy - 6.8, 0, "B")
-    P["R3"] = (lx + 11.9, cy - 0.4, 0, "B")
-    P["R4"] = (lx + 11.9, cy + 0.8, 0, "B")
-    P["R5"] = (lx + 11.9, cy + 2.0, 0, "B")
-    rx = cx + 16.0
+    rx = cx + 16.0                                                 # registers and EEPROM beside the space bar's switch
     for i in range(b.regs):
         P[f"U{10 + i}"] = (rx + i * 8.5, cy, 0, "B")
         P[f"C{10 + i}"] = (rx + i * 8.5, cy - 6.5, 0, "B")
@@ -210,10 +204,11 @@ def build(b, outdir: pathlib.Path) -> None:
                 fp.SetOrientationDegrees(rot + 180)
 
     gnd = board.FindNet("GND")
-    for layer, name in ((pcbnew.In1_Cu, "GND plane"), (pcbnew.F_Cu, "GND top"), (pcbnew.B_Cu, "GND bottom")):
+    for layer, name, net in ((pcbnew.In1_Cu, "GND plane", gnd), (pcbnew.In2_Cu, "LED 5V plane", board.FindNet("LED_5V")),
+                             (pcbnew.F_Cu, "GND top", gnd), (pcbnew.B_Cu, "GND bottom", gnd)):
         z = pcbnew.ZONE(board)
         z.SetLayer(layer)
-        z.SetNet(gnd)
+        z.SetNet(net)
         o = z.Outline()
         o.NewOutline()
         for x, y in ((0.3, 0.3), (W - 0.3, 0.3), (W - 0.3, H - 0.3), (0.3, H - 0.3)):

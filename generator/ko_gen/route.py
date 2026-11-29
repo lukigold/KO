@@ -57,7 +57,13 @@ class Copper:
                         r = min(w, h) / 2
                         for t in (-1, 0, 1):
                             self.holes.append((x, y + t * (max(w, h) / 2 - r), r))
-        for t in board.GetTracks():                # vias already placed (LED driver fan-out) block lines too
+        self.rects = []                            # LED cut-outs (board mm): x0, y0, x1, y1
+        for fp in board.GetFootprints():
+            if "SK6812" in fp.GetFPID().GetLibItemName().wx_str():
+                c = fp.GetPosition()
+                x, y = pcbnew.ToMM(c.x) - OX, pcbnew.ToMM(c.y) - OY
+                self.rects.append((x - 1.7, y - 1.5, x + 1.7, y + 1.5))
+        for t in board.GetTracks():                # vias already placed block lines too
             if t.GetClass() == "PCB_VIA":
                 c = t.GetPosition()
                 self.holes.append((pcbnew.ToMM(c.x) - OX, pcbnew.ToMM(c.y) - OY, 0.3 - 0.12))
@@ -71,6 +77,13 @@ class Copper:
             t = 0 if ll == 0 else max(0.0, min(1.0, ((hx - ax) * dx + (hy - ay) * dy) / ll))
             if math.hypot(ax + t * dx - hx, ay + t * dy - hy) < r + hw + gap:
                 return False
+        steps = max(1, int(math.sqrt(ll) / 0.1))
+        m = hw + 0.31
+        for x0, y0, x1, y1 in self.rects:
+            for i in range(steps + 1):
+                px, py = ax + dx * i / steps, ay + dy * i / steps
+                if x0 - m < px < x1 + m and y0 - m < py < y1 + m:
+                    return False
         return True
 
     def track(self, net, layer, a, c, w, lock=True):
@@ -123,34 +136,64 @@ def pad_xy(board, ref, num):
 
 
 def structured(board, b) -> int:
+    """Rows and the LED data chain as straight lines on F.Cu, LED power on vias beside the pads (D-58).
+
+    Per key (centre x, y; LED at y + 4.7): diode cathode -> via at (x + 7.6, y + 8.6) on the row line;
+    data pads drop to vias at (+-2.7, y + 2.9) (upper pad) or (+-2.7, y + 6.6) (lower pad); a hop to the next LED
+    of the row runs along y + 6.6 and turns up at the upper pad's via; VDD and GND pads get vias at
+    (-4.0, y + 3.95) and (+4.0, y + 5.45). Segments that would come near a hole or cut-out are left to the maze."""
     cu = Copper(board)
     n = 0
     for r in range(b.rows):
         keys = [k for k in b.keys if k.row == r]
-        row_cy = min(k.y for k in keys)                     # keys of this row on its nominal line (not ISO enter)
+        row_cy = min(k.y for k in keys)
         line = [k for k in sorted(keys, key=lambda k: k.x) if abs(k.y - row_cy) < 1.0]
-        spare = sorted({k.led[1] for k in line if k.led and k.led[1] != r and k.led[0] == 0})[:len(LINE_SPARE)]
         yrow = MB + row_cy
-        lines = {}                                          # (net, y) -> [x]
+        xs = []
         for k in line:
-            cx, cy = ML + k.x, MB + k.y
             x, y, net = pad_xy(board, f"D{100 + k.ref}", "1")              # diode cathode
             cu.track(net, pcbnew.B_Cu, (x, y), (x, yrow + LINE_ROW), 0.2)
             cu.via(net, x, yrow + LINE_ROW)
-            lines.setdefault((net.GetNetname(), yrow + LINE_ROW, 0.2), []).append((x, net))
+            xs.append((x, net))
             n += 2
-            if k.led and k.led[0] == 0 and (k.led[1] == r or k.led[1] in spare):
-                off = LINE_OWN if k.led[1] == r else LINE_SPARE[spare.index(k.led[1])]
-                x, y, net = pad_xy(board, f"D{300 + k.ref}", "2")          # LED anode
-                cu.track(net, pcbnew.B_Cu, (x, y), (x, yrow + off), 0.4)
-                cu.via(net, x, yrow + off)
-                lines.setdefault((net.GetNetname(), yrow + off, 0.4), []).append((x, net))
-                n += 2
-        for (name, y, w), xs in lines.items():
-            xs.sort(key=lambda t: t[0])
-            for (x0, net), (x1, _) in zip(xs, xs[1:]):
-                if cu.clear((x0, y), (x1, y), w / 2):
-                    cu.track(net, pcbnew.F_Cu, (x0, y), (x1, y), w)
+        for (x0, net), (x1, _) in zip(xs, xs[1:]):
+            if cu.clear((x0, yrow + LINE_ROW), (x1, yrow + LINE_ROW), 0.1):
+                cu.track(net, pcbnew.F_Cu, (x0, yrow + LINE_ROW), (x1, yrow + LINE_ROW), 0.2)
+                n += 1
+    # LED pads: data vias, power vias
+    data_via = {}                                                         # (ref, pad) -> via (x, y)
+    for k in b.keys:
+        if not k.led:
+            continue
+        ref = f"D{300 + k.ref}"
+        cy = MB + k.y
+        for num in ("1", "2", "3", "4"):
+            x, y, net = pad_xy(board, ref, num)
+            right = x > ML + k.x
+            if num in ("2", "4"):                                         # DIN, DOUT
+                vy = cy + (2.9 if y < cy + 4.7 else 6.6)
+                v = (x, vy)
+                data_via[(ref, num)] = v
+            else:                                                         # GND, VDD
+                v = (x + (1.3 if right else -1.3), y)
+            cu.track(net, pcbnew.B_Cu, (x, y), v, 0.3 if num in ("1", "3") else 0.2)
+            cu.via(net, *v)
+            n += 2
+    # data hops between neighbours of one row (same nominal line)
+    order = sorted((k for k in b.keys if k.led), key=lambda k: k.led[0])
+    for a, c in zip(order, order[1:]):
+        if a.row != c.row or abs(a.y - c.y) > 0.5:
+            continue
+        ra, rc = f"D{300 + a.ref}", f"D{300 + c.ref}"
+        p_out, p_in = data_via[(ra, "4")], data_via[(rc, "2")]
+        net = pad_xy(board, ra, "4")[2]
+        y_low = MB + a.y + 6.6
+        pts = [p_out] + ([(p_out[0], y_low)] if p_out[1] < y_low - 0.01 else []) \
+            + ([(p_in[0], y_low)] if p_in[1] < y_low - 0.01 else []) + [p_in]
+        if all(cu.clear(u, v_, 0.1) for u, v_ in zip(pts, pts[1:])):
+            for u, v_ in zip(pts, pts[1:]):
+                if u != v_:
+                    cu.track(net, pcbnew.F_Cu, u, v_, 0.2)
                     n += 1
     return n
 
@@ -192,8 +235,9 @@ def qfn_fanout(board) -> int:
 
 def gnd_fanout(board, router) -> int:
     """A via within 1.6 mm of every bottom-side SMD GND pad, on a free spot, with a 0.3 mm stub."""
-    gnd = board.FindNet("GND")
-    code = gnd.GetNetCode()
+    planes = {board.FindNet("GND").GetNetCode(): board.FindNet("GND")}
+    if board.FindNet("LED_5V") is not None:
+        planes[board.FindNet("LED_5V").GetNetCode()] = board.FindNet("LED_5V")
     bv = router.base_via(VIA[0] / 2, VIA[1])
     bt = router.base_track(0.15)
     placed = []
@@ -201,8 +245,13 @@ def gnd_fanout(board, router) -> int:
     n = 0
     for fp in board.GetFootprints():
         for p in fp.Pads():
-            if p.GetNetCode() != code or p.GetAttribute() != pcbnew.PAD_ATTRIB_SMD or not p.IsOnLayer(pcbnew.B_Cu):
+            if p.GetNetCode() not in planes or p.GetAttribute() != pcbnew.PAD_ATTRIB_SMD or not p.IsOnLayer(pcbnew.B_Cu):
                 continue
+            gnd, code = planes[p.GetNetCode()], p.GetNetCode()
+            c0 = p.GetPosition()
+            if any(t.GetClass() == "PCB_VIA" and t.GetNetCode() == code and (t.GetPosition() - c0).EuclideanNorm() < mm(1.6)
+                   for t in board.GetTracks()):
+                continue                                                  # already has its via (structured)
             c = p.GetPosition()
             px, py = pcbnew.ToMM(c.x) - OX, pcbnew.ToMM(c.y) - OY
             if p.GetSize().x > mm(4):                      # large pads (exposed pad) get vias inside
@@ -285,7 +334,6 @@ def half_width(board, net: str, ends_desc: str) -> float:
 
 def route(board_path: pathlib.Path, b, iters=15, workers=None) -> None:
     board = pcbnew.LoadBoard(str(board_path))
-    print(f"  LED driver fan-out: {qfn_fanout(board)} pads")
     print(f"  structured lines: {structured(board, b)} items")
     bb = board.GetBoardEdgesBoundingBox()
     box = (pcbnew.ToMM(bb.GetLeft()), pcbnew.ToMM(bb.GetTop()), pcbnew.ToMM(bb.GetRight()), pcbnew.ToMM(bb.GetBottom()))
@@ -298,7 +346,7 @@ def route(board_path: pathlib.Path, b, iters=15, workers=None) -> None:
     for it in items:
         a, c = it["items"][0], it["items"][1]
         net = a["description"].split("[", 1)[1].split("]", 1)[0] if "[" in a["description"] else ""
-        if not net or net == "GND":
+        if not net or net in ("GND", "LED_5V"):
             continue
         ni = board.FindNet(net)
         if ni is None:
@@ -357,7 +405,7 @@ def cleanup(board_path: pathlib.Path, box) -> int:
     for k, it in enumerate(items):
         a, c = it["items"][0], it["items"][1]
         net = a["description"].split("[", 1)[1].split("]", 1)[0] if "[" in a["description"] else ""
-        if not net or net == "GND" or board.FindNet(net) is None:
+        if not net or net in ("GND", "LED_5V") or board.FindNet(net) is None:
             continue
         ni = board.FindNet(net)
         hw = half_width(board, net, a["description"] + c["description"])

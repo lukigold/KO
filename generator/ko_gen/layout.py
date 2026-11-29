@@ -7,9 +7,9 @@ y towards the user (KiCad's y). Nothing here depends on KiCad, so it runs and is
   key centres      from x/y/w/h in units (19.05 mm, SWB-002); the ISO enter's switch sits in its 1.25 u lower part
   matrix           rows = physical rows (<= 8, SWB-007), columns = 1 u buckets of the key centre, made unique per row;
                    columns are shift-register outputs (8 per 74HC595)
-  LED channels     IS31FL3741A: 9 SW (anode) lines x 13 RGB slots (3 CS lines each) per driver. A key's slot follows
-                   its x position, its SW line its row, so CS lines run front to back and SW lines along the rows;
-                   rows longer than 13 keys or slot clashes spill to the spare SW lines. Underglow LEDs fill the rest.
+  LED chain        addressable LEDs (D-58): one data chain, snaking through the key rows (row 0 right to left, row 1
+                   left to right, ...); LEDs of left-to-right rows are turned by 180 deg so DOUT always faces the next
+                   key. The underglow LEDs follow at the end of the chain, around the board.
 """
 from __future__ import annotations
 
@@ -18,7 +18,6 @@ import math
 from dataclasses import dataclass, field
 
 U = 19.05
-SW_PER_DRIVER, SLOTS_PER_DRIVER = 9, 13
 COLS_PER_REG = 8
 MAX_ROWS = 8
 
@@ -87,10 +86,9 @@ def read(path: str) -> Board:
     rows = assign_matrix(keys, unit)
     cols = max(k.col for k in keys) + 1
     glow = underglow(keys, width, depth) if d["lighting"].get("underglow") else []
-    leds = len(keys) * bool(d["lighting"].get("per_key")) + len(glow)
-    drivers = max(1, math.ceil(leds / (SW_PER_DRIVER * SLOTS_PER_DRIVER)))
-    if d["lighting"].get("per_key") or glow:
-        assign_leds(keys if d["lighting"].get("per_key") else [], glow, width, drivers)
+    per_key = bool(d["lighting"].get("per_key"))
+    chain(keys if per_key else [], glow)
+    drivers = 0
     return Board(d["name"], slug_of(d["name"]), keys, glow, rows, cols, math.ceil(cols / COLS_PER_REG), drivers,
                  width, depth, d)
 
@@ -138,36 +136,26 @@ def underglow(keys: list[Key], width: float, depth: float, spacing: float = 45.0
     return out
 
 
-def assign_leds(keys: list[Key], glow: list[Glow], width: float, drivers: int) -> None:
-    slots = SLOTS_PER_DRIVER * drivers
-    free = {(d, s, c) for d in range(drivers) for s in range(SW_PER_DRIVER) for c in range(SLOTS_PER_DRIVER)}
-
-    def ideal(x):                                      # slot column by x, over all drivers side by side
-        return min(slots - 1, max(0, int(x / width * slots)))
-
-    rows = sorted({k.row for k in keys})
-    spare = list(range(len(rows), SW_PER_DRIVER))
-
-    def take(x, sw_pref):
-        want = ideal(x)
-        order = sorted(free, key=lambda t: (abs(t[0] * SLOTS_PER_DRIVER + t[2] - want) * 3
-                                            + (0 if t[1] in sw_pref else 8 if t[1] in spare else 30), t))
-        t = order[0]
-        free.discard(t)
-        return t
-
-    for r in rows:
-        for k in sorted((k for k in keys if k.row == r), key=lambda k: k.x):
-            k.led = take(k.x, [r] if r < SW_PER_DRIVER else spare)
+def chain(keys: list[Key], glow: list[Glow]) -> None:
+    """k.led = (index in the data chain, turned 180 deg?). Rows alternate direction; the ISO enter and other keys
+    off their row's line join their row by x like the rest."""
+    n = 0
+    for r in sorted({k.row for k in keys}):
+        row = sorted((k for k in keys if k.row == r), key=lambda k: k.x, reverse=(r % 2 == 0))
+        for k in row:
+            k.led = (n, r % 2 == 1)
+            n += 1
     for g in glow:
-        g.led = take(g.x, spare)
+        g.led = (n, False)
+        n += 1
 
 
 if __name__ == "__main__":
     import sys
     b = read(sys.argv[1])
     print(f"{b.name}: {len(b.keys)} keys, {b.rows} rows x {b.cols} cols ({b.regs} x 74HC595), "
-          f"{len(b.glow)} underglow, {b.drivers} driver(s), key area {b.width:.2f} x {b.depth:.2f} mm")
+          f"{len(b.glow)} underglow, key area {b.width:.2f} x {b.depth:.2f} mm")
     for r in range(b.rows):
-        print(f"row {r}:", " ".join(f"{k.id}:c{k.col}/sw{k.led[1]}s{k.led[2]}" for k in sorted(b.keys, key=lambda k: k.x) if k.row == r))
-    print("glow:", " ".join(f"({g.x:.0f},{g.y:.0f})sw{g.led[1]}s{g.led[2]}" for g in b.glow))
+        print(f"row {r}:", " ".join(f"{k.id}:c{k.col}/led{k.led[0]}{'t' if k.led[1] else ''}"
+                                    for k in sorted(b.keys, key=lambda k: k.x) if k.row == r))
+    print("glow:", " ".join(f"({g.x:.0f},{g.y:.0f})led{g.led[0]}" for g in b.glow))

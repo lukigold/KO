@@ -121,6 +121,46 @@ def glow():
     fp.write()
 
 
+SK = "LED_SK6812MINI-E_ReverseMount"
+WS = "LED_WS2812B-2020"
+
+
+def sk6812mini_e():
+    """OPSCO SK6812MINI-E (C5149201), reverse mount: body 3.2 x 2.8 mm sits in a 3.4 x 3.0 mm cut-out, the
+    leads (5.88 mm across, 0.68 mm wide) rest on pads on the bottom. Datasheet SK6812MINI-E-012 p. 4-5: pads
+    0.82 mm high, 0.68 mm apart (centres at +-0.75); pins 1 GND, 2 DIN, 3 VDD, 4 DOUT, top view: 3 top-left,
+    2 top-right, 4 bottom-left, 1 bottom-right. Pads start 0.3 mm outside the cut-out (copper to edge rule) and
+    cover 0.94 mm of each lead. Drawn mirrored like the other reverse-mount LED: after the flip onto B.Cu the
+    view from the top matches the datasheet's top view."""
+    fp = FP(SK, "SK6812MINI-E addressable RGB LED, reverse mount in a 3.4 x 3.0 mm cut-out (KO switch board)",
+            "LED RGB addressable SK6812MINI-E reverse mount", -2.4, 2.4)
+    for num, x, y in (("3", 2.7, -0.75), ("2", -2.7, -0.75), ("4", 2.7, 0.75), ("1", -2.7, 0.75)):
+        fp.pad(num, x, y, 1.4, 0.82)
+    fp.rect(-1.7, -1.5, 1.7, 1.5, "Edge.Cuts", 0.05)
+    fp.keepout("LED cut-out", [(-2.0, -1.8), (2.0, -1.8), (2.0, 1.8), (-2.0, 1.8)])   # 0.3 mm copper to edge
+    fp.rect(-1.6, -1.4, 1.6, 1.4, "F.Fab", 0.1)
+    fp.rect(-3.6, -1.7, 3.6, 1.7, "F.CrtYd", 0.05)
+    boxes(SK, [(-1.6, -1.4, -0.94, 1.6, 1.4, 0.84, (0.95, 0.95, 0.95))])
+    fp.model()
+    fp.write()
+
+
+def ws2812b_2020():
+    """Worldsemi WS2812B-2020-V6 (C52917434), 2 x 2 mm, mounted normally on the bottom, lens down (underglow).
+    Datasheet p. 2 "PCB solder pad": 0.7 x 0.7 pads, 1.13 mm between the columns, 0.40 mm between the rows;
+    top view: DI top-left, GND top-right, VDD bottom-left, DO bottom-right; pins 1 DO, 2 GND, 3 DI, 4 VDD."""
+    fp = FP(WS, "WS2812B-2020 addressable RGB LED 2 x 2 mm (underglow, bottom side)", "LED RGB addressable WS2812B 2020",
+            -1.8, 1.8)
+    for num, x, y in (("3", -0.915, -0.55), ("2", 0.915, -0.55), ("4", -0.915, 0.55), ("1", 0.915, 0.55)):
+        fp.pad(num, x, y, 0.7, 0.7)
+    fp.rect(-1.0, -1.0, 1.0, 1.0, "F.Fab", 0.1)
+    fp.rect(-1.5, -1.2, 1.5, 1.2, "F.CrtYd", 0.05)
+    fp.circle(-1.5, -1.0, 0.1, "F.SilkS", 0.1)
+    boxes(WS, [(-1.0, -1.0, 0, 1.0, 1.0, 0.84, (0.95, 0.95, 0.95))])
+    fp.model()
+    fp.write()
+
+
 def qfn60():
     fp = FP(QFN, "Lumissil IS31FL3741A QFN-60 7x7 mm, 0.4 mm pitch, EP 5.4 mm, per datasheet Rev. D land pattern",
             "QFN-60 IS31FL3741A", -4.6, 4.6)
@@ -177,9 +217,8 @@ def main():
     if OUT.exists():
         shutil.rmtree(OUT)
     key()
-    led()
-    glow()
-    qfn60()
+    sk6812mini_e()
+    ws2812b_2020()
     castellated()
     copy_core("USB_C_Receptacle_HX_TYPE-C-16P_L10.0")
     print(f"footprints written to {OUT}")

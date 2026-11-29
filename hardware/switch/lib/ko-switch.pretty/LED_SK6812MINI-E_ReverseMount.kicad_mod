@@ -1,0 +1,242 @@
+(footprint "LED_SK6812MINI-E_ReverseMount"
+	(version 20241229)
+	(generator "ko-gen")
+	(generator_version "9.0")
+	(layer "F.Cu")
+	(descr "SK6812MINI-E addressable RGB LED, reverse mount in a 3.4 x 3.0 mm cut-out (KO switch board)")
+	(tags "LED RGB addressable SK6812MINI-E reverse mount")
+	(property "Reference" "REF**"
+		(at 0 -2.4 0)
+		(layer "F.SilkS")
+		(uuid "5ba039c5-c79a-55ca-bcc5-ccbd35bbb691")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "LED_SK6812MINI-E_ReverseMount"
+		(at 0 2.4 0)
+		(layer "F.Fab")
+		(uuid "ee66b9ae-83ae-5478-bdf2-0584b34089e5")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "e4f5cf6d-f5de-5737-bcfc-a26ea39f7b90")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" "SK6812MINI-E addressable RGB LED, reverse mount in a 3.4 x 3.0 mm cut-out (KO switch board)"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "4c6fc4c8-c70c-52d8-a3a3-54bf6f4506c8")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(pad "3" smd rect
+		(at 2.7 -0.75)
+		(size 1.4 0.82)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+		(uuid "fe6d900e-5e36-58fe-a6d9-4f44cb8c570d")
+	)
+	(pad "2" smd rect
+		(at -2.7 -0.75)
+		(size 1.4 0.82)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+		(uuid "fb9345b0-b12b-56ef-92a3-7f7fb52c8b46")
+	)
+	(pad "4" smd rect
+		(at 2.7 0.75)
+		(size 1.4 0.82)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+		(uuid "5c832cff-b32f-5354-abc0-c6262ec9d437")
+	)
+	(pad "1" smd rect
+		(at -2.7 0.75)
+		(size 1.4 0.82)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+		(uuid "28f323aa-348a-5888-89e8-d98d80102ea4")
+	)
+	(fp_line
+		(start -1.7 -1.5)
+		(end 1.7 -1.5)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "Edge.Cuts")
+		(uuid "c4bf139c-ec84-5419-98b8-a3e14f7d6dc6")
+	)
+	(fp_line
+		(start 1.7 -1.5)
+		(end 1.7 1.5)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "Edge.Cuts")
+		(uuid "bc5ab54f-220f-5678-bad1-8da1fed20750")
+	)
+	(fp_line
+		(start 1.7 1.5)
+		(end -1.7 1.5)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "Edge.Cuts")
+		(uuid "16ad3aa7-b7ca-59f7-a0b8-4838e513e94e")
+	)
+	(fp_line
+		(start -1.7 1.5)
+		(end -1.7 -1.5)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "Edge.Cuts")
+		(uuid "dd3fcd12-f71b-5b62-9f30-ac2ac8972e77")
+	)
+	(zone
+		(net 0)
+		(net_name "")
+		(layers "*.Cu")
+		(uuid "3eed8397-13ca-5cd3-b491-b628f957ab11")
+		(name "LED cut-out")
+		(hatch edge 0.5)
+		(connect_pads
+			(clearance 0)
+		)
+		(min_thickness 0.25)
+		(filled_areas_thickness no)
+		(keepout
+			(tracks not_allowed)
+			(vias not_allowed)
+			(pads not_allowed)
+			(copperpour not_allowed)
+			(footprints allowed)
+		)
+		(placement
+			(enabled no)
+			(sheetname "")
+		)
+		(fill
+			(thermal_gap 0.5)
+			(thermal_bridge_width 0.5)
+		)
+		(polygon
+			(pts (xy -2 -1.8) (xy 2 -1.8) (xy 2 1.8) (xy -2 1.8))
+		)
+	)
+	(fp_line
+		(start -1.6 -1.4)
+		(end 1.6 -1.4)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "cbc2e20c-274c-5c01-ad6d-3c783faa0803")
+	)
+	(fp_line
+		(start 1.6 -1.4)
+		(end 1.6 1.4)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "c4278ecb-3a42-54fc-81ec-b30c411d6b38")
+	)
+	(fp_line
+		(start 1.6 1.4)
+		(end -1.6 1.4)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "93bc75d0-4b83-530f-87ac-f56720c47317")
+	)
+	(fp_line
+		(start -1.6 1.4)
+		(end -1.6 -1.4)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "8bc7fef8-b0a4-539a-9ab8-baf9a247a5ba")
+	)
+	(fp_line
+		(start -3.6 -1.7)
+		(end 3.6 -1.7)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "60aa4fd3-16a9-500f-940a-05d8d9fa918a")
+	)
+	(fp_line
+		(start 3.6 -1.7)
+		(end 3.6 1.7)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "6566dc6f-d3b7-5995-b508-189dc7e9760d")
+	)
+	(fp_line
+		(start 3.6 1.7)
+		(end -3.6 1.7)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "37ae2587-0a17-5042-bf86-09667f5c41ea")
+	)
+	(fp_line
+		(start -3.6 1.7)
+		(end -3.6 -1.7)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "a03a5574-9090-53b3-a257-dadf319c5b6f")
+	)
+	(model "${KIPRJMOD}/../lib/ko-switch.3dshapes/LED_SK6812MINI-E_ReverseMount.wrl"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+	(embedded_fonts no)
+)
