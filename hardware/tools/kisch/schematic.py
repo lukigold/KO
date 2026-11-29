@@ -291,6 +291,7 @@ class Design:
         self.custom: dict[str, list] = {}   # "lib:Name" -> symbol
         self.custom_lib = ""
         self.power_nets: set[str] = set()   # drawn as power ports (arrow up) instead of global labels
+        self.autowire = True                # blocks: wire local nets with the schematic router
         self.layout = "rows"                # "blocks": IC-centred blocks, inline passives wired, decoupling columns
 
     def sheet(self, name, filename, **kw) -> Sheet:
@@ -427,6 +428,13 @@ class _SheetWriter:
         self.lib_ids: dict[str, list] = {}
         self.pwr = 0
         self.key = f"{design.project}/{sheet.filename}"
+        self.local_nets: set = set()       # nets wired by the schematic router (autowire)
+        self.pending: dict = {}            # net -> [(x, y, ux, uy)] pin tips waiting for wires
+        self.bodies: list = []             # (x0, y0, x1, y1) symbol bodies and pin lines
+        self.segs: list = []               # (a, b, net) wires drawn so far
+        self.marks: list = []              # (x, y, w, h) label / power texts to keep clear
+        self.pin_tips: list = []           # (x, y, net) every pin end
+        self.failed: list = []
 
     def u(self, *parts) -> str:
         return uid(self.key, *parts)
@@ -444,6 +452,7 @@ class _SheetWriter:
         for paper in papers:
             try:
                 self.items, self.lib_ids, self.pwr = [], {}, 0
+                self.pending, self.bodies, self.segs, self.marks, self.pin_tips = {}, [], [], [], []
                 self.s.paper = paper
                 if self.s.fixed:
                     return self._render_fixed()
@@ -528,6 +537,12 @@ class _SheetWriter:
         return out
 
     def _render_blocks(self) -> str:
+        sheet_nets = {}
+        for p in self.s.parts:
+            for net in self.d.resolve_pins(p).values():
+                sheet_nets[net] = sheet_nets.get(net, 0) + 1
+        self.local_nets = {n for n, c in sheet_nets.items() if c >= 2 and n not in self.global_nets
+                           and n not in self.d.power_nets and n not in ("GND", "NC")}
         w, h = PAPER[self.s.paper]
         left, top, right, bottom = 20.32, 33.02, w - 20.32, h - 45.72
         if self.s.note:
@@ -566,7 +581,8 @@ class _SheetWriter:
                     decap[a.ref].append(p)
                     continue
             hit = None
-            for q in pins:
+            far_power = lambda q: all(nets[o.number] in power for o in pins if o.number != q.number)
+            for q in [q for q in pins if not self.d.autowire or far_power(q)]:
                 if members.get(nets[q.number], 0) != 2 or nets[q.number] in self.global_nets:
                     continue                               # only a node that is just this pin and this part
                 for a, pin in pin_of.get(nets[q.number], []):
@@ -624,9 +640,9 @@ class _SheetWriter:
                 ey1 = max(ey1, by0 + 12.7)
             ex1 = max(ex1, ex0 + len(f"{a.ref}  {a.value}") * 1.6 * 0.9 + 5.08)    # room for the block title
             sw, sh = self._sat_size(sat[a.ref], info)
-            satpos[a.ref] = (ex0, ey1 + 5.08)
-            ex1 = max(ex1, ex0 + sw)
-            ey1 = ey1 + (sh + 5.08 if sh else 0)
+            satpos[a.ref] = (ex0 + 7.62, ey1 + 12.7)
+            ex1 = max(ex1, ex0 + 7.62 + sw)
+            ey1 = ey1 + (sh + 17.78 if sh else 0)
             blocks.append((a, ex0, ey0 - 5.08, ex1, ey1))
 
         x, y, row_h = left, top, 0.0
@@ -668,6 +684,9 @@ class _SheetWriter:
             self.place(part, sym, pins, nets, ox, oy, (bx0, by0, bx1, by1), side_pins)
             x += pw
             row_h = max(row_h, ph)
+        self._autowire()
+        if self.failed:
+            print(f"  {self.s.name}: labels kept for {', '.join(sorted(set(self.failed)))}")
         return self._finish()
 
     def _sat_extent(self, part, info):
@@ -690,7 +709,7 @@ class _SheetWriter:
         w, h = 0.0, 0.0
         for p in parts:
             ex0, ey0, ex1, ey1, _ = self._sat_extent(p, info)
-            w += ex1 - ex0 + 5.08
+            w += ex1 - ex0 + 10.16
             h = max(h, ey1 - ey0 + 2.54)
         return w, h
 
@@ -699,7 +718,7 @@ class _SheetWriter:
             sym, pins, nets, bbox = info[p.ref]
             ex0, ey0, ex1, ey1, side_pins = self._sat_extent(p, info)
             self.place(p, sym, pins, nets, snap(x - ex0, 2.54), snap(y - ey0, 2.54), bbox, side_pins)
-            x += ex1 - ex0 + 5.08
+            x += ex1 - ex0 + 10.16
 
     def _draw_block(self, a, ox, oy, info, inline, caps, members, cap_x):
         sym, pins, nets, bbox = info[a.ref]
@@ -772,6 +791,228 @@ class _SheetWriter:
             self.items.append(_text(t, snap(x), snap(y), self.u("ft", str(i)), size))
         return self._finish()
 
+    # ------------------------------------------------------------------ schematic router (autowire)
+    def _autowire(self) -> None:
+        """Wire every pending local net: orthogonal A* on the 1.27 mm grid between pin ends, around symbol bodies,
+        labels and power ports; it may cross a straight wire of another net (no junction), never run along one or
+        through another net's pin end. One local label per net keeps the name the PCB uses. A net that cannot be
+        wired gets labels at its pins, as before."""
+        import heapq
+        G = GRID
+        w, h = PAPER[self.s.paper]
+        nx, ny = int(w / G) + 1, int(h / G) + 1
+        BLOCK = -1
+        occ = {}                                        # (i, j) -> BLOCK | (net, "H" | "V" | "N")
+
+        def ij(x, y):
+            return int(round(x / G)), int(round(y / G))
+
+        def block_rect(x0, y0, x1, y1, pad=0.0):
+            i0, j0 = ij(x0 - pad, y0 - pad)
+            i1, j1 = ij(x1 + pad, y1 + pad)
+            for i in range(i0, i1 + 1):
+                for j in range(j0, j1 + 1):
+                    occ[(i, j)] = BLOCK
+        for b in self.bodies:
+            block_rect(*b, pad=0.0)
+        for x, y, ww, hh in self.marks:
+            block_rect(x, y, x + ww, y + hh)
+
+        def mark_seg(a, b, net):
+            (i0, j0), (i1, j1) = ij(*a), ij(*b)
+            if (i0, j0) == (i1, j1):
+                occ[(i0, j0)] = (net, "N") if occ.get((i0, j0)) != BLOCK else BLOCK
+                return
+            d = "H" if j0 == j1 else "V"
+            n = max(abs(i1 - i0), abs(j1 - j0))
+            for k in range(n + 1):
+                c = (i0 + (i1 - i0) * k // n, j0 + (j1 - j0) * k // n)
+                cur = occ.get(c)
+                if cur == BLOCK:
+                    continue
+                end = k in (0, n)
+                if cur is None and not end:
+                    occ[c] = (net, d)
+                else:
+                    occ[c] = (net, "N")
+        for a, b, net in self.segs:
+            mark_seg(a, b, net if net else "#")
+        tips = {}
+        for x, y, net in self.pin_tips:
+            tips[ij(x, y)] = net
+            occ[ij(x, y)] = (net, "N")
+
+        def route(net, starts, goals):
+            """starts: {(i, j): first direction or None}; goals: set of cells. Returns cell path or None."""
+            DIRS = ((1, 0), (-1, 0), (0, 1), (0, -1))
+            gi = [g[0] for g in goals]
+            gj = [g[1] for g in goals]
+            heap, best = [], {}
+            for c, d0 in starts.items():
+                for d in ([d0] if d0 else DIRS):
+                    heapq.heappush(heap, (0, 0, c, d, None))
+            came = {}
+            while heap:
+                f, g, c, d, prev = heapq.heappop(heap)
+                key = (c, d)
+                if key in best and best[key] <= g:
+                    continue
+                best[key] = g
+                came[key] = prev
+                if c in goals and prev is not None:
+                    path, k = [c], prev
+                    while k is not None:
+                        path.append(k[0])
+                        k = came[k]
+                    return path[::-1]
+                for nd in DIRS:
+                    if nd == (-d[0], -d[1]) or (prev is None and nd != d):
+                        continue                             # leave a pin straight out of the symbol
+                    n2 = (c[0] + nd[0], c[1] + nd[1])
+                    if not (0 < n2[0] < nx and 0 < n2[1] < ny):
+                        continue
+                    cur = occ.get(n2)
+                    cost = 1.0 + (4.0 if nd != d else 0.0)
+                    if n2 in goals:
+                        pass
+                    elif cur == BLOCK:
+                        continue
+                    elif cur is not None:
+                        onet, od = cur
+                        if onet == net:
+                            cost += 0.5
+                        elif od == "N" or (od == "H" and nd[1] == 0) or (od == "V" and nd[0] == 0):
+                            continue
+                        else:
+                            cost += 6.0                      # crossing a straight wire of another net
+                    # keep a grid step away from other nets where possible
+                    for dd in DIRS:
+                        o = occ.get((n2[0] + dd[0], n2[1] + dd[1]))
+                        if o not in (None, BLOCK) and o[0] != net:
+                            cost += 0.6
+                    ng = g + cost
+                    hh = min(abs(n2[0] - a) + abs(n2[1] - b) for a, b in zip(gi, gj))
+                    heapq.heappush(heap, (ng + hh, ng, n2, nd, key))
+                    if len(best) > 250000:
+                        return None
+            return None
+
+        pending_labels = []
+        nets = sorted(self.pending.items(), key=lambda kv: (len(kv[1]),
+                      max(abs(a[0] - b[0]) + abs(a[1] - b[1]) for a in kv[1] for b in kv[1])))
+        for net, pins in nets:
+            if len(pins) < 2:
+                for x, y, ux, uy in pins:
+                    self._stub_label(x, y, ux, uy, net)
+                continue
+            best_try = None
+            for root in range(len(pins)):                    # the first pin that the others can reach
+                first = pins[root]
+                tree = {ij(first[0], first[1])}
+                drawn, lonely = [], []
+                rest_ = pins[:root] + pins[root + 1:]
+                for x, y, ux, uy in sorted(rest_, key=lambda p: abs(p[0] - first[0]) + abs(p[1] - first[1])):
+                    path = route(net, {ij(x, y): (ux, uy)}, tree)
+                    if path is None:
+                        lonely.append((x, y, ux, uy))        # this pin keeps a label, the rest is wired
+                        continue
+                    drawn.append(path)
+                    for c in path:
+                        tree.add(c)
+                if best_try is None or len(lonely) < len(best_try[1]):
+                    best_try = (drawn, lonely)
+                if not lonely:
+                    break
+            drawn, lonely = best_try
+            if not drawn:
+                self.failed.append(net)
+                for x, y, ux, uy in pins:
+                    self._stub_label(x, y, ux, uy, net)
+                continue
+            if lonely:
+                self.failed.append(net + f" ({len(lonely)} pin)")
+                for x, y, ux, uy in lonely:
+                    self._stub_label(x, y, ux, uy, net)
+            # emit wires (straight runs), junctions where 3+ wire ends / T meet
+            deg = {}
+            runs = []
+            for path in drawn:
+                k = 0
+                while k < len(path) - 1:
+                    m = k + 1
+                    dx, dy = path[m][0] - path[k][0], path[m][1] - path[k][1]
+                    while m + 1 < len(path) and (path[m + 1][0] - path[m][0], path[m + 1][1] - path[m][1]) == (dx, dy):
+                        m += 1
+                    runs.append((path[k], path[m]))
+                    k = m
+            # split runs at every point another run ends on, so all connections are end to end
+            pts = {c for c, n_ in tips.items() if n_ == net}
+            for a, b in runs:
+                pts.add(a)
+                pts.add(b)
+            final = []
+            for a, b in runs:
+                cut = [a, b]
+                for q in pts:
+                    if q in (a, b):
+                        continue
+                    if a[0] == b[0] == q[0] and min(a[1], b[1]) < q[1] < max(a[1], b[1]):
+                        cut.append(q)
+                    elif a[1] == b[1] == q[1] and min(a[0], b[0]) < q[0] < max(a[0], b[0]):
+                        cut.append(q)
+                cut.sort(key=lambda c: (c[0], c[1]))
+                for c0, c1 in zip(cut, cut[1:]):
+                    final.append((c0, c1))
+            final = list(dict.fromkeys(tuple(sorted(r)) for r in final if r[0] != r[1]))
+            for a, b in final:
+                deg[a] = deg.get(a, 0) + 1
+                deg[b] = deg.get(b, 0) + 1
+            for n_, (a, b) in enumerate(final):
+                A, B = (a[0] * G, a[1] * G), (b[0] * G, b[1] * G)
+                self.wire((snap(A[0]), snap(A[1])), (snap(B[0]), snap(B[1])), f"aw:{net}:{n_}", net)
+                mark_seg(A, B, net)
+            for c, dg in deg.items():
+                if dg >= 3 or (dg >= 2 and tips.get(c) == net):
+                    self.items.append(["junction", ["at", fmt(snap(c[0] * G)), fmt(snap(c[1] * G))], ["diameter", "0"],
+                                       ["color", "0", "0", "0", "0"], ["uuid", Str(self.u("aj", net, f"{c}"))]])
+            pending_labels.append((net, final))
+        # one label per wired net, on a spot of its own wire that no other net's wire touches (a label joins
+        # every wire under its anchor)
+        def covered(c, net):
+            for (p0, p1, n_) in self.segs:
+                if n_ == net:
+                    continue
+                (i0, j0), (i1, j1) = ij(*p0), ij(*p1)
+                if min(i0, i1) <= c[0] <= max(i0, i1) and min(j0, j1) <= c[1] <= max(j0, j1):
+                    return True
+            return False
+        for net, final in pending_labels:
+            spots = []
+            for a, b in final:
+                hor = a[1] == b[1]
+                n = max(abs(b[0] - a[0]), abs(b[1] - a[1]))
+                for k in range(1, n):
+                    c = (a[0] + (b[0] - a[0]) * k // n, a[1] + (b[1] - a[1]) * k // n)
+                    if not covered(c, net):
+                        spots.append((0 if hor else 1, -n, k, c, hor))
+            if not spots:                                   # any end of its own wire
+                for a, b in final:
+                    for c in (a, b):
+                        if not covered(c, net):
+                            spots.append((2, 0, 0, c, a[1] == b[1]))
+            if not spots:
+                continue
+            _, _, _, c, hor = min(spots)
+            self.items.append(["label", Str(net), ["at", fmt(snap(c[0] * G)), fmt(snap(c[1] * G)), "0" if hor else "90"],
+                               ["fields_autoplaced", "yes"], effects(justify="left bottom"),
+                               ["uuid", Str(self.u("awl", net))]])
+
+    def _stub_label(self, sx, sy, ux, uy, net):
+        ex, ey = snap(sx + ux * STUB), snap(sy + uy * STUB)
+        self.wire((sx, sy), (ex, ey), f"sl:{net}:{sx}:{sy}", net)
+        self.label(ex, ey, net, (ux, uy), f"sl:{net}:{sx}:{sy}")
+
+
     def _finish(self) -> str:
         lib_symbols = ["lib_symbols"]
         for lib_id, sym in sorted(self.lib_ids.items()):
@@ -803,6 +1044,7 @@ class _SheetWriter:
             ref_at, val_at, just = (ox, oy + by0 - 1.27), (ox, oy + by1 + 2.54), None
         else:
             ref_at, val_at, just = (ox + bx1 + 1.27, oy - 1.27), (ox + bx1 + 1.27, oy + 1.27), "left"
+        self.bodies.append((ox + bx0, oy + by0, ox + bx1, oy + by1))
         if part.ref in self.s.text_at:
             (rdx, rdy), (vdx, vdy), just = self.s.text_at[part.ref]
             ref_at, val_at = (ox + rdx, oy + rdy), (ox + vdx, oy + vdy)
@@ -848,6 +1090,10 @@ class _SheetWriter:
                     raise ValueError(f"{part.ref}: stacked pins at {key} on nets {done[key]} and {net}")
                 continue
             done[key] = net
+            ux_, uy_ = rot_dir(p.outward(), rot)
+            self.pin_tips.append((sx, sy, net))
+            self.bodies.append((min(sx, sx - ux_ * 2.54), min(sy, sy - uy_ * 2.54),
+                                max(sx, sx - ux_ * 2.54), max(sy, sy - uy_ * 2.54)))
             self.connect(part.ref, p, sx, sy, net, rot)
 
     def connect(self, ref, pin, sx, sy, net, rot=0):
@@ -856,7 +1102,11 @@ class _SheetWriter:
             self.items.append(["no_connect", ["at", fmt(sx), fmt(sy)], ["uuid", Str(self.u("nc", tag))]])
             return
         ux, uy = rot_dir(pin.outward(), rot)
+        if net in self.local_nets:
+            self.pending.setdefault(net, []).append((sx, sy, ux, uy))
+            return
         ex, ey = snap(sx + ux * STUB), snap(sy + uy * STUB)
+        self.segs.append(((sx, sy), (ex, ey), net))
         self.items.append(["wire", ["pts", ["xy", fmt(sx), fmt(sy)], ["xy", fmt(ex), fmt(ey)]],
                            ["stroke", ["width", "0"], ["type", "default"]], ["uuid", Str(self.u("wire", tag))]])
         if net == "GND":
@@ -869,6 +1119,10 @@ class _SheetWriter:
 
     def label(self, ex, ey, net, u, tag):
         ux, uy = u
+        ln = len(net) * FONT * 0.85 + 2.0
+        x0, y0 = ex + ux * GRID, ey + uy * GRID
+        self.marks.append((min(x0, x0 + ux * ln), min(y0, y0 + uy * ln) - (1.3 if ux else 0),
+                           abs(ux) * ln + (1.3 if uy else 0), abs(uy) * ln + (1.3 if ux else 0)))
         angle, just = {(1, 0): (0, "left"), (-1, 0): (180, "right"),
                        (0, -1): (90, "left"), (0, 1): (270, "right")}[(ux, uy)]
         if net in self.global_nets:
@@ -881,6 +1135,7 @@ class _SheetWriter:
                                effects(justify=f"{just} bottom"), ["uuid", Str(self.u("lbl", tag))]])
 
     def power(self, x, y, net, rot, tag):
+        self.marks.append((x - 2.0, y - 6.0, 4.0, 12.0))
         self.pwr += 1
         ref = f"#PWR0{self.page}{self.pwr:02d}"
         lib_id = f"{self.d.custom_lib}:PWR_{net}"
@@ -899,7 +1154,8 @@ class _SheetWriter:
                            ["instances", ["project", Str(self.d.project),
                                           ["path", Str(self.path), ["reference", Str(ref)], ["unit", "1"]]]]])
 
-    def wire(self, a, b, tag):
+    def wire(self, a, b, tag, net=None):
+        self.segs.append((a, b, net))
         self.items.append(["wire", ["pts", ["xy", fmt(a[0]), fmt(a[1])], ["xy", fmt(b[0]), fmt(b[1])]],
                            ["stroke", ["width", "0"], ["type", "default"]], ["uuid", Str(self.u("w", tag))]])
 
