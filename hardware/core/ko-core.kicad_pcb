@@ -16414,117 +16414,119 @@
 			)
 		)
 	)
-	(group "KO: USB-C port A (receptacle, ESD, CC 5.1k)"
-		(uuid "1f4f8be7-3f19-4d37-b885-84bb015da357")
-		(members "26003f70-1214-410e-a54b-99ddcad3c711" "491d3623-66ee-46e2-af82-f1e9da88359f"
-			"742ff70b-470e-4664-9e48-08669678c048" "a582df18-0a4e-47ce-9fe7-3507c5d9a2b3"
-			"acf0c2be-5e8e-4b3e-a990-dfb8e707eec9" "bc79438a-d085-4afd-a135-acd04fe2eef0"
-		)
-	)
-	(group "KO: Port B from the switch board (CC 5.1k, VBUS_B cap)"
-		(uuid "35f487fb-0510-44ef-af7d-af404ae10b82")
-		(members "015b9274-57b2-416c-8747-94f5ff1c47d9" "2243dea3-000a-401c-a8bc-3f730c296152"
-			"4a620dd8-b1e4-40ae-9d43-fcf19e7e185a"
-		)
-	)
-	(group "KO: Switch-board contacts"
-		(uuid "594bc9e5-792c-4d88-bb4b-90d4c76dbd57")
-		(members "921eea27-428c-43fe-8c28-5f10fb200bdb" "f1525c67-6962-4219-a884-2b1441c2212f"
-			"fd555703-e9f1-45a9-b560-d14bd62f448e"
-		)
-	)
-	(group "KO: Battery connector"
-		(uuid "761b5115-3f35-4726-9797-9ebf54739507")
-		(members "55de3400-4aef-4217-8662-b4f52aeb1fd8" "6755fbf5-6a80-4dda-a97c-e4ebc95056c1")
-	)
-	(group "KO: 5 V mux TPS2116"
-		(uuid "81d82699-d899-4e3f-8ef7-9ef449a800d8")
-		(members "370510db-d0c7-4153-8b64-bf57be241060" "726e272e-ad2f-4622-ad5f-14c2f279fbb5"
-			"bf3fc2e0-a19b-442e-8abd-060bc10e3e4d" "f469a3f2-1ae1-4ced-a58e-98f6bef63e9d"
-			"ff9b2836-8fd6-482b-96cd-cdb4856987df"
-		)
-	)
-	(group "KO: 32.768 kHz crystal"
-		(uuid "91ee2334-5323-448b-8929-f9cfd4002fa9")
-		(members "a04778e6-432c-493e-8218-e62492eb87a4" "ae656760-b7b6-4ac0-bc67-a7940af250dc"
-			"c3433f1c-a9e3-4c86-93bd-49261672b4b7"
-		)
-	)
 	(group "KO: Radio module BMD-340 + decoupling"
-		(uuid "a4155cf6-85a6-41c8-a38a-00511478471d")
-		(members "5322095a-45f5-4847-a5a4-35bf4ae3bfe6" "5ec3c6b0-806a-48e1-aa85-f3ba9a618f54"
-			"6560285d-8fcb-4759-9978-6e8deb5fe8a3" "6e0142a1-f085-4cda-92fd-c96c519529f4"
+		(uuid "005152ec-cc60-4819-9c74-c9e8397e0c85")
+		(members "5ec3c6b0-806a-48e1-aa85-f3ba9a618f54" "6560285d-8fcb-4759-9978-6e8deb5fe8a3"
 			"735194d6-d523-4310-b532-63742b5a5f7d" "c752b37a-6990-47c6-85d9-c05ca2b35666"
 		)
 	)
+	(group "KO: USB data switch TS3USB221A"
+		(uuid "2c91ff10-adcb-4a33-9516-72da258bd5c2")
+		(members "197751f7-0ecc-4d8c-97c2-2745a6bd6691" "37eff2dc-940b-48cf-9e92-6670b25b6fd5"
+			"fc2051b7-a491-4f71-93d8-2a0cd1b00795"
+		)
+	)
 	(group "KO: 5 V boost TPS61023 (loop: L102, C112-C114)"
-		(uuid "b654063e-b18c-43c5-8a57-3f27b10a7029")
+		(uuid "372e9673-eb0b-4fff-9ec7-facaa260dc5e")
 		(members "082eefae-fbf0-4220-8c41-ef626d876993" "172c39a0-d777-48d1-88e5-da14947f2390"
 			"22fa8bd6-ca50-4391-8698-f8aa4e6d98d6" "4b66437d-1162-4368-a9ab-46809fec6819"
 			"baa6f9a5-25c2-4165-957b-2e6544bb9d13" "cd66be88-5b5b-462a-8715-8e23219df733"
 			"d273e008-9a3b-48f6-bde3-10a8ead33414" "edccb082-ba92-4919-b8ca-b594b8c3bf57"
 		)
 	)
-	(group "KO: VBUS mux TPS2121 (port A first, else B)"
-		(uuid "b906b129-e6d3-417a-9ed6-146a1ee70dc7")
-		(members "00e01fea-e7b4-42bd-a07e-18654a12da0c" "28d69c11-7229-41ae-9161-bce8f6da390e"
-			"33ba7813-3388-40e9-892f-cd39013b0d53" "3876fd0e-addb-4441-a5d7-58449cb59484"
-			"4323de01-b725-491c-9964-085ce199dd23" "63964db7-6c2e-4f4d-a12b-a9846ad429ac"
-			"b75b510b-b36a-4112-8815-8f3a44d76242" "d373c541-16f9-4a6a-9967-9e4b382e6236"
-			"fea0aa43-911a-4af0-aabb-b887898e6637"
-		)
-	)
-	(group "KO: Fuel gauge MAX17048"
-		(uuid "b9b67a33-75b7-4d3a-928b-c0dc14f55f48")
-		(members "55b5fdd2-dcc6-4eab-8cb9-9c629cd40e9c" "7469b147-2183-4a33-9ee5-e58f91024354"
-			"f94ffcb7-c2c5-4ab2-8c71-8b892f9f0a51"
-		)
-	)
 	(group "KO: LED rail switch AP22653"
-		(uuid "b9e00408-7e96-4301-9691-4b4b72424c45")
+		(uuid "6968cd53-b68f-4b52-b28c-4e9b37a69860")
 		(members "504c7363-939e-4444-829e-be992722eb3f" "590e615a-cfe4-491d-812a-e239978cd929"
 			"5d709ea2-d42a-4eda-98d8-c9a9d28f9125" "609b12e9-5a7a-4722-a290-b25bb0f1adc5"
 			"9160752f-f42d-4e3c-b000-6adcde89a5c7" "b8637302-bfe8-47e6-8478-f89fbd42a0fd"
 		)
 	)
-	(group "KO: USB data switch TS3USB221A"
-		(uuid "fc0ab49a-c712-42a9-8b87-a54d4228df18")
-		(members "197751f7-0ecc-4d8c-97c2-2745a6bd6691" "37eff2dc-940b-48cf-9e92-6670b25b6fd5"
-			"fc2051b7-a491-4f71-93d8-2a0cd1b00795"
+	(group "KO: Battery connector"
+		(uuid "6bb89ed0-3b01-42b0-aad3-7941ee84c655")
+		(members "55de3400-4aef-4217-8662-b4f52aeb1fd8")
+	)
+	(group "KO: 32.768 kHz crystal"
+		(uuid "87100fc5-0bcd-454e-bc4e-9cac81823caa")
+		(members "a04778e6-432c-493e-8218-e62492eb87a4" "ae656760-b7b6-4ac0-bc67-a7940af250dc"
+			"c3433f1c-a9e3-4c86-93bd-49261672b4b7"
 		)
 	)
-	(group "KO: Underglow port (5 V buffer)"
-		(uuid "556da57a-de9a-470d-ac2b-3d745679ad7e")
-		(members "3f8ad123-95e4-4628-8e33-b1c81b9850b7" "40f618da-f230-4587-acf6-c8531223e466"
-			"6dc3f159-4db7-4b8d-a01a-b630b1a7fa2e" "ec0e5dc6-4547-477b-83b6-502162070bed"
+	(group "KO: Switch-board contacts"
+		(uuid "a0b79f85-0c3b-4fab-892c-cf0667a1e8bc")
+		(members "921eea27-428c-43fe-8c28-5f10fb200bdb" "f1525c67-6962-4219-a884-2b1441c2212f"
+			"fd555703-e9f1-45a9-b560-d14bd62f448e"
 		)
 	)
-	(group "KO: Charger BQ25628E (SW loop: L101, C104, PMID/SYS caps)"
-		(uuid "a247e415-c282-4cf3-97d2-8f3d3b6d5255")
-		(members "04018a97-3063-4c13-9139-463159d3a42b" "0a7f036b-f07c-4574-bd1c-20dd7e9ae46f"
-			"300c443c-dfe3-413b-b522-e9503f92f962" "343ce638-c4b5-40e9-b991-c87de632a4da"
-			"385587d1-4d18-43ea-ae3e-da462f0358d1" "4899c86c-8d0f-4855-ba68-042e7239d42b"
-			"49c4c9d0-a55d-4b1a-8094-1946c3cfcccc" "6a0eb951-9a8b-46cd-a7c2-56c91c1803ac"
-			"6ca7cdbe-3e6d-4bfe-9d81-c1fb4384e2bf" "886572b4-574b-4075-94ee-84bcaa2c0b13"
-			"8de2e902-4a0f-47a7-ad6d-1b46cac6fc7f" "97737c0d-30ff-4241-b223-5bad540c1bea"
-			"ae0952e4-610b-4784-8a1b-0e4bbc2de69e" "b77fea6a-3772-4dcd-988a-723643cb8440"
-			"cea7adb6-6e4c-4813-8594-78a2cac5edc7" "d515dfed-7d36-4efb-bc1f-430864ed968b"
+	(group "KO: VBUS mux TPS2121 (port A first, else B)"
+		(uuid "af84e837-bbdd-430b-8305-168f06815bf5")
+		(members "00e01fea-e7b4-42bd-a07e-18654a12da0c" "015b9274-57b2-416c-8747-94f5ff1c47d9"
+			"28d69c11-7229-41ae-9161-bce8f6da390e" "33ba7813-3388-40e9-892f-cd39013b0d53"
+			"3876fd0e-addb-4441-a5d7-58449cb59484" "4323de01-b725-491c-9964-085ce199dd23"
+			"63964db7-6c2e-4f4d-a12b-a9846ad429ac" "b75b510b-b36a-4112-8815-8f3a44d76242"
+			"d373c541-16f9-4a6a-9967-9e4b382e6236" "fea0aa43-911a-4af0-aabb-b887898e6637"
 		)
+	)
+	(group "KO: Fuel gauge MAX17048"
+		(uuid "c727390d-7c37-4b57-98f6-2ad934386f6f")
+		(members "55b5fdd2-dcc6-4eab-8cb9-9c629cd40e9c" "7469b147-2183-4a33-9ee5-e58f91024354"
+			"f94ffcb7-c2c5-4ab2-8c71-8b892f9f0a51"
+		)
+	)
+	(group "KO: I2C pull-ups 4.7k"
+		(uuid "d3a4cb5b-03e7-4f94-a900-40d2ee7a8cab")
+		(members "5322095a-45f5-4847-a5a4-35bf4ae3bfe6" "6e0142a1-f085-4cda-92fd-c96c519529f4")
+	)
+	(group "KO: 5 V mux TPS2116"
+		(uuid "e1ddd978-4d6f-4dc8-b7b3-e5867b24b3f8")
+		(members "370510db-d0c7-4153-8b64-bf57be241060" "726e272e-ad2f-4622-ad5f-14c2f279fbb5"
+			"bf3fc2e0-a19b-442e-8abd-060bc10e3e4d" "f469a3f2-1ae1-4ced-a58e-98f6bef63e9d"
+			"ff9b2836-8fd6-482b-96cd-cdb4856987df"
+		)
+	)
+	(group "KO: USB-C port A (receptacle, ESD, CC 5.1k)"
+		(uuid "f66bad43-3881-4977-a526-dabc59938951")
+		(members "26003f70-1214-410e-a54b-99ddcad3c711" "491d3623-66ee-46e2-af82-f1e9da88359f"
+			"742ff70b-470e-4664-9e48-08669678c048" "a582df18-0a4e-47ce-9fe7-3507c5d9a2b3"
+			"acf0c2be-5e8e-4b3e-a990-dfb8e707eec9" "bc79438a-d085-4afd-a135-acd04fe2eef0"
+		)
+	)
+	(group "KO: Port B CC 5.1k (at switch-board contacts 21, 23)"
+		(uuid "fd31936f-092f-4871-97a8-b176a2cbc23d")
+		(members "2243dea3-000a-401c-a8bc-3f730c296152" "4a620dd8-b1e4-40ae-9d43-fcf19e7e185a")
 	)
 	(group "KO: 3.0 V LDO TPS7A0230 + power switch pads"
-		(uuid "e4247ec8-372f-4d35-ac53-7acb3d534486")
+		(uuid "2a1b87b9-0fa8-40a7-a6eb-2ead78b0e111")
 		(members "028fceb4-4027-4e2f-b4c7-d012bf3afbce" "36946603-6129-491c-9263-0d81c69b73ec"
 			"e77f87a3-c9b3-4141-be6e-1d6b744f1776" "fbf01962-9788-4975-b3b5-c86f47c55ba1"
 			"ff966e41-1c85-4e32-9338-c6b1a7979e14"
 		)
 	)
-	(group "KO: SWD pads"
-		(uuid "7a1382e2-b5f4-45ed-837a-e415d3ad83ba")
-		(members "f84934f9-32e6-4434-8168-6322e0fe5fb7")
+	(group "KO: Underglow port (5 V buffer)"
+		(uuid "3fb41ad1-a8a8-4583-9037-254d00bdabe1")
+		(members "3f8ad123-95e4-4628-8e33-b1c81b9850b7" "40f618da-f230-4587-acf6-c8531223e466"
+			"6dc3f159-4db7-4b8d-a01a-b630b1a7fa2e" "ec0e5dc6-4547-477b-83b6-502162070bed"
+		)
+	)
+	(group "KO: Charger BQ25628E (SW loop: L101, C104, PMID/SYS/BAT caps)"
+		(uuid "5003db4b-d707-4c2d-9c1c-a543eb0ca6ad")
+		(members "04018a97-3063-4c13-9139-463159d3a42b" "0a7f036b-f07c-4574-bd1c-20dd7e9ae46f"
+			"300c443c-dfe3-413b-b522-e9503f92f962" "343ce638-c4b5-40e9-b991-c87de632a4da"
+			"385587d1-4d18-43ea-ae3e-da462f0358d1" "4899c86c-8d0f-4855-ba68-042e7239d42b"
+			"49c4c9d0-a55d-4b1a-8094-1946c3cfcccc" "6755fbf5-6a80-4dda-a97c-e4ebc95056c1"
+			"6a0eb951-9a8b-46cd-a7c2-56c91c1803ac" "6ca7cdbe-3e6d-4bfe-9d81-c1fb4384e2bf"
+			"886572b4-574b-4075-94ee-84bcaa2c0b13" "8de2e902-4a0f-47a7-ad6d-1b46cac6fc7f"
+			"97737c0d-30ff-4241-b223-5bad540c1bea" "ae0952e4-610b-4784-8a1b-0e4bbc2de69e"
+			"b77fea6a-3772-4dcd-988a-723643cb8440" "cea7adb6-6e4c-4813-8594-78a2cac5edc7"
+			"d515dfed-7d36-4efb-bc1f-430864ed968b"
+		)
 	)
 	(group "KO: Haptic pads"
-		(uuid "f983f060-31b7-46f0-89ba-ec40848cdc84")
+		(uuid "20492140-bd64-4528-a768-3c50e92a0b03")
 		(members "0d2288e7-3e65-4d11-864d-c82867a98568")
+	)
+	(group "KO: SWD pads"
+		(uuid "51bd48bb-b1e0-4209-ad36-00a6cdc02e09")
+		(members "f84934f9-32e6-4434-8168-6322e0fe5fb7")
 	)
 	(embedded_fonts no)
 )

@@ -16,17 +16,6 @@ sys.path.insert(0, str(ROOT / "hardware" / "tools"))
 from kisch.schematic import Design, ic_symbol, symbol_pins  # noqa: E402
 
 PARTS = {r["key"]: r for r in csv.DictReader(open(ROOT / "hardware" / "switch" / "bom" / "parts.csv"))}
-FIXED = {   # verified by hand where the API search does not find the MPN (date of the check)
-    "U_74HC595": ("C431479", "74HC595D(BJ)"),
-    "U_24C02": ("C283436", "M24C02-WDW6TP"),
-    "U_USBLC6": ("C5261088", "USBLC6-2SC6"),
-    "U_AHCT125": ("C7484", "SN74AHCT1G125DBVR"),
-    "LED_SK6812": ("C5149201", "SK6812MINI-E"),
-    "LED_WS2020": ("C52917434", "WS2812B-2020-V6"),
-    "J_USBC_HX": ("C41427495", "HX TYPE-C 16P L10.0"),
-    "LED_E6CC1205": ("C2802677", "E6CC1205RGBC3UDA"),
-    "J_CHOC_SOCKET": ("", "Kailh CPG135001S30"),
-}
 FP_R, FP_C = "Resistor_SMD:R_0402_1005Metric", "Capacitor_SMD:C_0402_1005Metric"
 FP_C0805 = "Capacitor_SMD:C_0805_2012Metric"
 KO = "ko-switch:"
@@ -39,8 +28,6 @@ CONTACTS = {1: "VBUS_B", 2: "VBUS_B", 3: "VBUS_B", 4: "GND", 5: "USB_B_DN", 6: "
             32: "ROW2", 33: "ROW3"}
 
 def lcsc(key):
-    if key in FIXED:
-        return {"lcsc": FIXED[key][0], "mpn": FIXED[key][1]}
     r = PARTS[key]
     return {"lcsc": r["lcsc"], "mpn": r["mfr"]}
 

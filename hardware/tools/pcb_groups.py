@@ -11,6 +11,7 @@ import pcbnew
 def apply(board, groups: dict) -> int:
     for g in list(board.Groups()):
         if g.GetName().startswith("KO: "):
+            g.RemoveAll()                       # free the members first, else KiCad's Python crashes later
             board.Remove(g)
     n = 0
     for name, refs in groups.items():

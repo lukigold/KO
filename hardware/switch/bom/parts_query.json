@@ -1,37 +1,94 @@
 {
  "U_74HC595": {
-  "kind": "mpn",
-  "mpn": "74HC595D,118"
+  "kind": "fixed",
+  "lcsc": "C431479",
+  "mfr": "74HC595D(BJ)",
+  "package": "SOIC-16",
+  "basic": "no",
+  "description": "8-bit shift register, 2-6 V",
+  "checked": "2026-11-29"
  },
  "U_24C02": {
-  "kind": "mpn",
-  "mpn": "AT24C02D-SSHM-T"
+  "kind": "fixed",
+  "lcsc": "C283436",
+  "mfr": "M24C02-WDW6TP",
+  "package": "TSSOP-8",
+  "basic": "no",
+  "description": "2 kbit I2C EEPROM, 1.7-5.5 V, E0-E2 address pins",
+  "checked": "2026-11-29"
+ },
+ "U_AHCT125": {
+  "kind": "fixed",
+  "lcsc": "C7484",
+  "mfr": "SN74AHCT1G125DBVR",
+  "package": "SOT-23-5",
+  "basic": "no",
+  "description": "single buffer, TTL input (3.0 V logic -> 5 V)",
+  "checked": "2026-11-29"
+ },
+ "U_USBLC6": {
+  "kind": "fixed",
+  "lcsc": "C5261088",
+  "mfr": "USBLC6-2SC6",
+  "package": "SOT-23-6",
+  "basic": "no",
+  "description": "USB ESD protection",
+  "checked": "2026-11-29"
+ },
+ "J_USBC_HX": {
+  "kind": "fixed",
+  "lcsc": "C41427495",
+  "mfr": "HX TYPE-C 16P L10.0",
+  "package": "SMD",
+  "basic": "no",
+  "description": "USB-C receptacle, same part as core port A",
+  "checked": "2026-11-29"
  },
  "J_CHOC_SOCKET": {
-  "kind": "mpn",
-  "mpn": "CPG135001S30"
+  "kind": "fixed",
+  "lcsc": "",
+  "mfr": "Kailh CPG135001S30",
+  "package": "SMD",
+  "basic": "no",
+  "description": "Choc v1/v2 hot-swap socket; not in the JLCPCB catalogue: consign or hand-solder (SWB-010)",
+  "checked": "2026-11-29"
+ },
+ "LED_SK6812": {
+  "kind": "fixed",
+  "lcsc": "C5149201",
+  "mfr": "SK6812MINI-E",
+  "package": "SMD 3.2x2.8",
+  "basic": "no",
+  "description": "reverse-mount RGB LED with IC, 3.7-5.5 V",
+  "checked": "2026-11-29"
+ },
+ "LED_WS2020": {
+  "kind": "fixed",
+  "lcsc": "C52917434",
+  "mfr": "WS2812B-2020-V6",
+  "package": "SMD2020-4P",
+  "basic": "no",
+  "description": "RGB LED with IC, 3.7-5.3 V",
+  "checked": "2026-11-29"
  },
  "D_1N4148W": {
   "kind": "mpn",
   "mpn": "1N4148W"
  },
- "U_USBLC6": {
-  "kind": "mpn",
-  "mpn": "USBLC6-2SC6"
- },
- "J_USBC_HX": {
-  "kind": "mpn",
-  "mpn": "TYPE-C 16P L10.0"
- },
- "R_10k_0402": {
+ "R_33_0402": {
   "kind": "resistor",
   "package": "0402",
-  "value": 10000.0
+  "value": 33.0
  },
- "R_100_0402": {
+ "R_330_0402": {
   "kind": "resistor",
   "package": "0402",
-  "value": 100.0
+  "value": 330.0
+ },
+ "R_100k_0402": {
+  "kind": "resistor",
+  "package": "0402",
+  "value": 100000.0
  },
  "C_100n_0402": {
   "kind": "capacitor",
@@ -39,31 +96,10 @@
   "value": 1e-07,
   "min_v": 16
  },
- "C_1u_0402": {
-  "kind": "capacitor",
-  "package": "0402",
-  "value": 1e-06,
-  "min_v": 16
- },
  "C_10u_0805": {
   "kind": "capacitor",
   "package": "0805",
   "value": 1e-05,
   "min_v": 10
- },
- "R_33_0402": {
-  "kind": "resistor",
-  "package": "0402",
-  "value": 33.0
- },
- "R_100k_0402": {
-  "kind": "resistor",
-  "package": "0402",
-  "value": 100000.0
- },
- "R_330_0402": {
-  "kind": "resistor",
-  "package": "0402",
-  "value": 330.0
  }
 }

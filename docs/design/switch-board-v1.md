@@ -1,13 +1,13 @@
 # Switch board v1: design note
 
 **Implements:** [switch-board.md](../contracts/switch-board.md) (P1), [generator.md](../contracts/generator.md) (GEN-001, 002, 004, 011–015) ·
-**Status:** architecture and parts chosen; generator in progress · **Date:** 2026-11-28
+**Status:** schematic and placement generated; routing by hand (D-59) · **Date:** 2026-11-29
 
 ## 1. What is generated
 
 `generator/ko_gen/` turns a KO layout file v3 (written by the layout builder `generator/configurator/index.html`)
-into a complete KiCad project for the switch board: schematic, PCB with every part placed and routed, BOM/CPL,
-Gerbers and the descriptor EEPROM image. Nothing is drawn by hand (SWB-009). Every size, style and standard the
+into a complete KiCad project for the switch board: schematic, PCB with every part placed, BOM/CPL and the
+descriptor EEPROM image. The owner routes the tracks by hand (D-59, SWB-021). Every size, style and standard the
 builder offers goes through the same code (SWB-018); the owner changes the layout in the builder and regenerates.
 
 First board: `generator/examples/ko-65-iso-ch.json` (65 % ISO-CH, 69 keys, Choc v1 + v2 hot-swap, per-key RGB,
@@ -23,7 +23,7 @@ underglow), D-57.
 | Per-key light | OPSCO SK6812MINI-E (C5149201), reverse mount in a 3.4 × 3.0 mm cut-out at (0, +4.7 mm) of every key (Choc light window), 100 nF each (D-58) | One data chain snaking through the rows; alternate rows turned 180° so DOUT faces the next key |
 | Underglow | Worldsemi WS2812B-2020 (C52917434) on the underside, lens down, 100 nF each | End of the data chain (SWB-019) |
 | LED data | 74AHCT1G125 SOT-23-5 (C7484) from `LED_5V`, 330 Ω series, 100 kΩ pull-down on the input, 10 µF + 100 nF | Contact 18 `LED_DATA` (3.0 V from the core) to the first LED; the buffer is unpowered while `LED_5V` is off, so the chain draws nothing (SWB-020) |
-| Descriptor | BL24C02F SOT-23-5 (C7436803) at 0x50, `VLOGIC`, 100 nF | No address pins (fixed 0x50); the generator writes the image (GEN-002); programmed by the core over I²C at first start |
+| Descriptor | M24C02-WDW6TP TSSOP-8 (C283436) at 0x50, `VLOGIC` (2.5–5.5 V part, runs at 3.0 V), 100 nF | E0–E2 to GND (0x50); the generator writes the image (GEN-002); programmed by the core over I²C at first start |
 | Port B | HX TYPE-C 16P L10.0 (C41427495, same footprint as the core's port A), 2 × USBLC6-2SC6 (D±, CC) | Back-left corner, mouth through the back wall (SWB-015). VBUS_B for 3 A to contacts 1–3 |
 | Core contacts | 33 castellated half holes on the right edge, 2.0 mm pitch, at the core's positions (SWB-016) | The core's back end level with the board's back edge |
 
@@ -39,7 +39,7 @@ I²C addresses on the shared bus: EEPROM 0x50, core: MAX17048 0x36, BQ25628E 0x6
   right edges of the key area, more at the right for the castellations.
 - **Port B and the back edge:** the receptacle reaches 7 mm into the board from the back edge and is 10 mm wide;
   it does not fit between the top-row sockets. v1 leaves an 8 mm band behind the top row (OPEN-24).
-- **Control parts** (driver, registers, EEPROM, PCA9306): in the free space under the space bar and the wide
+- **Control parts** (LED data buffer, registers, EEPROM): in the free space under the space bar and the wide
   modifier keys, chosen by the generator from the layout.
 
 ## 4. Open items
@@ -47,7 +47,25 @@ I²C addresses on the shared bus: EEPROM 0x50, core: MAX17048 0x36, BQ25628E 0x6
 - **OPEN-24:** port B needs about 8 mm behind the top row (or a tab at the back-left corner); owner to confirm the
   back band or choose a tab.
 - **OPEN-12:** LED position checked against Choc v1/v2 light windows when the key footprint is drawn.
-- Kailh CPG1350 socket: no LCSC stock found by the API; check JLCPCB's catalogue (often a consigned part) or
-  solder the sockets by hand (SWB-010 allows both).
+- Kailh CPG1350 socket: not in the JLCPCB catalogue (checked 2026-11-29); consign the sockets to JLCPCB or
+  solder them by hand (SWB-010 allows both).
+
+## 5. Parts check (2026-11-29)
+
+Every LCSC number in both schematics was looked up in the JLCPCB parts database (jlcsearch); all are listed, and
+each part's package matches its footprint. The single source of truth for the switch board is now
+`hardware/switch/bom/parts.csv` (hand-verified parts as `"kind": "fixed"` in `parts_query.json`).
+
+| Check | Result |
+|---|---|
+| Supply ranges | SK6812MINI-E 3.7–5.5 V and WS2812B-2020 3.7–5.3 V on `LED_5V`; 74HC595 (2–6 V) and M24C02 (2.5–5.5 V) on 3.0 V; 74AHCT1G125 on `LED_5V` |
+| Logic levels | 3.0 V `LED_DATA` → 74AHCT1G125 (TTL input, V<sub>IH</sub> 2.0 V) → 5 V data (LED V<sub>IH</sub> 0.7 · V<sub>DD</sub> = 3.5 V) ✓; 74HC595 outputs 3.0 V to the switches, rows read by the 3.0 V MCU ✓ |
+| I²C | EEPROM 0x50, MAX17048 0x36, BQ25628E 0x6A; one 4.7 kΩ pull-up pair on the core ✓ |
+| Margin to watch | WS2812B-2020 runs up to 5.3 V; on USB `LED_5V` follows VBUS. A compliant USB source gives at most 5.25 V, so this is inside the limit with little margin. An out-of-spec charger could reach the TPS2121 cut-off (≈ 5.9 V) — see OPEN-25 |
+| Not stocked by JLCPCB | Kailh CPG135001S30 hot-swap socket (see above) |
+| Basic vs extended | Diode, resistors and capacitors are basic parts; LEDs, ICs, USB-C and ESD are extended (one setup fee per part type) |
+
+Stock counts were not re-read in bulk; re-check them in the JLCPCB order screen before ordering (last single checks:
+SK6812MINI-E 137 k, WS2812B-2020 624 k, 74HC595D(BJ) 38.9 k, M24C02 9.4 k, 74AHCT1G125 23 k, HX TYPE-C 16 k).
 - Stabilizers (SWB-003): Choc and MX-style stabilizer holes on 2u and wider keys, if they fit beside the sockets.
 - Mounting / soft-mount points (SWB-012): with the plate design (P1 mechanical).

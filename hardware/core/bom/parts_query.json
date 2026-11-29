@@ -153,14 +153,6 @@
   "checked": "2026-11-15",
   "description": "verified via JLCPCB search on 2026-11-15 (docs/design/core-board-rev-a.md)"
  },
- "J_USBC": {
-  "kind": "mpn",
-  "mpn": "TYPE-C-31-M-12"
- },
- "J_FFC24": {
-  "kind": "mpn",
-  "mpn": "FH34SRJ-24S-0.5SH(50)"
- },
  "J_BAT": {
   "kind": "mpn",
   "mpn": "XY-S2B-PH-SM4-TB"
