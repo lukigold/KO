@@ -3,7 +3,7 @@
 	(generator "ko-kisch")
 	(generator_version "9.0")
 	(uuid "021dcc95-866f-5aab-89d8-b3f6104efec2")
-	(paper "A3")
+	(paper "A4")
 	(title_block
 		(title "KO switch board: KO 65 ISO-CH: Keys row 2")
 		(rev "v1")
@@ -1428,7 +1428,7 @@
 	)
 	(symbol
 		(lib_id "Switch:SW_Push")
-		(at 294.64 43.18 0)
+		(at 38.1 60.96 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -1436,7 +1436,7 @@
 		(dnp no)
 		(uuid "d7d1df52-33e7-5ac6-8ee3-145d3d0d5fdf")
 		(property "Reference" "SW35"
-			(at 294.64 38.862 0)
+			(at 38.1 56.642 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1444,7 +1444,7 @@
 			)
 		)
 		(property "Value" "f"
-			(at 294.64 45.72 0)
+			(at 38.1 63.5 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1452,7 +1452,7 @@
 			)
 		)
 		(property "Footprint" "ko-switch:Key_Choc_V1V2_Hotswap_CPG1350"
-			(at 294.64 43.18 0)
+			(at 38.1 60.96 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1461,7 +1461,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 294.64 43.18 0)
+			(at 38.1 60.96 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1470,7 +1470,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 294.64 43.18 0)
+			(at 38.1 60.96 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1479,7 +1479,7 @@
 			)
 		)
 		(property "MPN" "Kailh CPG135001S30"
-			(at 294.64 43.18 0)
+			(at 38.1 60.96 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1504,8 +1504,8 @@
 	)
 	(wire
 		(pts
-			(xy 289.56 43.18)
-			(xy 287.02 43.18)
+			(xy 33.02 60.96)
+			(xy 30.48 60.96)
 		)
 		(stroke
 			(width 0)
@@ -1515,7 +1515,7 @@
 	)
 	(global_label "COL5"
 		(shape passive)
-		(at 287.02 43.18 180)
+		(at 30.48 60.96 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -1525,7 +1525,7 @@
 		)
 		(uuid "5fd0f82b-3510-5fc0-8c69-e2d7a11a6ca6")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 287.02 43.18 0)
+			(at 30.48 60.96 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1536,8 +1536,8 @@
 	)
 	(wire
 		(pts
-			(xy 299.72 43.18)
-			(xy 302.26 43.18)
+			(xy 43.18 60.96)
+			(xy 45.72 60.96)
 		)
 		(stroke
 			(width 0)
@@ -1546,7 +1546,7 @@
 		(uuid "722e3230-a40f-52c3-ab18-92cb70c244e1")
 	)
 	(label "K_f"
-		(at 302.26 43.18 0)
+		(at 45.72 60.96 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -1558,7 +1558,7 @@
 	)
 	(symbol
 		(lib_id "Device:D")
-		(at 325.12 40.64 0)
+		(at 68.58 58.42 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -1566,7 +1566,7 @@
 		(dnp no)
 		(uuid "ffdeff54-1e80-52e8-979c-ee2205d4e643")
 		(property "Reference" "D135"
-			(at 325.12 38.1 0)
+			(at 68.58 55.88 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1574,7 +1574,7 @@
 			)
 		)
 		(property "Value" "1N4148W"
-			(at 325.12 44.45 0)
+			(at 68.58 62.23 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1582,7 +1582,7 @@
 			)
 		)
 		(property "Footprint" "Diode_SMD:D_SOD-123"
-			(at 325.12 40.64 0)
+			(at 68.58 58.42 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1591,7 +1591,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 325.12 40.64 0)
+			(at 68.58 58.42 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1600,7 +1600,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 325.12 40.64 0)
+			(at 68.58 58.42 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1609,7 +1609,7 @@
 			)
 		)
 		(property "LCSC" "C81598"
-			(at 325.12 40.64 0)
+			(at 68.58 58.42 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1618,7 +1618,7 @@
 			)
 		)
 		(property "MPN" "1N4148W"
-			(at 325.12 40.64 0)
+			(at 68.58 58.42 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1643,8 +1643,8 @@
 	)
 	(wire
 		(pts
-			(xy 321.31 40.64)
-			(xy 318.77 40.64)
+			(xy 64.77 58.42)
+			(xy 62.23 58.42)
 		)
 		(stroke
 			(width 0)
@@ -1654,7 +1654,7 @@
 	)
 	(global_label "ROW2"
 		(shape passive)
-		(at 318.77 40.64 180)
+		(at 62.23 58.42 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -1664,7 +1664,7 @@
 		)
 		(uuid "d218ad56-213f-5d33-8b01-c0eac43aa9df")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 318.77 40.64 0)
+			(at 62.23 58.42 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1675,8 +1675,8 @@
 	)
 	(wire
 		(pts
-			(xy 328.93 40.64)
-			(xy 331.47 40.64)
+			(xy 72.39 58.42)
+			(xy 74.93 58.42)
 		)
 		(stroke
 			(width 0)
@@ -1685,7 +1685,7 @@
 		(uuid "64fe74f5-4bd9-52c0-846a-bd5a756ff125")
 	)
 	(label "K_f"
-		(at 331.47 40.64 0)
+		(at 74.93 58.42 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -1697,7 +1697,7 @@
 	)
 	(symbol
 		(lib_id "Switch:SW_Push")
-		(at 355.6 43.18 0)
+		(at 101.6 60.96 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -1705,7 +1705,7 @@
 		(dnp no)
 		(uuid "b5d2b86f-ca92-558c-9f29-701797102e18")
 		(property "Reference" "SW36"
-			(at 355.6 38.862 0)
+			(at 101.6 56.642 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1713,7 +1713,7 @@
 			)
 		)
 		(property "Value" "g"
-			(at 355.6 45.72 0)
+			(at 101.6 63.5 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1721,7 +1721,7 @@
 			)
 		)
 		(property "Footprint" "ko-switch:Key_Choc_V1V2_Hotswap_CPG1350"
-			(at 355.6 43.18 0)
+			(at 101.6 60.96 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1730,7 +1730,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 355.6 43.18 0)
+			(at 101.6 60.96 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1739,7 +1739,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 355.6 43.18 0)
+			(at 101.6 60.96 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1748,7 +1748,7 @@
 			)
 		)
 		(property "MPN" "Kailh CPG135001S30"
-			(at 355.6 43.18 0)
+			(at 101.6 60.96 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1773,8 +1773,8 @@
 	)
 	(wire
 		(pts
-			(xy 350.52 43.18)
-			(xy 347.98 43.18)
+			(xy 96.52 60.96)
+			(xy 93.98 60.96)
 		)
 		(stroke
 			(width 0)
@@ -1784,7 +1784,7 @@
 	)
 	(global_label "COL6"
 		(shape passive)
-		(at 347.98 43.18 180)
+		(at 93.98 60.96 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -1794,7 +1794,7 @@
 		)
 		(uuid "ccff9031-4e10-50a9-a15d-0c2189fdf1b5")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 347.98 43.18 0)
+			(at 93.98 60.96 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1805,8 +1805,8 @@
 	)
 	(wire
 		(pts
-			(xy 360.68 43.18)
-			(xy 363.22 43.18)
+			(xy 106.68 60.96)
+			(xy 109.22 60.96)
 		)
 		(stroke
 			(width 0)
@@ -1815,7 +1815,7 @@
 		(uuid "e76e18d2-999f-5d56-9e91-8f02e2164f4c")
 	)
 	(label "K_g"
-		(at 363.22 43.18 0)
+		(at 109.22 60.96 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -1827,7 +1827,7 @@
 	)
 	(symbol
 		(lib_id "Device:D")
-		(at 38.1 58.42 0)
+		(at 132.08 58.42 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -1835,7 +1835,7 @@
 		(dnp no)
 		(uuid "2cc722f9-4fe6-59ea-9a7b-1b7c812d6fe0")
 		(property "Reference" "D136"
-			(at 38.1 55.88 0)
+			(at 132.08 55.88 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1843,7 +1843,7 @@
 			)
 		)
 		(property "Value" "1N4148W"
-			(at 38.1 62.23 0)
+			(at 132.08 62.23 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1851,7 +1851,7 @@
 			)
 		)
 		(property "Footprint" "Diode_SMD:D_SOD-123"
-			(at 38.1 58.42 0)
+			(at 132.08 58.42 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1860,7 +1860,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 38.1 58.42 0)
+			(at 132.08 58.42 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1869,7 +1869,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 38.1 58.42 0)
+			(at 132.08 58.42 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1878,7 +1878,7 @@
 			)
 		)
 		(property "LCSC" "C81598"
-			(at 38.1 58.42 0)
+			(at 132.08 58.42 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1887,7 +1887,7 @@
 			)
 		)
 		(property "MPN" "1N4148W"
-			(at 38.1 58.42 0)
+			(at 132.08 58.42 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1912,8 +1912,8 @@
 	)
 	(wire
 		(pts
-			(xy 34.29 58.42)
-			(xy 31.75 58.42)
+			(xy 128.27 58.42)
+			(xy 125.73 58.42)
 		)
 		(stroke
 			(width 0)
@@ -1923,7 +1923,7 @@
 	)
 	(global_label "ROW2"
 		(shape passive)
-		(at 31.75 58.42 180)
+		(at 125.73 58.42 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -1933,7 +1933,7 @@
 		)
 		(uuid "97a18f0c-a9c1-5c45-b042-e3d76b433372")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 31.75 58.42 0)
+			(at 125.73 58.42 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1944,8 +1944,8 @@
 	)
 	(wire
 		(pts
-			(xy 41.91 58.42)
-			(xy 44.45 58.42)
+			(xy 135.89 58.42)
+			(xy 138.43 58.42)
 		)
 		(stroke
 			(width 0)
@@ -1954,7 +1954,7 @@
 		(uuid "98508e0d-2aac-53ff-97dc-eb7d30e923c5")
 	)
 	(label "K_g"
-		(at 44.45 58.42 0)
+		(at 138.43 58.42 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -1966,7 +1966,7 @@
 	)
 	(symbol
 		(lib_id "Switch:SW_Push")
-		(at 68.58 60.96 0)
+		(at 162.56 60.96 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -1974,7 +1974,7 @@
 		(dnp no)
 		(uuid "44a81ecf-6350-5e75-8068-c8139d5bbf70")
 		(property "Reference" "SW37"
-			(at 68.58 56.642 0)
+			(at 162.56 56.642 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1982,7 +1982,7 @@
 			)
 		)
 		(property "Value" "h"
-			(at 68.58 63.5 0)
+			(at 162.56 63.5 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1990,7 +1990,7 @@
 			)
 		)
 		(property "Footprint" "ko-switch:Key_Choc_V1V2_Hotswap_CPG1350"
-			(at 68.58 60.96 0)
+			(at 162.56 60.96 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1999,7 +1999,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 68.58 60.96 0)
+			(at 162.56 60.96 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2008,7 +2008,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 68.58 60.96 0)
+			(at 162.56 60.96 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2017,7 +2017,7 @@
 			)
 		)
 		(property "MPN" "Kailh CPG135001S30"
-			(at 68.58 60.96 0)
+			(at 162.56 60.96 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2042,8 +2042,8 @@
 	)
 	(wire
 		(pts
-			(xy 63.5 60.96)
-			(xy 60.96 60.96)
+			(xy 157.48 60.96)
+			(xy 154.94 60.96)
 		)
 		(stroke
 			(width 0)
@@ -2053,7 +2053,7 @@
 	)
 	(global_label "COL7"
 		(shape passive)
-		(at 60.96 60.96 180)
+		(at 154.94 60.96 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -2063,7 +2063,7 @@
 		)
 		(uuid "6ae4012c-503c-5229-ad8e-f3d9ed9fff91")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 60.96 60.96 0)
+			(at 154.94 60.96 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2074,8 +2074,8 @@
 	)
 	(wire
 		(pts
-			(xy 73.66 60.96)
-			(xy 76.2 60.96)
+			(xy 167.64 60.96)
+			(xy 170.18 60.96)
 		)
 		(stroke
 			(width 0)
@@ -2084,7 +2084,7 @@
 		(uuid "4793d458-be70-5bae-a9ff-e4ea208361d9")
 	)
 	(label "K_h"
-		(at 76.2 60.96 0)
+		(at 170.18 60.96 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -2096,7 +2096,7 @@
 	)
 	(symbol
 		(lib_id "Device:D")
-		(at 99.06 58.42 0)
+		(at 193.04 58.42 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -2104,7 +2104,7 @@
 		(dnp no)
 		(uuid "e191868c-50da-523c-8f99-458f9d270176")
 		(property "Reference" "D137"
-			(at 99.06 55.88 0)
+			(at 193.04 55.88 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2112,7 +2112,7 @@
 			)
 		)
 		(property "Value" "1N4148W"
-			(at 99.06 62.23 0)
+			(at 193.04 62.23 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2120,7 +2120,7 @@
 			)
 		)
 		(property "Footprint" "Diode_SMD:D_SOD-123"
-			(at 99.06 58.42 0)
+			(at 193.04 58.42 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2129,7 +2129,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 99.06 58.42 0)
+			(at 193.04 58.42 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2138,7 +2138,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 99.06 58.42 0)
+			(at 193.04 58.42 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2147,7 +2147,7 @@
 			)
 		)
 		(property "LCSC" "C81598"
-			(at 99.06 58.42 0)
+			(at 193.04 58.42 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2156,7 +2156,7 @@
 			)
 		)
 		(property "MPN" "1N4148W"
-			(at 99.06 58.42 0)
+			(at 193.04 58.42 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2181,8 +2181,8 @@
 	)
 	(wire
 		(pts
-			(xy 95.25 58.42)
-			(xy 92.71 58.42)
+			(xy 189.23 58.42)
+			(xy 186.69 58.42)
 		)
 		(stroke
 			(width 0)
@@ -2192,7 +2192,7 @@
 	)
 	(global_label "ROW2"
 		(shape passive)
-		(at 92.71 58.42 180)
+		(at 186.69 58.42 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -2202,7 +2202,7 @@
 		)
 		(uuid "234bee17-1f55-5c4c-8359-80a49f73bfb0")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 92.71 58.42 0)
+			(at 186.69 58.42 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2213,8 +2213,8 @@
 	)
 	(wire
 		(pts
-			(xy 102.87 58.42)
-			(xy 105.41 58.42)
+			(xy 196.85 58.42)
+			(xy 199.39 58.42)
 		)
 		(stroke
 			(width 0)
@@ -2223,7 +2223,7 @@
 		(uuid "b03bfdaf-cd85-56dd-b5b3-746f0c3d7bc9")
 	)
 	(label "K_h"
-		(at 105.41 58.42 0)
+		(at 199.39 58.42 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -2235,7 +2235,7 @@
 	)
 	(symbol
 		(lib_id "Switch:SW_Push")
-		(at 129.54 60.96 0)
+		(at 226.06 60.96 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -2243,7 +2243,7 @@
 		(dnp no)
 		(uuid "fbfe3cc5-97fe-5c67-8feb-452c7f73f8a8")
 		(property "Reference" "SW38"
-			(at 129.54 56.642 0)
+			(at 226.06 56.642 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2251,7 +2251,7 @@
 			)
 		)
 		(property "Value" "j"
-			(at 129.54 63.5 0)
+			(at 226.06 63.5 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2259,7 +2259,7 @@
 			)
 		)
 		(property "Footprint" "ko-switch:Key_Choc_V1V2_Hotswap_CPG1350"
-			(at 129.54 60.96 0)
+			(at 226.06 60.96 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2268,7 +2268,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 129.54 60.96 0)
+			(at 226.06 60.96 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2277,7 +2277,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 129.54 60.96 0)
+			(at 226.06 60.96 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2286,7 +2286,7 @@
 			)
 		)
 		(property "MPN" "Kailh CPG135001S30"
-			(at 129.54 60.96 0)
+			(at 226.06 60.96 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2311,8 +2311,8 @@
 	)
 	(wire
 		(pts
-			(xy 124.46 60.96)
-			(xy 121.92 60.96)
+			(xy 220.98 60.96)
+			(xy 218.44 60.96)
 		)
 		(stroke
 			(width 0)
@@ -2322,7 +2322,7 @@
 	)
 	(global_label "COL8"
 		(shape passive)
-		(at 121.92 60.96 180)
+		(at 218.44 60.96 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -2332,7 +2332,7 @@
 		)
 		(uuid "d2af1fe6-d31a-541a-992b-22c02aab49aa")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 121.92 60.96 0)
+			(at 218.44 60.96 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2343,8 +2343,8 @@
 	)
 	(wire
 		(pts
-			(xy 134.62 60.96)
-			(xy 137.16 60.96)
+			(xy 231.14 60.96)
+			(xy 233.68 60.96)
 		)
 		(stroke
 			(width 0)
@@ -2353,7 +2353,7 @@
 		(uuid "2d5e46ba-9fdd-5b26-a6cb-32121caa9c0a")
 	)
 	(label "K_j"
-		(at 137.16 60.96 0)
+		(at 233.68 60.96 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -2365,7 +2365,7 @@
 	)
 	(symbol
 		(lib_id "Device:D")
-		(at 162.56 58.42 0)
+		(at 256.54 58.42 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -2373,7 +2373,7 @@
 		(dnp no)
 		(uuid "e03d1a4f-9ce9-53c4-8747-a9bc2e06cb86")
 		(property "Reference" "D138"
-			(at 162.56 55.88 0)
+			(at 256.54 55.88 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2381,7 +2381,7 @@
 			)
 		)
 		(property "Value" "1N4148W"
-			(at 162.56 62.23 0)
+			(at 256.54 62.23 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2389,7 +2389,7 @@
 			)
 		)
 		(property "Footprint" "Diode_SMD:D_SOD-123"
-			(at 162.56 58.42 0)
+			(at 256.54 58.42 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2398,7 +2398,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 162.56 58.42 0)
+			(at 256.54 58.42 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2407,7 +2407,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 162.56 58.42 0)
+			(at 256.54 58.42 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2416,7 +2416,7 @@
 			)
 		)
 		(property "LCSC" "C81598"
-			(at 162.56 58.42 0)
+			(at 256.54 58.42 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2425,7 +2425,7 @@
 			)
 		)
 		(property "MPN" "1N4148W"
-			(at 162.56 58.42 0)
+			(at 256.54 58.42 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2450,8 +2450,8 @@
 	)
 	(wire
 		(pts
-			(xy 158.75 58.42)
-			(xy 156.21 58.42)
+			(xy 252.73 58.42)
+			(xy 250.19 58.42)
 		)
 		(stroke
 			(width 0)
@@ -2461,7 +2461,7 @@
 	)
 	(global_label "ROW2"
 		(shape passive)
-		(at 156.21 58.42 180)
+		(at 250.19 58.42 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -2471,7 +2471,7 @@
 		)
 		(uuid "e2027fc5-d459-5544-a6cd-1dd757ffe3de")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 156.21 58.42 0)
+			(at 250.19 58.42 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2482,8 +2482,8 @@
 	)
 	(wire
 		(pts
-			(xy 166.37 58.42)
-			(xy 168.91 58.42)
+			(xy 260.35 58.42)
+			(xy 262.89 58.42)
 		)
 		(stroke
 			(width 0)
@@ -2492,7 +2492,7 @@
 		(uuid "c6fde1ae-7c08-5df2-84ae-3672153958b4")
 	)
 	(label "K_j"
-		(at 168.91 58.42 0)
+		(at 262.89 58.42 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -2504,7 +2504,7 @@
 	)
 	(symbol
 		(lib_id "Switch:SW_Push")
-		(at 193.04 60.96 0)
+		(at 38.1 76.2 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -2512,7 +2512,7 @@
 		(dnp no)
 		(uuid "b11400f5-b1ab-544a-84c7-d93023569460")
 		(property "Reference" "SW39"
-			(at 193.04 56.642 0)
+			(at 38.1 71.882 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2520,7 +2520,7 @@
 			)
 		)
 		(property "Value" "k"
-			(at 193.04 63.5 0)
+			(at 38.1 78.74 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2528,7 +2528,7 @@
 			)
 		)
 		(property "Footprint" "ko-switch:Key_Choc_V1V2_Hotswap_CPG1350"
-			(at 193.04 60.96 0)
+			(at 38.1 76.2 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2537,7 +2537,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 193.04 60.96 0)
+			(at 38.1 76.2 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2546,7 +2546,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 193.04 60.96 0)
+			(at 38.1 76.2 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2555,7 +2555,7 @@
 			)
 		)
 		(property "MPN" "Kailh CPG135001S30"
-			(at 193.04 60.96 0)
+			(at 38.1 76.2 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2580,8 +2580,8 @@
 	)
 	(wire
 		(pts
-			(xy 187.96 60.96)
-			(xy 185.42 60.96)
+			(xy 33.02 76.2)
+			(xy 30.48 76.2)
 		)
 		(stroke
 			(width 0)
@@ -2591,7 +2591,7 @@
 	)
 	(global_label "COL9"
 		(shape passive)
-		(at 185.42 60.96 180)
+		(at 30.48 76.2 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -2601,7 +2601,7 @@
 		)
 		(uuid "2c21bb9c-dcb3-5545-aad5-648a241c4409")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 185.42 60.96 0)
+			(at 30.48 76.2 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2612,8 +2612,8 @@
 	)
 	(wire
 		(pts
-			(xy 198.12 60.96)
-			(xy 200.66 60.96)
+			(xy 43.18 76.2)
+			(xy 45.72 76.2)
 		)
 		(stroke
 			(width 0)
@@ -2622,7 +2622,7 @@
 		(uuid "0fd5d93c-5bb6-58bf-bd1d-b323a650342e")
 	)
 	(label "K_k"
-		(at 200.66 60.96 0)
+		(at 45.72 76.2 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -2634,7 +2634,7 @@
 	)
 	(symbol
 		(lib_id "Device:D")
-		(at 223.52 58.42 0)
+		(at 68.58 76.2 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -2642,7 +2642,7 @@
 		(dnp no)
 		(uuid "44d1ba0e-bb41-58fc-a1d5-c5724d53eba1")
 		(property "Reference" "D139"
-			(at 223.52 55.88 0)
+			(at 68.58 73.66 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2650,7 +2650,7 @@
 			)
 		)
 		(property "Value" "1N4148W"
-			(at 223.52 62.23 0)
+			(at 68.58 80.01 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2658,7 +2658,7 @@
 			)
 		)
 		(property "Footprint" "Diode_SMD:D_SOD-123"
-			(at 223.52 58.42 0)
+			(at 68.58 76.2 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2667,7 +2667,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 223.52 58.42 0)
+			(at 68.58 76.2 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2676,7 +2676,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 223.52 58.42 0)
+			(at 68.58 76.2 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2685,7 +2685,7 @@
 			)
 		)
 		(property "LCSC" "C81598"
-			(at 223.52 58.42 0)
+			(at 68.58 76.2 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2694,7 +2694,7 @@
 			)
 		)
 		(property "MPN" "1N4148W"
-			(at 223.52 58.42 0)
+			(at 68.58 76.2 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2719,8 +2719,8 @@
 	)
 	(wire
 		(pts
-			(xy 219.71 58.42)
-			(xy 217.17 58.42)
+			(xy 64.77 76.2)
+			(xy 62.23 76.2)
 		)
 		(stroke
 			(width 0)
@@ -2730,7 +2730,7 @@
 	)
 	(global_label "ROW2"
 		(shape passive)
-		(at 217.17 58.42 180)
+		(at 62.23 76.2 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -2740,7 +2740,7 @@
 		)
 		(uuid "4dad31db-8c36-5396-a9a4-c093f72c38f6")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 217.17 58.42 0)
+			(at 62.23 76.2 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2751,8 +2751,8 @@
 	)
 	(wire
 		(pts
-			(xy 227.33 58.42)
-			(xy 229.87 58.42)
+			(xy 72.39 76.2)
+			(xy 74.93 76.2)
 		)
 		(stroke
 			(width 0)
@@ -2761,7 +2761,7 @@
 		(uuid "c6eada40-80c7-5c72-8f10-00dcb7d1e176")
 	)
 	(label "K_k"
-		(at 229.87 58.42 0)
+		(at 74.93 76.2 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -2773,7 +2773,7 @@
 	)
 	(symbol
 		(lib_id "Switch:SW_Push")
-		(at 256.54 60.96 0)
+		(at 101.6 76.2 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -2781,7 +2781,7 @@
 		(dnp no)
 		(uuid "87a26994-9c36-5823-991f-0d738ca5a496")
 		(property "Reference" "SW40"
-			(at 256.54 56.642 0)
+			(at 101.6 71.882 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2789,7 +2789,7 @@
 			)
 		)
 		(property "Value" "l"
-			(at 256.54 63.5 0)
+			(at 101.6 78.74 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2797,7 +2797,7 @@
 			)
 		)
 		(property "Footprint" "ko-switch:Key_Choc_V1V2_Hotswap_CPG1350"
-			(at 256.54 60.96 0)
+			(at 101.6 76.2 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2806,7 +2806,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 256.54 60.96 0)
+			(at 101.6 76.2 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2815,7 +2815,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 256.54 60.96 0)
+			(at 101.6 76.2 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2824,7 +2824,7 @@
 			)
 		)
 		(property "MPN" "Kailh CPG135001S30"
-			(at 256.54 60.96 0)
+			(at 101.6 76.2 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2849,8 +2849,8 @@
 	)
 	(wire
 		(pts
-			(xy 251.46 60.96)
-			(xy 248.92 60.96)
+			(xy 96.52 76.2)
+			(xy 93.98 76.2)
 		)
 		(stroke
 			(width 0)
@@ -2860,7 +2860,7 @@
 	)
 	(global_label "COL10"
 		(shape passive)
-		(at 248.92 60.96 180)
+		(at 93.98 76.2 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -2870,7 +2870,7 @@
 		)
 		(uuid "4b1fdfcc-fa29-58d1-a4bd-211ed8c6840e")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 248.92 60.96 0)
+			(at 93.98 76.2 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2881,8 +2881,8 @@
 	)
 	(wire
 		(pts
-			(xy 261.62 60.96)
-			(xy 264.16 60.96)
+			(xy 106.68 76.2)
+			(xy 109.22 76.2)
 		)
 		(stroke
 			(width 0)
@@ -2891,7 +2891,7 @@
 		(uuid "7a7a1321-21d0-5811-9277-77297b69f0e2")
 	)
 	(label "K_l"
-		(at 264.16 60.96 0)
+		(at 109.22 76.2 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -2903,7 +2903,7 @@
 	)
 	(symbol
 		(lib_id "Device:D")
-		(at 287.02 58.42 0)
+		(at 132.08 76.2 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -2911,7 +2911,7 @@
 		(dnp no)
 		(uuid "3a7246c4-bc9d-54fa-99b2-0fe86380d184")
 		(property "Reference" "D140"
-			(at 287.02 55.88 0)
+			(at 132.08 73.66 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2919,7 +2919,7 @@
 			)
 		)
 		(property "Value" "1N4148W"
-			(at 287.02 62.23 0)
+			(at 132.08 80.01 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2927,7 +2927,7 @@
 			)
 		)
 		(property "Footprint" "Diode_SMD:D_SOD-123"
-			(at 287.02 58.42 0)
+			(at 132.08 76.2 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2936,7 +2936,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 287.02 58.42 0)
+			(at 132.08 76.2 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2945,7 +2945,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 287.02 58.42 0)
+			(at 132.08 76.2 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2954,7 +2954,7 @@
 			)
 		)
 		(property "LCSC" "C81598"
-			(at 287.02 58.42 0)
+			(at 132.08 76.2 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2963,7 +2963,7 @@
 			)
 		)
 		(property "MPN" "1N4148W"
-			(at 287.02 58.42 0)
+			(at 132.08 76.2 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2988,8 +2988,8 @@
 	)
 	(wire
 		(pts
-			(xy 283.21 58.42)
-			(xy 280.67 58.42)
+			(xy 128.27 76.2)
+			(xy 125.73 76.2)
 		)
 		(stroke
 			(width 0)
@@ -2999,7 +2999,7 @@
 	)
 	(global_label "ROW2"
 		(shape passive)
-		(at 280.67 58.42 180)
+		(at 125.73 76.2 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -3009,7 +3009,7 @@
 		)
 		(uuid "16867735-b475-52bb-b41f-75dce0fde484")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 280.67 58.42 0)
+			(at 125.73 76.2 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3020,8 +3020,8 @@
 	)
 	(wire
 		(pts
-			(xy 290.83 58.42)
-			(xy 293.37 58.42)
+			(xy 135.89 76.2)
+			(xy 138.43 76.2)
 		)
 		(stroke
 			(width 0)
@@ -3030,7 +3030,7 @@
 		(uuid "a70e4481-0bbb-521b-a8fb-e8789ea9e668")
 	)
 	(label "K_l"
-		(at 293.37 58.42 0)
+		(at 138.43 76.2 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -3042,7 +3042,7 @@
 	)
 	(symbol
 		(lib_id "Switch:SW_Push")
-		(at 320.04 60.96 0)
+		(at 165.1 76.2 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -3050,7 +3050,7 @@
 		(dnp no)
 		(uuid "741e0f20-87cb-54b7-bdc0-ab126e3812b5")
 		(property "Reference" "SW41"
-			(at 320.04 56.642 0)
+			(at 165.1 71.882 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3058,7 +3058,7 @@
 			)
 		)
 		(property "Value" "scln"
-			(at 320.04 63.5 0)
+			(at 165.1 78.74 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3066,7 +3066,7 @@
 			)
 		)
 		(property "Footprint" "ko-switch:Key_Choc_V1V2_Hotswap_CPG1350"
-			(at 320.04 60.96 0)
+			(at 165.1 76.2 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3075,7 +3075,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 320.04 60.96 0)
+			(at 165.1 76.2 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3084,7 +3084,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 320.04 60.96 0)
+			(at 165.1 76.2 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3093,7 +3093,7 @@
 			)
 		)
 		(property "MPN" "Kailh CPG135001S30"
-			(at 320.04 60.96 0)
+			(at 165.1 76.2 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3118,8 +3118,8 @@
 	)
 	(wire
 		(pts
-			(xy 314.96 60.96)
-			(xy 312.42 60.96)
+			(xy 160.02 76.2)
+			(xy 157.48 76.2)
 		)
 		(stroke
 			(width 0)
@@ -3129,7 +3129,7 @@
 	)
 	(global_label "COL11"
 		(shape passive)
-		(at 312.42 60.96 180)
+		(at 157.48 76.2 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -3139,7 +3139,7 @@
 		)
 		(uuid "7449321c-a35a-52c2-8cec-fca130a16561")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 312.42 60.96 0)
+			(at 157.48 76.2 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3150,8 +3150,8 @@
 	)
 	(wire
 		(pts
-			(xy 325.12 60.96)
-			(xy 327.66 60.96)
+			(xy 170.18 76.2)
+			(xy 172.72 76.2)
 		)
 		(stroke
 			(width 0)
@@ -3160,7 +3160,7 @@
 		(uuid "35c1fbf0-6a8d-5538-a36f-4ca693ea22b2")
 	)
 	(label "K_scln"
-		(at 327.66 60.96 0)
+		(at 172.72 76.2 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -3172,7 +3172,7 @@
 	)
 	(symbol
 		(lib_id "Device:D")
-		(at 353.06 58.42 0)
+		(at 198.12 76.2 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -3180,7 +3180,7 @@
 		(dnp no)
 		(uuid "1c64e394-654f-5177-8bcd-30d633ae093a")
 		(property "Reference" "D141"
-			(at 353.06 55.88 0)
+			(at 198.12 73.66 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3188,7 +3188,7 @@
 			)
 		)
 		(property "Value" "1N4148W"
-			(at 353.06 62.23 0)
+			(at 198.12 80.01 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3196,7 +3196,7 @@
 			)
 		)
 		(property "Footprint" "Diode_SMD:D_SOD-123"
-			(at 353.06 58.42 0)
+			(at 198.12 76.2 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3205,7 +3205,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 353.06 58.42 0)
+			(at 198.12 76.2 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3214,7 +3214,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 353.06 58.42 0)
+			(at 198.12 76.2 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3223,7 +3223,7 @@
 			)
 		)
 		(property "LCSC" "C81598"
-			(at 353.06 58.42 0)
+			(at 198.12 76.2 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3232,7 +3232,7 @@
 			)
 		)
 		(property "MPN" "1N4148W"
-			(at 353.06 58.42 0)
+			(at 198.12 76.2 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3257,8 +3257,8 @@
 	)
 	(wire
 		(pts
-			(xy 349.25 58.42)
-			(xy 346.71 58.42)
+			(xy 194.31 76.2)
+			(xy 191.77 76.2)
 		)
 		(stroke
 			(width 0)
@@ -3268,7 +3268,7 @@
 	)
 	(global_label "ROW2"
 		(shape passive)
-		(at 346.71 58.42 180)
+		(at 191.77 76.2 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -3278,7 +3278,7 @@
 		)
 		(uuid "60cece1c-63ac-5011-b401-33344d049acf")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 346.71 58.42 0)
+			(at 191.77 76.2 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3289,8 +3289,8 @@
 	)
 	(wire
 		(pts
-			(xy 356.87 58.42)
-			(xy 359.41 58.42)
+			(xy 201.93 76.2)
+			(xy 204.47 76.2)
 		)
 		(stroke
 			(width 0)
@@ -3299,7 +3299,7 @@
 		(uuid "867fb93d-058a-530d-ba59-599aa79ef801")
 	)
 	(label "K_scln"
-		(at 359.41 58.42 0)
+		(at 204.47 76.2 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -3311,7 +3311,7 @@
 	)
 	(symbol
 		(lib_id "Switch:SW_Push")
-		(at 40.64 76.2 0)
+		(at 233.68 76.2 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -3319,7 +3319,7 @@
 		(dnp no)
 		(uuid "1e03e809-711f-5f6d-894b-1a63fd88997b")
 		(property "Reference" "SW42"
-			(at 40.64 71.882 0)
+			(at 233.68 71.882 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3327,7 +3327,7 @@
 			)
 		)
 		(property "Value" "quot"
-			(at 40.64 78.74 0)
+			(at 233.68 78.74 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3335,7 +3335,7 @@
 			)
 		)
 		(property "Footprint" "ko-switch:Key_Choc_V1V2_Hotswap_CPG1350"
-			(at 40.64 76.2 0)
+			(at 233.68 76.2 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3344,7 +3344,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 40.64 76.2 0)
+			(at 233.68 76.2 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3353,7 +3353,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 40.64 76.2 0)
+			(at 233.68 76.2 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3362,7 +3362,7 @@
 			)
 		)
 		(property "MPN" "Kailh CPG135001S30"
-			(at 40.64 76.2 0)
+			(at 233.68 76.2 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3387,8 +3387,8 @@
 	)
 	(wire
 		(pts
-			(xy 35.56 76.2)
-			(xy 33.02 76.2)
+			(xy 228.6 76.2)
+			(xy 226.06 76.2)
 		)
 		(stroke
 			(width 0)
@@ -3398,7 +3398,7 @@
 	)
 	(global_label "COL12"
 		(shape passive)
-		(at 33.02 76.2 180)
+		(at 226.06 76.2 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -3408,7 +3408,7 @@
 		)
 		(uuid "abb8c377-45ea-56df-a712-2e4af4229bdc")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 33.02 76.2 0)
+			(at 226.06 76.2 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3419,8 +3419,8 @@
 	)
 	(wire
 		(pts
-			(xy 45.72 76.2)
-			(xy 48.26 76.2)
+			(xy 238.76 76.2)
+			(xy 241.3 76.2)
 		)
 		(stroke
 			(width 0)
@@ -3429,7 +3429,7 @@
 		(uuid "085d94ea-0eed-57e3-b427-4a08d3fe50eb")
 	)
 	(label "K_quot"
-		(at 48.26 76.2 0)
+		(at 241.3 76.2 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -3441,7 +3441,7 @@
 	)
 	(symbol
 		(lib_id "Device:D")
-		(at 73.66 76.2 0)
+		(at 38.1 91.44 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -3449,7 +3449,7 @@
 		(dnp no)
 		(uuid "9002aae0-b2b6-5cb7-9187-53ed4609cbfa")
 		(property "Reference" "D142"
-			(at 73.66 73.66 0)
+			(at 38.1 88.9 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3457,7 +3457,7 @@
 			)
 		)
 		(property "Value" "1N4148W"
-			(at 73.66 80.01 0)
+			(at 38.1 95.25 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3465,7 +3465,7 @@
 			)
 		)
 		(property "Footprint" "Diode_SMD:D_SOD-123"
-			(at 73.66 76.2 0)
+			(at 38.1 91.44 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3474,7 +3474,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 73.66 76.2 0)
+			(at 38.1 91.44 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3483,7 +3483,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 73.66 76.2 0)
+			(at 38.1 91.44 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3492,7 +3492,7 @@
 			)
 		)
 		(property "LCSC" "C81598"
-			(at 73.66 76.2 0)
+			(at 38.1 91.44 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3501,7 +3501,7 @@
 			)
 		)
 		(property "MPN" "1N4148W"
-			(at 73.66 76.2 0)
+			(at 38.1 91.44 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3526,8 +3526,8 @@
 	)
 	(wire
 		(pts
-			(xy 69.85 76.2)
-			(xy 67.31 76.2)
+			(xy 34.29 91.44)
+			(xy 31.75 91.44)
 		)
 		(stroke
 			(width 0)
@@ -3537,7 +3537,7 @@
 	)
 	(global_label "ROW2"
 		(shape passive)
-		(at 67.31 76.2 180)
+		(at 31.75 91.44 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -3547,7 +3547,7 @@
 		)
 		(uuid "d861655f-9b5a-57e5-a34e-4bceb2e4f97f")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 67.31 76.2 0)
+			(at 31.75 91.44 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3558,8 +3558,8 @@
 	)
 	(wire
 		(pts
-			(xy 77.47 76.2)
-			(xy 80.01 76.2)
+			(xy 41.91 91.44)
+			(xy 44.45 91.44)
 		)
 		(stroke
 			(width 0)
@@ -3568,7 +3568,7 @@
 		(uuid "47a24f39-90a2-54bd-84b4-9d98fe60a0ba")
 	)
 	(label "K_quot"
-		(at 80.01 76.2 0)
+		(at 44.45 91.44 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -3580,7 +3580,7 @@
 	)
 	(symbol
 		(lib_id "Switch:SW_Push")
-		(at 109.22 76.2 0)
+		(at 73.66 93.98 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -3588,7 +3588,7 @@
 		(dnp no)
 		(uuid "c7638dd0-56ac-5421-bc21-0c8f7f2c2d9d")
 		(property "Reference" "SW43"
-			(at 109.22 71.882 0)
+			(at 73.66 89.662 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3596,7 +3596,7 @@
 			)
 		)
 		(property "Value" "nuhs"
-			(at 109.22 78.74 0)
+			(at 73.66 96.52 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3604,7 +3604,7 @@
 			)
 		)
 		(property "Footprint" "ko-switch:Key_Choc_V1V2_Hotswap_CPG1350"
-			(at 109.22 76.2 0)
+			(at 73.66 93.98 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3613,7 +3613,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 109.22 76.2 0)
+			(at 73.66 93.98 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3622,7 +3622,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 109.22 76.2 0)
+			(at 73.66 93.98 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3631,7 +3631,7 @@
 			)
 		)
 		(property "MPN" "Kailh CPG135001S30"
-			(at 109.22 76.2 0)
+			(at 73.66 93.98 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3656,8 +3656,8 @@
 	)
 	(wire
 		(pts
-			(xy 104.14 76.2)
-			(xy 101.6 76.2)
+			(xy 68.58 93.98)
+			(xy 66.04 93.98)
 		)
 		(stroke
 			(width 0)
@@ -3667,7 +3667,7 @@
 	)
 	(global_label "COL13"
 		(shape passive)
-		(at 101.6 76.2 180)
+		(at 66.04 93.98 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -3677,7 +3677,7 @@
 		)
 		(uuid "7c27b22d-bcb4-5811-afd7-a30f42f8fbf4")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 101.6 76.2 0)
+			(at 66.04 93.98 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3688,8 +3688,8 @@
 	)
 	(wire
 		(pts
-			(xy 114.3 76.2)
-			(xy 116.84 76.2)
+			(xy 78.74 93.98)
+			(xy 81.28 93.98)
 		)
 		(stroke
 			(width 0)
@@ -3698,7 +3698,7 @@
 		(uuid "ca0419e8-39ee-5796-9670-2c838e3cfe50")
 	)
 	(label "K_nuhs"
-		(at 116.84 76.2 0)
+		(at 81.28 93.98 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -3710,7 +3710,7 @@
 	)
 	(symbol
 		(lib_id "Device:D")
-		(at 142.24 76.2 0)
+		(at 106.68 91.44 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -3718,7 +3718,7 @@
 		(dnp no)
 		(uuid "511bf959-1b7c-52fe-b433-2fcc8c1873ff")
 		(property "Reference" "D143"
-			(at 142.24 73.66 0)
+			(at 106.68 88.9 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3726,7 +3726,7 @@
 			)
 		)
 		(property "Value" "1N4148W"
-			(at 142.24 80.01 0)
+			(at 106.68 95.25 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3734,7 +3734,7 @@
 			)
 		)
 		(property "Footprint" "Diode_SMD:D_SOD-123"
-			(at 142.24 76.2 0)
+			(at 106.68 91.44 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3743,7 +3743,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 142.24 76.2 0)
+			(at 106.68 91.44 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3752,7 +3752,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 142.24 76.2 0)
+			(at 106.68 91.44 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3761,7 +3761,7 @@
 			)
 		)
 		(property "LCSC" "C81598"
-			(at 142.24 76.2 0)
+			(at 106.68 91.44 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3770,7 +3770,7 @@
 			)
 		)
 		(property "MPN" "1N4148W"
-			(at 142.24 76.2 0)
+			(at 106.68 91.44 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3795,8 +3795,8 @@
 	)
 	(wire
 		(pts
-			(xy 138.43 76.2)
-			(xy 135.89 76.2)
+			(xy 102.87 91.44)
+			(xy 100.33 91.44)
 		)
 		(stroke
 			(width 0)
@@ -3806,7 +3806,7 @@
 	)
 	(global_label "ROW2"
 		(shape passive)
-		(at 135.89 76.2 180)
+		(at 100.33 91.44 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -3816,7 +3816,7 @@
 		)
 		(uuid "4512c54a-6237-56ad-9ae2-61d7850eb36f")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 135.89 76.2 0)
+			(at 100.33 91.44 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3827,8 +3827,8 @@
 	)
 	(wire
 		(pts
-			(xy 146.05 76.2)
-			(xy 148.59 76.2)
+			(xy 110.49 91.44)
+			(xy 113.03 91.44)
 		)
 		(stroke
 			(width 0)
@@ -3837,7 +3837,7 @@
 		(uuid "ac21239a-b0a6-5f86-89fc-9fc459bc0350")
 	)
 	(label "K_nuhs"
-		(at 148.59 76.2 0)
+		(at 113.03 91.44 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -3849,7 +3849,7 @@
 	)
 	(symbol
 		(lib_id "Switch:SW_Push")
-		(at 177.8 76.2 0)
+		(at 142.24 93.98 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -3857,7 +3857,7 @@
 		(dnp no)
 		(uuid "d854a816-2e87-5365-8162-f0399c575d2d")
 		(property "Reference" "SW44"
-			(at 177.8 71.882 0)
+			(at 142.24 89.662 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3865,7 +3865,7 @@
 			)
 		)
 		(property "Value" "pgdn"
-			(at 177.8 78.74 0)
+			(at 142.24 96.52 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3873,7 +3873,7 @@
 			)
 		)
 		(property "Footprint" "ko-switch:Key_Choc_V1V2_Hotswap_CPG1350"
-			(at 177.8 76.2 0)
+			(at 142.24 93.98 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3882,7 +3882,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 177.8 76.2 0)
+			(at 142.24 93.98 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3891,7 +3891,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 177.8 76.2 0)
+			(at 142.24 93.98 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3900,7 +3900,7 @@
 			)
 		)
 		(property "MPN" "Kailh CPG135001S30"
-			(at 177.8 76.2 0)
+			(at 142.24 93.98 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3925,8 +3925,8 @@
 	)
 	(wire
 		(pts
-			(xy 172.72 76.2)
-			(xy 170.18 76.2)
+			(xy 137.16 93.98)
+			(xy 134.62 93.98)
 		)
 		(stroke
 			(width 0)
@@ -3936,7 +3936,7 @@
 	)
 	(global_label "COL15"
 		(shape passive)
-		(at 170.18 76.2 180)
+		(at 134.62 93.98 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -3946,7 +3946,7 @@
 		)
 		(uuid "7e48ca66-0d8b-5d66-8e75-54c7af7ea12b")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 170.18 76.2 0)
+			(at 134.62 93.98 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3957,8 +3957,8 @@
 	)
 	(wire
 		(pts
-			(xy 182.88 76.2)
-			(xy 185.42 76.2)
+			(xy 147.32 93.98)
+			(xy 149.86 93.98)
 		)
 		(stroke
 			(width 0)
@@ -3967,7 +3967,7 @@
 		(uuid "5a760f43-db13-56f5-841f-08dc08a08713")
 	)
 	(label "K_pgdn"
-		(at 185.42 76.2 0)
+		(at 149.86 93.98 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -3979,7 +3979,7 @@
 	)
 	(symbol
 		(lib_id "Device:D")
-		(at 213.36 76.2 0)
+		(at 177.8 91.44 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -3987,7 +3987,7 @@
 		(dnp no)
 		(uuid "1faeb29e-0747-5df2-9650-40e30f481558")
 		(property "Reference" "D144"
-			(at 213.36 73.66 0)
+			(at 177.8 88.9 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3995,7 +3995,7 @@
 			)
 		)
 		(property "Value" "1N4148W"
-			(at 213.36 80.01 0)
+			(at 177.8 95.25 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4003,7 +4003,7 @@
 			)
 		)
 		(property "Footprint" "Diode_SMD:D_SOD-123"
-			(at 213.36 76.2 0)
+			(at 177.8 91.44 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4012,7 +4012,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 213.36 76.2 0)
+			(at 177.8 91.44 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4021,7 +4021,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 213.36 76.2 0)
+			(at 177.8 91.44 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4030,7 +4030,7 @@
 			)
 		)
 		(property "LCSC" "C81598"
-			(at 213.36 76.2 0)
+			(at 177.8 91.44 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4039,7 +4039,7 @@
 			)
 		)
 		(property "MPN" "1N4148W"
-			(at 213.36 76.2 0)
+			(at 177.8 91.44 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4064,8 +4064,8 @@
 	)
 	(wire
 		(pts
-			(xy 209.55 76.2)
-			(xy 207.01 76.2)
+			(xy 173.99 91.44)
+			(xy 171.45 91.44)
 		)
 		(stroke
 			(width 0)
@@ -4075,7 +4075,7 @@
 	)
 	(global_label "ROW2"
 		(shape passive)
-		(at 207.01 76.2 180)
+		(at 171.45 91.44 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -4085,7 +4085,7 @@
 		)
 		(uuid "014c6355-84a5-56eb-bfaa-a435a9bbe783")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 207.01 76.2 0)
+			(at 171.45 91.44 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4096,8 +4096,8 @@
 	)
 	(wire
 		(pts
-			(xy 217.17 76.2)
-			(xy 219.71 76.2)
+			(xy 181.61 91.44)
+			(xy 184.15 91.44)
 		)
 		(stroke
 			(width 0)
@@ -4106,7 +4106,7 @@
 		(uuid "5c954aaf-0b67-5798-9db7-e9ecc7cd70c2")
 	)
 	(label "K_pgdn"
-		(at 219.71 76.2 0)
+		(at 184.15 91.44 0)
 		(fields_autoplaced yes)
 		(effects
 			(font

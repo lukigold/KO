@@ -24,7 +24,7 @@ GRID = 1.27
 STUB = 2.54
 FONT = 1.27
 NS = uuid.UUID("6f1c8e4a-5b7d-4f2a-9a3e-2c1d0b9e8f7a")
-PAPER = {"A4": (297.0, 210.0), "A3": (420.0, 297.0)}
+PAPER = {"A4": (297.0, 210.0), "A3": (420.0, 297.0), "A2": (594.0, 420.0)}
 
 
 def uid(*parts: str) -> str:
@@ -101,6 +101,43 @@ class Pin:
     def outward(self) -> tuple[int, int]:
         """Screen-space unit vector pointing away from the symbol body."""
         return {0: (-1, 0), 90: (0, 1), 180: (1, 0), 270: (0, -1)}[self.angle % 360]
+
+
+def rot_xy(x: float, y: float, rot: int) -> tuple[float, float]:
+    """Screen offset of a symbol point (symbol coordinates, y up) for an instance turned by rot (CCW on screen)."""
+    sx, sy = x, -y
+    for _ in range((rot // 90) % 4):
+        sx, sy = sy, -sx
+    return sx, sy
+
+
+def rot_dir(u: tuple[int, int], rot: int) -> tuple[int, int]:
+    ux, uy = u
+    for _ in range((rot // 90) % 4):
+        ux, uy = uy, -ux
+    return ux, uy
+
+
+def power_symbol(net: str) -> list:
+    """A power port for `net`, made from KiCad's power:VCC (arrow up, pin at the origin), renamed to the net."""
+    sym = copy.deepcopy(kicad_symbol("power:VCC"))
+    sym[1] = Str(f"PWR_{net}")
+
+    def walk(n):
+        if not isinstance(n, list):
+            return
+        if n and n[0] == "property" and len(n) > 2 and str(n[1]) == "Value":
+            n[2] = Str(net)
+        if n and n[0] == "property" and len(n) > 2 and str(n[1]) == "Description":
+            n[2] = Str(f"Power port {net}")
+        if n and n[0] == "symbol" and len(n) > 1 and str(n[1]).startswith("VCC_"):
+            n[1] = Str("PWR_" + net + str(n[1])[3:])
+        if n and n[0] == "name" and len(n) > 1 and str(n[1]) == "VCC":
+            n[1] = Str(net)
+        for c in n:
+            walk(c)
+    walk(sym)
+    return sym
 
 
 def symbol_pins(sym: list) -> list[Pin]:
@@ -245,6 +282,8 @@ class Design:
         self.sheets: list[Sheet] = []
         self.custom: dict[str, list] = {}   # "lib:Name" -> symbol
         self.custom_lib = ""
+        self.power_nets: set[str] = set()   # drawn as power ports (arrow up) instead of global labels
+        self.layout = "rows"                # "blocks": IC-centred blocks, inline passives wired, decoupling columns
 
     def sheet(self, name, filename, **kw) -> Sheet:
         s = Sheet(name, filename, **kw)
@@ -307,6 +346,10 @@ class Design:
         for net, members in self.nets().items():
             sheet_of_net[net] = {s for s, _, _ in members}
         global_nets = {n for n, ss in sheet_of_net.items() if len(ss) > 1 and n not in ("GND", "NC")}
+        global_nets -= self.power_nets
+        if self.power_nets and self.custom_lib:
+            for net in sorted(self.power_nets):
+                self.custom[f"{self.custom_lib}:PWR_{net}"] = power_symbol(net)
 
         for i, s in enumerate(self.sheets):
             sheet_uuid = uid(self.project, "sheet", s.filename)
@@ -388,14 +431,14 @@ class _SheetWriter:
         return len(net) * FONT * 0.85 + (3.5 if net in self.global_nets else 1.0)
 
     def render(self) -> str:
-        for paper in dict.fromkeys([self.s.paper, "A4", "A3"]):
+        for paper in ("A4", "A3", "A2") if self.d.layout == "blocks" else dict.fromkeys([self.s.paper, "A4", "A3"]):
             try:
                 self.items, self.lib_ids, self.pwr = [], {}, 0
                 self.s.paper = paper
-                return self._render()
+                return self._render_blocks() if self.d.layout == "blocks" else self._render()
             except _NoFit:
                 continue
-        raise ValueError(f"sheet {self.s.name}: parts do not fit on A3")
+        raise ValueError(f"sheet {self.s.name}: parts do not fit on A2")
 
     def _render(self) -> str:
         w, h = PAPER[self.s.paper]
@@ -441,9 +484,202 @@ class _SheetWriter:
                 ["embedded_fonts", "no"]]
         return dumps(root) + "\n"
 
-    def place(self, part, sym, pins, nets, ox, oy, bbox, side_pins):
+    # ------------------------------------------------------------------ block layout
+    WIRE = 2.54
+
+    def _info(self, part):
+        sym = self.d.symbol(part.lib_id)
+        pins = symbol_pins(sym)
+        return sym, pins, self.d.resolve_pins(part), symbol_bbox(sym, pins)
+
+    def _reach(self, net):
+        if net == "NC":
+            return 0.0
+        if net == "GND" or net in self.d.power_nets:
+            return STUB + 5.0
+        return STUB + self.label_len(net)
+
+    def _render_blocks(self) -> str:
+        w, h = PAPER[self.s.paper]
+        left, top, right, bottom = 20.32, 33.02, w - 20.32, h - 45.72
+        if self.s.note:
+            self.items.append(_text(self.s.note, left, 15.24, self.u("note"), 1.8))
+        info = {p.ref: self._info(p) for p in self.s.parts}
+        power = self.d.power_nets | {"GND"}
+        members = {}                                       # net -> number of pins on this sheet
+        for p in self.s.parts:
+            for net in info[p.ref][2].values():
+                members[net] = members.get(net, 0) + 1
+        anchors = [p for p in self.s.parts if len(info[p.ref][1]) > 2 and not p.ref.startswith("#")]
+        pin_of = {}                                        # net -> [(anchor, pin)] for visible side pins
+        for a in anchors:
+            for pin in info[a.ref][1]:
+                net = info[a.ref][2][pin.number]
+                if net not in power and net != "NC" and not pin.hidden:
+                    pin_of.setdefault(net, []).append((a, pin))
+        inline, decap, rest, used = {}, {a.ref: [] for a in anchors}, [], set()
+        for p in self.s.parts:
+            if p in anchors:
+                continue
+            sym, pins, nets, _ = info[p.ref]
+            if len(pins) != 2 or p.ref.startswith("#"):
+                rest.append(p)
+                continue
+            ns = [nets[q.number] for q in pins]
+            if all(n in power for n in ns) and set(ns) != {"GND"}:
+                sup = next(n for n in ns if n != "GND")
+                cands = [a for a in anchors if sup in info[a.ref][2].values()]
+
+                def num(ref):
+                    d = "".join(ch for ch in ref if ch.isdigit())
+                    return int(d) if d else 0
+                a = min(cands, key=lambda a: (abs(num(a.ref) - num(p.ref)), num(a.ref))) if cands else None
+                if a is not None:
+                    decap[a.ref].append(p)
+                    continue
+            hit = None
+            for q in pins:
+                if members.get(nets[q.number], 0) != 2 or nets[q.number] in self.global_nets:
+                    continue                               # only a node that is just this pin and this part
+                for a, pin in pin_of.get(nets[q.number], []):
+                    if (a.ref, pin.number) not in used:
+                        hit = (a, pin, q)
+                        break
+                if hit:
+                    break
+            if hit:
+                a, pin, q = hit
+                used.add((a.ref, pin.number))
+                inline[(a.ref, pin.number)] = (p, q)
+            else:
+                rest.append(p)
+
+        blocks = []                                        # (anchor, x0, y0, x1, y1) in anchor-local coordinates
+        capx = {}
+        for a in anchors:
+            sym, pins, nets, (bx0, by0, bx1, by1) = info[a.ref]
+            ex0, ey0, ex1, ey1 = bx0 - 2.54, by0 - 7.62, bx1 + 2.54, by1 + 2.54
+            for pin in pins:
+                dx, dy = rot_xy(pin.x, pin.y, 0)
+                ux, uy = pin.outward()
+                reach = self._reach(nets[pin.number])
+                if (a.ref, pin.number) in inline:
+                    pp, q = inline[(a.ref, pin.number)]
+                    far = next(x for x in info[pp.ref][1] if x.number != q.number)
+                    reach = STUB + self.WIRE + 7.62 + self._reach(info[pp.ref][2][far.number])
+                px, py = dx + ux * reach, dy + uy * reach
+                ex0, ex1 = min(ex0, px - (2.54 if uy else 0)), max(ex1, px + (2.54 if uy else 0))
+                ey0, ey1 = min(ey0, py - (2.54 if ux else 0)), max(ey1, py + (2.54 if ux else 0))
+            ncap = len(decap[a.ref])
+            capx[a.ref] = ex1 + 5.08
+            if ncap:
+                ex1 += 5.08 + 10.16 * ncap
+                ey0 = min(ey0, by0 - 12.7)
+                ey1 = max(ey1, by0 + 12.7)
+            ex1 = max(ex1, ex0 + len(f"{a.ref}  {a.value}") * 1.6 * 0.9 + 5.08)    # room for the block title
+            blocks.append((a, ex0, ey0 - 5.08, ex1, ey1))
+
+        x, y, row_h = left, top, 0.0
+        for a, ex0, ey0, ex1, ey1 in blocks:
+            bw, bh = ex1 - ex0 + 7.62, ey1 - ey0 + 7.62
+            if x + bw > right and x > left:
+                x, y, row_h = left, y + row_h, 0.0
+            if y + bh > bottom:
+                raise _NoFit()
+            ox, oy = snap(x - ex0, 2.54), snap(y - ey0, 2.54)
+            self._draw_block(a, ox, oy, info, inline, decap[a.ref], members, ox + capx[a.ref])
+            self.items.append(_text(f"{a.ref}  {a.value}", snap(x, 2.54), snap(y, 2.54), self.u("title", a.ref), 1.6))
+            x += bw
+            row_h = max(row_h, bh)
+        x, y = left, y + row_h
+        row_h = 0.0
+        for part in rest:                                  # everything else: one after another with labels
+            sym, pins, nets, (bx0, by0, bx1, by1) = info[part.ref]
+            ex0, ey0, ex1, ey1 = bx0, by0, bx1, by1
+            for pin in pins:
+                ux, uy = pin.outward()
+                reach = self._reach(nets[pin.number])
+                px, py = pin.x + ux * reach, -pin.y + uy * reach
+                ex0, ex1 = min(ex0, px, pin.x - 1), max(ex1, px, pin.x + 1)
+                ey0, ey1 = min(ey0, py, -pin.y - 1), max(ey1, py, -pin.y + 1)
+            side_pins = any(q.outward()[0] != 0 for q in pins)
+            if not side_pins:
+                ex1 = max(ex1, bx1 + 2 + max(len(part.ref), len(part.value)) * FONT * 0.8)
+            ey0 -= 5.08 if side_pins else 0
+            ey1 += 2.54 if side_pins else 0
+            pw, ph = ex1 - ex0 + 5.08, ey1 - ey0 + 5.08
+            if x + pw > right and x > left:
+                x, y, row_h = left, y + row_h, 0.0
+            if y + ph > bottom:
+                raise _NoFit()
+            ox, oy = snap(x - ex0 + 2.54, 2.54), snap(y - ey0 + 2.54, 2.54)
+            self.place(part, sym, pins, nets, ox, oy, (bx0, by0, bx1, by1), side_pins)
+            x += pw
+            row_h = max(row_h, ph)
+        return self._finish()
+
+    def _draw_block(self, a, ox, oy, info, inline, caps, members, cap_x):
+        sym, pins, nets, bbox = info[a.ref]
+        skip = {pin.number for pin in pins if (a.ref, pin.number) in inline}
+        side_pins = any(q.outward()[0] != 0 for q in pins)
+        self.place(a, sym, pins, nets, ox, oy, bbox, side_pins, skip=skip)
+        for pin in pins:
+            if pin.number not in skip:
+                continue
+            dx, dy = rot_xy(pin.x, pin.y, 0)
+            P = (snap(ox + dx), snap(oy + dy))
+            u = pin.outward()
+            E = (snap(P[0] + u[0] * STUB), snap(P[1] + u[1] * STUB))
+            J = (snap(E[0] + u[0] * self.WIRE), snap(E[1] + u[1] * self.WIRE))
+            tag = f"{a.ref}.{pin.number}"
+            self.wire(P, E, tag + "s")
+            self.wire(E, J, tag + "j")
+            net = nets[pin.number]
+            if members.get(net, 0) > 2 or net in self.global_nets:
+                lu = (0, -1) if u[1] == 0 else (1, 0)
+                self.label(E[0], E[1], net, lu, tag + "l")
+            pp, q = inline[(a.ref, pin.number)]
+            psym, ppins, pnets, pbbox = info[pp.ref]
+            far = next(x for x in ppins if x.number != q.number)
+            best = None
+            for r in (0, 90, 180, 270):
+                qc, fc = rot_xy(q.x, q.y, r), rot_xy(far.x, far.y, r)
+                d = (fc[0] - qc[0], fc[1] - qc[1])
+                if abs(d[0] * u[1] - d[1] * u[0]) < 1e-6 and d[0] * u[0] + d[1] * u[1] > 0:
+                    best = (r, qc)
+                    break
+            r, qc = best
+            self.place(pp, psym, ppins, pnets, snap(J[0] - qc[0]), snap(J[1] - qc[1]), pbbox, False, rot=r,
+                       skip={q.number})
+        sym_b = bbox
+        cx = cap_x
+        for i, c in enumerate(caps):            # decoupling column: supply port on top, GND below
+            csym, cpins, cnets, cbbox = info[c.ref]
+            top_pin = next((x for x in cpins if cnets[x.number] != "GND"), cpins[0])
+            r = 0 if rot_xy(top_pin.x, top_pin.y, 0)[1] < 0 else 180
+            self.place(c, csym, cpins, cnets, snap(cx + 10.16 * i), snap(oy + sym_b[1] + 3.81), cbbox, False, rot=r)
+
+    def _finish(self) -> str:
+        lib_symbols = ["lib_symbols"]
+        for lib_id, sym in sorted(self.lib_ids.items()):
+            s = copy.deepcopy(sym)
+            s[1] = Str(lib_id)
+            lib_symbols.append(s)
+        root = ["kicad_sch", ["version", SCH_VERSION], ["generator", Str("ko-kisch")],
+                ["generator_version", Str("9.0")], ["uuid", Str(self.u("sheet"))], ["paper", Str(self.s.paper)],
+                self.d._title_block(f"{self.d.title}: {self.s.name}"), lib_symbols, *self.items,
+                ["embedded_fonts", "no"]]
+        return dumps(root) + "\n"
+
+    def place(self, part, sym, pins, nets, ox, oy, bbox, side_pins, rot=0, skip=(), labels=None):
+        """Draw a symbol at (ox, oy) turned by rot; pins in `skip` get no stub (the caller wires them);
+        labels: {pin number: net} for a label at the end of a skipped pin's wire (drawn by the caller)."""
         self.lib_ids.setdefault(part.lib_id, sym)
         bx0, by0, bx1, by1 = bbox
+        if rot:
+            pts = [rot_xy(x, -y, rot) for x, y in ((bx0, by0), (bx1, by1))]
+            bx0, bx1 = sorted((pts[0][0], pts[1][0]))
+            by0, by1 = sorted((pts[0][1], pts[1][1]))
         bottom_pins = any(p.outward() == (0, 1) for p in pins)
         top_pins = any(p.outward() == (0, -1) for p in pins)
         if side_pins and top_pins:           # top-left corner, clear of the centred top pins
@@ -468,7 +704,13 @@ class _SheetWriter:
             props.append(["property", Str("LCSC"), Str(part.lcsc), ["at", fmt(ox), fmt(oy), "0"], effects(hide=True)])
         if part.mpn:
             props.append(["property", Str("MPN"), Str(part.mpn), ["at", fmt(ox), fmt(oy), "0"], effects(hide=True)])
-        inst = ["symbol", ["lib_id", Str(part.lib_id)], ["at", fmt(ox), fmt(oy), "0"], ["unit", "1"],
+        if rot and not side_pins:                 # two-pin parts turned on their side: ref above, value below
+            ref_at, val_at, just = (ox, oy - 2.54), (ox, oy + 2.54), None
+            props[0][3] = ["at", fmt(ref_at[0]), fmt(ref_at[1]), "0"]
+            props[1][3] = ["at", fmt(val_at[0]), fmt(val_at[1]), "0"]
+            props[0][4] = effects(hide=hidden_ref)
+            props[1][4] = effects()
+        inst = ["symbol", ["lib_id", Str(part.lib_id)], ["at", fmt(ox), fmt(oy), str(rot)], ["unit", "1"],
                 ["exclude_from_sim", "no"], ["in_bom", "yes" if part.in_bom else "no"], ["on_board", "yes"],
                 ["dnp", "yes" if part.dnp else "no"], ["uuid", Str(self.u("sym", part.ref))], *props]
         for p in pins:
@@ -479,28 +721,38 @@ class _SheetWriter:
 
         done = {}
         for p in pins:
-            sx, sy = snap(ox + p.x), snap(oy - p.y)
+            dx, dy = rot_xy(p.x, p.y, rot)
+            sx, sy = snap(ox + dx), snap(oy + dy)
             net = nets[p.number]
+            if p.number in skip:
+                continue
             key = (sx, sy)
             if key in done:
                 if done[key] != net:
                     raise ValueError(f"{part.ref}: stacked pins at {key} on nets {done[key]} and {net}")
                 continue
             done[key] = net
-            self.connect(part.ref, p, sx, sy, net)
+            self.connect(part.ref, p, sx, sy, net, rot)
 
-    def connect(self, ref, pin, sx, sy, net):
+    def connect(self, ref, pin, sx, sy, net, rot=0):
         tag = f"{ref}.{pin.number}"
         if net == "NC":
             self.items.append(["no_connect", ["at", fmt(sx), fmt(sy)], ["uuid", Str(self.u("nc", tag))]])
             return
-        ux, uy = pin.outward()
+        ux, uy = rot_dir(pin.outward(), rot)
         ex, ey = snap(sx + ux * STUB), snap(sy + uy * STUB)
         self.items.append(["wire", ["pts", ["xy", fmt(sx), fmt(sy)], ["xy", fmt(ex), fmt(ey)]],
                            ["stroke", ["width", "0"], ["type", "default"]], ["uuid", Str(self.u("wire", tag))]])
         if net == "GND":
             self.gnd(ex, ey, {(0, 1): 0, (0, -1): 180, (1, 0): 90, (-1, 0): 270}[(ux, uy)], tag)
             return
+        if net in self.d.power_nets:
+            self.power(ex, ey, net, {(0, -1): 0, (0, 1): 180, (1, 0): 270, (-1, 0): 90}[(ux, uy)], tag)
+            return
+        self.label(ex, ey, net, (ux, uy), tag)
+
+    def label(self, ex, ey, net, u, tag):
+        ux, uy = u
         angle, just = {(1, 0): (0, "left"), (-1, 0): (180, "right"),
                        (0, -1): (90, "left"), (0, 1): (270, "right")}[(ux, uy)]
         if net in self.global_nets:
@@ -511,6 +763,29 @@ class _SheetWriter:
         else:
             self.items.append(["label", Str(net), ["at", fmt(ex), fmt(ey), str(angle)], ["fields_autoplaced", "yes"],
                                effects(justify=f"{just} bottom"), ["uuid", Str(self.u("lbl", tag))]])
+
+    def power(self, x, y, net, rot, tag):
+        self.pwr += 1
+        ref = f"#PWR0{self.page}{self.pwr:02d}"
+        lib_id = f"{self.d.custom_lib}:PWR_{net}"
+        sym = copy.deepcopy(self.d.custom[lib_id])
+        self.lib_ids.setdefault(lib_id, sym)
+        vx, vy = {0: (x, y - 3.81), 180: (x, y + 3.81), 270: (x + 3.81, y), 90: (x - 3.81, y)}[rot]
+        self.items.append(["symbol", ["lib_id", Str(lib_id)], ["at", fmt(x), fmt(y), str(rot)], ["unit", "1"],
+                           ["exclude_from_sim", "no"], ["in_bom", "yes"], ["on_board", "yes"], ["dnp", "no"],
+                           ["uuid", Str(self.u("pwr", tag))],
+                           ["property", Str("Reference"), Str(ref), ["at", fmt(x), fmt(y), "0"], effects(hide=True)],
+                           ["property", Str("Value"), Str(net), ["at", fmt(vx), fmt(vy), "0"], effects()],
+                           ["property", Str("Footprint"), Str(""), ["at", fmt(x), fmt(y), "0"], effects(hide=True)],
+                           ["property", Str("Datasheet"), Str(""), ["at", fmt(x), fmt(y), "0"], effects(hide=True)],
+                           ["property", Str("Description"), Str(""), ["at", fmt(x), fmt(y), "0"], effects(hide=True)],
+                           ["pin", Str("1"), ["uuid", Str(self.u("pwrpin", tag))]],
+                           ["instances", ["project", Str(self.d.project),
+                                          ["path", Str(self.path), ["reference", Str(ref)], ["unit", "1"]]]]])
+
+    def wire(self, a, b, tag):
+        self.items.append(["wire", ["pts", ["xy", fmt(a[0]), fmt(a[1])], ["xy", fmt(b[0]), fmt(b[1])]],
+                           ["stroke", ["width", "0"], ["type", "default"]], ["uuid", Str(self.u("w", tag))]])
 
     def gnd(self, x, y, rot, tag):
         self.pwr += 1

@@ -3,7 +3,7 @@
 	(generator "ko-kisch")
 	(generator_version "9.0")
 	(uuid "4f420a58-3e2d-5dbb-b483-2d72c185c53c")
-	(paper "A3")
+	(paper "A4")
 	(title_block
 		(title "KO switch board: KO 65 ISO-CH: Keys row 4")
 		(rev "v1")
@@ -1289,7 +1289,7 @@
 	)
 	(symbol
 		(lib_id "Device:D")
-		(at 276.86 40.64 0)
+		(at 38.1 58.42 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -1297,544 +1297,6 @@
 		(dnp no)
 		(uuid "1416b6bc-bab7-5d90-abc1-dd699a5b31cb")
 		(property "Reference" "D163"
-			(at 276.86 38.1 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "1N4148W"
-			(at 276.86 44.45 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Diode_SMD:D_SOD-123"
-			(at 276.86 40.64 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 276.86 40.64 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" ""
-			(at 276.86 40.64 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "LCSC" "C81598"
-			(at 276.86 40.64 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "MPN" "1N4148W"
-			(at 276.86 40.64 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "b27421f5-c0a6-5622-817c-5d5153c40e68")
-		)
-		(pin "2"
-			(uuid "6e7def72-635d-5771-94b4-f79aeb3a4276")
-		)
-		(instances
-			(project "ko-65-iso-ch"
-				(path "/0f3cfe9b-4165-512d-ba1f-8c453f7326fe/d1f39e8c-bbbc-54ae-8399-c7f9224d1c88"
-					(reference "D163")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 273.05 40.64)
-			(xy 270.51 40.64)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f3e9ba0e-fd69-5f9e-b3f9-0c322830d36b")
-	)
-	(global_label "ROW4"
-		(shape passive)
-		(at 270.51 40.64 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "10231b34-9102-5bc3-8632-db9889edd8a1")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 270.51 40.64 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 280.67 40.64)
-			(xy 283.21 40.64)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "b6209d9f-0872-5af8-89d9-08f71980c25e")
-	)
-	(label "K_spc"
-		(at 283.21 40.64 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "760a2afa-7709-54da-9e6c-1d61c14ad67f")
-	)
-	(symbol
-		(lib_id "Switch:SW_Push")
-		(at 312.42 43.18 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "fdf5bcda-18b3-5f10-822c-8729f5acf0a7")
-		(property "Reference" "SW64"
-			(at 312.42 38.862 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "ralt"
-			(at 312.42 45.72 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "ko-switch:Key_Choc_V1V2_Hotswap_CPG1350"
-			(at 312.42 43.18 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 312.42 43.18 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" ""
-			(at 312.42 43.18 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "MPN" "Kailh CPG135001S30"
-			(at 312.42 43.18 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "4a660c6b-82c4-5ce5-8b08-10d6617fc6b8")
-		)
-		(pin "2"
-			(uuid "5f106967-fabb-5560-9f7c-deb24f2b7225")
-		)
-		(instances
-			(project "ko-65-iso-ch"
-				(path "/0f3cfe9b-4165-512d-ba1f-8c453f7326fe/d1f39e8c-bbbc-54ae-8399-c7f9224d1c88"
-					(reference "SW64")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 307.34 43.18)
-			(xy 304.8 43.18)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "46e62819-6388-5fb6-b008-16a1320ea8e2")
-	)
-	(global_label "COL10"
-		(shape passive)
-		(at 304.8 43.18 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "6423126d-0bb7-582b-bddc-9d143679b46e")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 304.8 43.18 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 317.5 43.18)
-			(xy 320.04 43.18)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "aac432f7-37b4-5054-83ab-464149361e76")
-	)
-	(label "K_ralt"
-		(at 320.04 43.18 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "9aa4c105-dbd9-5532-bde9-ea5459d43314")
-	)
-	(symbol
-		(lib_id "Device:D")
-		(at 345.44 40.64 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "6dc5c3c3-acca-59b2-81ab-efb093ca8a82")
-		(property "Reference" "D164"
-			(at 345.44 38.1 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "1N4148W"
-			(at 345.44 44.45 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Diode_SMD:D_SOD-123"
-			(at 345.44 40.64 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 345.44 40.64 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" ""
-			(at 345.44 40.64 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "LCSC" "C81598"
-			(at 345.44 40.64 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "MPN" "1N4148W"
-			(at 345.44 40.64 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "bddfd36d-b75d-5500-85ae-5e7803d519db")
-		)
-		(pin "2"
-			(uuid "5753887f-a5c9-5b17-b16f-825771b685e0")
-		)
-		(instances
-			(project "ko-65-iso-ch"
-				(path "/0f3cfe9b-4165-512d-ba1f-8c453f7326fe/d1f39e8c-bbbc-54ae-8399-c7f9224d1c88"
-					(reference "D164")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 341.63 40.64)
-			(xy 339.09 40.64)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "3afa1e6b-8827-5aba-bb40-6df4855a36de")
-	)
-	(global_label "ROW4"
-		(shape passive)
-		(at 339.09 40.64 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "5b272729-acbe-5079-afc5-aab4452e78da")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 339.09 40.64 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 349.25 40.64)
-			(xy 351.79 40.64)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "d758a53c-9aa4-59ef-9721-546e9af6d7bc")
-	)
-	(label "K_ralt"
-		(at 351.79 40.64 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "1dcc1b91-e1a9-507c-8179-9ab4d67bf77f")
-	)
-	(symbol
-		(lib_id "Switch:SW_Push")
-		(at 381 43.18 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "46272ca0-386d-58a4-b27b-9bbf3a0830ff")
-		(property "Reference" "SW65"
-			(at 381 38.862 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "fn"
-			(at 381 45.72 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "ko-switch:Key_Choc_V1V2_Hotswap_CPG1350"
-			(at 381 43.18 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 381 43.18 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" ""
-			(at 381 43.18 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "MPN" "Kailh CPG135001S30"
-			(at 381 43.18 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "0cc5f816-7e84-5aff-afd4-bc43284f4c60")
-		)
-		(pin "2"
-			(uuid "4a8184ae-812e-5feb-97ef-ed85572f5b86")
-		)
-		(instances
-			(project "ko-65-iso-ch"
-				(path "/0f3cfe9b-4165-512d-ba1f-8c453f7326fe/d1f39e8c-bbbc-54ae-8399-c7f9224d1c88"
-					(reference "SW65")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 375.92 43.18)
-			(xy 373.38 43.18)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "268a8438-a30e-55f7-92f6-22c387afd5a4")
-	)
-	(global_label "COL11"
-		(shape passive)
-		(at 373.38 43.18 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "af4c3b8c-455b-51d9-8ded-3c9e9709b832")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 373.38 43.18 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 386.08 43.18)
-			(xy 388.62 43.18)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "2c473c30-6da2-5738-a1af-56a44b6e627c")
-	)
-	(label "K_fn"
-		(at 388.62 43.18 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "a6aeed88-53d1-502b-a063-6316b3a93f64")
-	)
-	(symbol
-		(lib_id "Device:D")
-		(at 38.1 58.42 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "550b25b2-3865-5706-ac8b-f6dbe00df1a2")
-		(property "Reference" "D165"
 			(at 38.1 55.88 0)
 			(effects
 				(font
@@ -1896,15 +1358,15 @@
 			)
 		)
 		(pin "1"
-			(uuid "1a8a1272-dc8e-5849-87f2-262b834f9c21")
+			(uuid "b27421f5-c0a6-5622-817c-5d5153c40e68")
 		)
 		(pin "2"
-			(uuid "86ed24bf-6168-5fa4-b754-d7320353997b")
+			(uuid "6e7def72-635d-5771-94b4-f79aeb3a4276")
 		)
 		(instances
 			(project "ko-65-iso-ch"
 				(path "/0f3cfe9b-4165-512d-ba1f-8c453f7326fe/d1f39e8c-bbbc-54ae-8399-c7f9224d1c88"
-					(reference "D165")
+					(reference "D163")
 					(unit 1)
 				)
 			)
@@ -1919,7 +1381,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "7befad8f-daad-5bd7-a414-5452be84846d")
+		(uuid "f3e9ba0e-fd69-5f9e-b3f9-0c322830d36b")
 	)
 	(global_label "ROW4"
 		(shape passive)
@@ -1931,7 +1393,7 @@
 			)
 			(justify right)
 		)
-		(uuid "52d2cecc-c5bb-502d-b7b5-39030b073718")
+		(uuid "10231b34-9102-5bc3-8632-db9889edd8a1")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 31.75 58.42 0)
 			(effects
@@ -1951,9 +1413,9 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "68cd4b6a-e302-5043-a9db-d5329e79debf")
+		(uuid "b6209d9f-0872-5af8-89d9-08f71980c25e")
 	)
-	(label "K_fn"
+	(label "K_spc"
 		(at 44.45 58.42 0)
 		(fields_autoplaced yes)
 		(effects
@@ -1962,7 +1424,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "c662baf3-8bd3-5f22-a9ea-eb75d672d557")
+		(uuid "760a2afa-7709-54da-9e6c-1d61c14ad67f")
 	)
 	(symbol
 		(lib_id "Switch:SW_Push")
@@ -1972,8 +1434,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "87938cc9-76df-5ed8-a178-7f8adb477243")
-		(property "Reference" "SW66"
+		(uuid "fdf5bcda-18b3-5f10-822c-8729f5acf0a7")
+		(property "Reference" "SW64"
 			(at 71.12 56.642 0)
 			(effects
 				(font
@@ -1981,7 +1443,7 @@
 				)
 			)
 		)
-		(property "Value" "rctl"
+		(property "Value" "ralt"
 			(at 71.12 63.5 0)
 			(effects
 				(font
@@ -2026,15 +1488,15 @@
 			)
 		)
 		(pin "1"
-			(uuid "340215af-6531-5167-804c-6a51b2a794e5")
+			(uuid "4a660c6b-82c4-5ce5-8b08-10d6617fc6b8")
 		)
 		(pin "2"
-			(uuid "9810022e-d25f-57cf-961d-5cebbdac0d7f")
+			(uuid "5f106967-fabb-5560-9f7c-deb24f2b7225")
 		)
 		(instances
 			(project "ko-65-iso-ch"
 				(path "/0f3cfe9b-4165-512d-ba1f-8c453f7326fe/d1f39e8c-bbbc-54ae-8399-c7f9224d1c88"
-					(reference "SW66")
+					(reference "SW64")
 					(unit 1)
 				)
 			)
@@ -2049,9 +1511,9 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "c530157e-3af6-5d2f-a2c1-8d0aa49841a4")
+		(uuid "46e62819-6388-5fb6-b008-16a1320ea8e2")
 	)
-	(global_label "COL12"
+	(global_label "COL10"
 		(shape passive)
 		(at 63.5 60.96 180)
 		(fields_autoplaced yes)
@@ -2061,7 +1523,7 @@
 			)
 			(justify right)
 		)
-		(uuid "71fd5416-70fe-5155-8575-c423e46eee75")
+		(uuid "6423126d-0bb7-582b-bddc-9d143679b46e")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 63.5 60.96 0)
 			(effects
@@ -2081,10 +1543,548 @@
 			(width 0)
 			(type default)
 		)
+		(uuid "aac432f7-37b4-5054-83ab-464149361e76")
+	)
+	(label "K_ralt"
+		(at 78.74 60.96 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "9aa4c105-dbd9-5532-bde9-ea5459d43314")
+	)
+	(symbol
+		(lib_id "Device:D")
+		(at 106.68 58.42 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "6dc5c3c3-acca-59b2-81ab-efb093ca8a82")
+		(property "Reference" "D164"
+			(at 106.68 55.88 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "1N4148W"
+			(at 106.68 62.23 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Diode_SMD:D_SOD-123"
+			(at 106.68 58.42 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 106.68 58.42 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 106.68 58.42 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C81598"
+			(at 106.68 58.42 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "1N4148W"
+			(at 106.68 58.42 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "bddfd36d-b75d-5500-85ae-5e7803d519db")
+		)
+		(pin "2"
+			(uuid "5753887f-a5c9-5b17-b16f-825771b685e0")
+		)
+		(instances
+			(project "ko-65-iso-ch"
+				(path "/0f3cfe9b-4165-512d-ba1f-8c453f7326fe/d1f39e8c-bbbc-54ae-8399-c7f9224d1c88"
+					(reference "D164")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 102.87 58.42)
+			(xy 100.33 58.42)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3afa1e6b-8827-5aba-bb40-6df4855a36de")
+	)
+	(global_label "ROW4"
+		(shape passive)
+		(at 100.33 58.42 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "5b272729-acbe-5079-afc5-aab4452e78da")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 100.33 58.42 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 110.49 58.42)
+			(xy 113.03 58.42)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d758a53c-9aa4-59ef-9721-546e9af6d7bc")
+	)
+	(label "K_ralt"
+		(at 113.03 58.42 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "1dcc1b91-e1a9-507c-8179-9ab4d67bf77f")
+	)
+	(symbol
+		(lib_id "Switch:SW_Push")
+		(at 142.24 60.96 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "46272ca0-386d-58a4-b27b-9bbf3a0830ff")
+		(property "Reference" "SW65"
+			(at 142.24 56.642 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "fn"
+			(at 142.24 63.5 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "ko-switch:Key_Choc_V1V2_Hotswap_CPG1350"
+			(at 142.24 60.96 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 142.24 60.96 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 142.24 60.96 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "Kailh CPG135001S30"
+			(at 142.24 60.96 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "0cc5f816-7e84-5aff-afd4-bc43284f4c60")
+		)
+		(pin "2"
+			(uuid "4a8184ae-812e-5feb-97ef-ed85572f5b86")
+		)
+		(instances
+			(project "ko-65-iso-ch"
+				(path "/0f3cfe9b-4165-512d-ba1f-8c453f7326fe/d1f39e8c-bbbc-54ae-8399-c7f9224d1c88"
+					(reference "SW65")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 137.16 60.96)
+			(xy 134.62 60.96)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "268a8438-a30e-55f7-92f6-22c387afd5a4")
+	)
+	(global_label "COL11"
+		(shape passive)
+		(at 134.62 60.96 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "af4c3b8c-455b-51d9-8ded-3c9e9709b832")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 134.62 60.96 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 147.32 60.96)
+			(xy 149.86 60.96)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2c473c30-6da2-5738-a1af-56a44b6e627c")
+	)
+	(label "K_fn"
+		(at 149.86 60.96 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "a6aeed88-53d1-502b-a063-6316b3a93f64")
+	)
+	(symbol
+		(lib_id "Device:D")
+		(at 172.72 58.42 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "550b25b2-3865-5706-ac8b-f6dbe00df1a2")
+		(property "Reference" "D165"
+			(at 172.72 55.88 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "1N4148W"
+			(at 172.72 62.23 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Diode_SMD:D_SOD-123"
+			(at 172.72 58.42 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 172.72 58.42 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 172.72 58.42 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C81598"
+			(at 172.72 58.42 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "1N4148W"
+			(at 172.72 58.42 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "1a8a1272-dc8e-5849-87f2-262b834f9c21")
+		)
+		(pin "2"
+			(uuid "86ed24bf-6168-5fa4-b754-d7320353997b")
+		)
+		(instances
+			(project "ko-65-iso-ch"
+				(path "/0f3cfe9b-4165-512d-ba1f-8c453f7326fe/d1f39e8c-bbbc-54ae-8399-c7f9224d1c88"
+					(reference "D165")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 168.91 58.42)
+			(xy 166.37 58.42)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7befad8f-daad-5bd7-a414-5452be84846d")
+	)
+	(global_label "ROW4"
+		(shape passive)
+		(at 166.37 58.42 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "52d2cecc-c5bb-502d-b7b5-39030b073718")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 166.37 58.42 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 176.53 58.42)
+			(xy 179.07 58.42)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "68cd4b6a-e302-5043-a9db-d5329e79debf")
+	)
+	(label "K_fn"
+		(at 179.07 58.42 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "c662baf3-8bd3-5f22-a9ea-eb75d672d557")
+	)
+	(symbol
+		(lib_id "Switch:SW_Push")
+		(at 205.74 60.96 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "87938cc9-76df-5ed8-a178-7f8adb477243")
+		(property "Reference" "SW66"
+			(at 205.74 56.642 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "rctl"
+			(at 205.74 63.5 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "ko-switch:Key_Choc_V1V2_Hotswap_CPG1350"
+			(at 205.74 60.96 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 205.74 60.96 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 205.74 60.96 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "Kailh CPG135001S30"
+			(at 205.74 60.96 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "340215af-6531-5167-804c-6a51b2a794e5")
+		)
+		(pin "2"
+			(uuid "9810022e-d25f-57cf-961d-5cebbdac0d7f")
+		)
+		(instances
+			(project "ko-65-iso-ch"
+				(path "/0f3cfe9b-4165-512d-ba1f-8c453f7326fe/d1f39e8c-bbbc-54ae-8399-c7f9224d1c88"
+					(reference "SW66")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 200.66 60.96)
+			(xy 198.12 60.96)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c530157e-3af6-5d2f-a2c1-8d0aa49841a4")
+	)
+	(global_label "COL12"
+		(shape passive)
+		(at 198.12 60.96 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "71fd5416-70fe-5155-8575-c423e46eee75")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 198.12 60.96 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 210.82 60.96)
+			(xy 213.36 60.96)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
 		(uuid "fb418a0b-08be-588b-abc0-f1060380b936")
 	)
 	(label "K_rctl"
-		(at 78.74 60.96 0)
+		(at 213.36 60.96 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -2096,7 +2096,7 @@
 	)
 	(symbol
 		(lib_id "Device:D")
-		(at 104.14 58.42 0)
+		(at 241.3 58.42 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -2104,7 +2104,7 @@
 		(dnp no)
 		(uuid "f6899f03-dede-56bd-96ae-3fb68f0a01c5")
 		(property "Reference" "D166"
-			(at 104.14 55.88 0)
+			(at 241.3 55.88 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2112,7 +2112,7 @@
 			)
 		)
 		(property "Value" "1N4148W"
-			(at 104.14 62.23 0)
+			(at 241.3 62.23 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2120,7 +2120,7 @@
 			)
 		)
 		(property "Footprint" "Diode_SMD:D_SOD-123"
-			(at 104.14 58.42 0)
+			(at 241.3 58.42 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2129,7 +2129,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 104.14 58.42 0)
+			(at 241.3 58.42 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2138,7 +2138,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 104.14 58.42 0)
+			(at 241.3 58.42 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2147,7 +2147,7 @@
 			)
 		)
 		(property "LCSC" "C81598"
-			(at 104.14 58.42 0)
+			(at 241.3 58.42 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2156,7 +2156,7 @@
 			)
 		)
 		(property "MPN" "1N4148W"
-			(at 104.14 58.42 0)
+			(at 241.3 58.42 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2181,8 +2181,8 @@
 	)
 	(wire
 		(pts
-			(xy 100.33 58.42)
-			(xy 97.79 58.42)
+			(xy 237.49 58.42)
+			(xy 234.95 58.42)
 		)
 		(stroke
 			(width 0)
@@ -2192,7 +2192,7 @@
 	)
 	(global_label "ROW4"
 		(shape passive)
-		(at 97.79 58.42 180)
+		(at 234.95 58.42 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -2202,7 +2202,7 @@
 		)
 		(uuid "b5ca7398-15ac-5d0f-a4ab-4f26953f9295")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 97.79 58.42 0)
+			(at 234.95 58.42 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2213,8 +2213,8 @@
 	)
 	(wire
 		(pts
-			(xy 107.95 58.42)
-			(xy 110.49 58.42)
+			(xy 245.11 58.42)
+			(xy 247.65 58.42)
 		)
 		(stroke
 			(width 0)
@@ -2223,7 +2223,7 @@
 		(uuid "54f799bb-a623-51b7-a0f6-1a4cb439740f")
 	)
 	(label "K_rctl"
-		(at 110.49 58.42 0)
+		(at 247.65 58.42 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -2235,7 +2235,7 @@
 	)
 	(symbol
 		(lib_id "Switch:SW_Push")
-		(at 139.7 60.96 0)
+		(at 40.64 76.2 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -2243,7 +2243,7 @@
 		(dnp no)
 		(uuid "c89c8a65-51c3-5b96-96b9-2a68b0923961")
 		(property "Reference" "SW67"
-			(at 139.7 56.642 0)
+			(at 40.64 71.882 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2251,7 +2251,7 @@
 			)
 		)
 		(property "Value" "left"
-			(at 139.7 63.5 0)
+			(at 40.64 78.74 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2259,7 +2259,7 @@
 			)
 		)
 		(property "Footprint" "ko-switch:Key_Choc_V1V2_Hotswap_CPG1350"
-			(at 139.7 60.96 0)
+			(at 40.64 76.2 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2268,7 +2268,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 139.7 60.96 0)
+			(at 40.64 76.2 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2277,7 +2277,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 139.7 60.96 0)
+			(at 40.64 76.2 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2286,7 +2286,7 @@
 			)
 		)
 		(property "MPN" "Kailh CPG135001S30"
-			(at 139.7 60.96 0)
+			(at 40.64 76.2 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2311,8 +2311,8 @@
 	)
 	(wire
 		(pts
-			(xy 134.62 60.96)
-			(xy 132.08 60.96)
+			(xy 35.56 76.2)
+			(xy 33.02 76.2)
 		)
 		(stroke
 			(width 0)
@@ -2322,7 +2322,7 @@
 	)
 	(global_label "COL13"
 		(shape passive)
-		(at 132.08 60.96 180)
+		(at 33.02 76.2 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -2332,7 +2332,7 @@
 		)
 		(uuid "2a76494e-a6b9-5c58-8191-c1c859475969")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 132.08 60.96 0)
+			(at 33.02 76.2 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2343,8 +2343,8 @@
 	)
 	(wire
 		(pts
-			(xy 144.78 60.96)
-			(xy 147.32 60.96)
+			(xy 45.72 76.2)
+			(xy 48.26 76.2)
 		)
 		(stroke
 			(width 0)
@@ -2353,7 +2353,7 @@
 		(uuid "267254b7-be2b-5985-b28a-8dc5b8774e39")
 	)
 	(label "K_left"
-		(at 147.32 60.96 0)
+		(at 48.26 76.2 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -2365,7 +2365,7 @@
 	)
 	(symbol
 		(lib_id "Device:D")
-		(at 175.26 58.42 0)
+		(at 73.66 76.2 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -2373,7 +2373,7 @@
 		(dnp no)
 		(uuid "57596688-0506-5458-ab92-776549d41f43")
 		(property "Reference" "D167"
-			(at 175.26 55.88 0)
+			(at 73.66 73.66 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2381,7 +2381,7 @@
 			)
 		)
 		(property "Value" "1N4148W"
-			(at 175.26 62.23 0)
+			(at 73.66 80.01 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2389,7 +2389,7 @@
 			)
 		)
 		(property "Footprint" "Diode_SMD:D_SOD-123"
-			(at 175.26 58.42 0)
+			(at 73.66 76.2 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2398,7 +2398,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 175.26 58.42 0)
+			(at 73.66 76.2 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2407,7 +2407,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 175.26 58.42 0)
+			(at 73.66 76.2 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2416,7 +2416,7 @@
 			)
 		)
 		(property "LCSC" "C81598"
-			(at 175.26 58.42 0)
+			(at 73.66 76.2 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2425,7 +2425,7 @@
 			)
 		)
 		(property "MPN" "1N4148W"
-			(at 175.26 58.42 0)
+			(at 73.66 76.2 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2450,8 +2450,8 @@
 	)
 	(wire
 		(pts
-			(xy 171.45 58.42)
-			(xy 168.91 58.42)
+			(xy 69.85 76.2)
+			(xy 67.31 76.2)
 		)
 		(stroke
 			(width 0)
@@ -2461,7 +2461,7 @@
 	)
 	(global_label "ROW4"
 		(shape passive)
-		(at 168.91 58.42 180)
+		(at 67.31 76.2 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -2471,7 +2471,7 @@
 		)
 		(uuid "d6b26c82-560b-5c39-9c52-1c9072d822a2")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 168.91 58.42 0)
+			(at 67.31 76.2 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2482,8 +2482,8 @@
 	)
 	(wire
 		(pts
-			(xy 179.07 58.42)
-			(xy 181.61 58.42)
+			(xy 77.47 76.2)
+			(xy 80.01 76.2)
 		)
 		(stroke
 			(width 0)
@@ -2492,7 +2492,7 @@
 		(uuid "26f7e7f1-cf40-5144-9f74-1e2effb900e7")
 	)
 	(label "K_left"
-		(at 181.61 58.42 0)
+		(at 80.01 76.2 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -2504,7 +2504,7 @@
 	)
 	(symbol
 		(lib_id "Switch:SW_Push")
-		(at 210.82 60.96 0)
+		(at 109.22 76.2 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -2512,7 +2512,7 @@
 		(dnp no)
 		(uuid "1638daff-a364-5799-b87b-09ad6225fd78")
 		(property "Reference" "SW68"
-			(at 210.82 56.642 0)
+			(at 109.22 71.882 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2520,7 +2520,7 @@
 			)
 		)
 		(property "Value" "down"
-			(at 210.82 63.5 0)
+			(at 109.22 78.74 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2528,7 +2528,7 @@
 			)
 		)
 		(property "Footprint" "ko-switch:Key_Choc_V1V2_Hotswap_CPG1350"
-			(at 210.82 60.96 0)
+			(at 109.22 76.2 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2537,7 +2537,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 210.82 60.96 0)
+			(at 109.22 76.2 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2546,7 +2546,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 210.82 60.96 0)
+			(at 109.22 76.2 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2555,7 +2555,7 @@
 			)
 		)
 		(property "MPN" "Kailh CPG135001S30"
-			(at 210.82 60.96 0)
+			(at 109.22 76.2 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2580,8 +2580,8 @@
 	)
 	(wire
 		(pts
-			(xy 205.74 60.96)
-			(xy 203.2 60.96)
+			(xy 104.14 76.2)
+			(xy 101.6 76.2)
 		)
 		(stroke
 			(width 0)
@@ -2591,7 +2591,7 @@
 	)
 	(global_label "COL14"
 		(shape passive)
-		(at 203.2 60.96 180)
+		(at 101.6 76.2 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -2601,7 +2601,7 @@
 		)
 		(uuid "11b8b94c-6ddc-5960-a0d9-903963b24ead")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 203.2 60.96 0)
+			(at 101.6 76.2 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2612,8 +2612,8 @@
 	)
 	(wire
 		(pts
-			(xy 215.9 60.96)
-			(xy 218.44 60.96)
+			(xy 114.3 76.2)
+			(xy 116.84 76.2)
 		)
 		(stroke
 			(width 0)
@@ -2622,7 +2622,7 @@
 		(uuid "cc03acc0-634d-50fa-82f5-7d244ad65e51")
 	)
 	(label "K_down"
-		(at 218.44 60.96 0)
+		(at 116.84 76.2 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -2634,7 +2634,7 @@
 	)
 	(symbol
 		(lib_id "Device:D")
-		(at 243.84 58.42 0)
+		(at 142.24 76.2 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -2642,7 +2642,7 @@
 		(dnp no)
 		(uuid "8563c0b9-11ca-5f0b-8a77-79090bbb1847")
 		(property "Reference" "D168"
-			(at 243.84 55.88 0)
+			(at 142.24 73.66 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2650,7 +2650,7 @@
 			)
 		)
 		(property "Value" "1N4148W"
-			(at 243.84 62.23 0)
+			(at 142.24 80.01 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2658,7 +2658,7 @@
 			)
 		)
 		(property "Footprint" "Diode_SMD:D_SOD-123"
-			(at 243.84 58.42 0)
+			(at 142.24 76.2 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2667,7 +2667,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 243.84 58.42 0)
+			(at 142.24 76.2 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2676,7 +2676,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 243.84 58.42 0)
+			(at 142.24 76.2 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2685,7 +2685,7 @@
 			)
 		)
 		(property "LCSC" "C81598"
-			(at 243.84 58.42 0)
+			(at 142.24 76.2 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2694,7 +2694,7 @@
 			)
 		)
 		(property "MPN" "1N4148W"
-			(at 243.84 58.42 0)
+			(at 142.24 76.2 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2719,8 +2719,8 @@
 	)
 	(wire
 		(pts
-			(xy 240.03 58.42)
-			(xy 237.49 58.42)
+			(xy 138.43 76.2)
+			(xy 135.89 76.2)
 		)
 		(stroke
 			(width 0)
@@ -2730,7 +2730,7 @@
 	)
 	(global_label "ROW4"
 		(shape passive)
-		(at 237.49 58.42 180)
+		(at 135.89 76.2 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -2740,7 +2740,7 @@
 		)
 		(uuid "f44284ab-eb64-5e92-bf8d-ed7aa379889e")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 237.49 58.42 0)
+			(at 135.89 76.2 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2751,8 +2751,8 @@
 	)
 	(wire
 		(pts
-			(xy 247.65 58.42)
-			(xy 250.19 58.42)
+			(xy 146.05 76.2)
+			(xy 148.59 76.2)
 		)
 		(stroke
 			(width 0)
@@ -2761,7 +2761,7 @@
 		(uuid "55b085ca-9052-5c8c-bad2-7b2ffb69bc22")
 	)
 	(label "K_down"
-		(at 250.19 58.42 0)
+		(at 148.59 76.2 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -2773,7 +2773,7 @@
 	)
 	(symbol
 		(lib_id "Switch:SW_Push")
-		(at 279.4 60.96 0)
+		(at 177.8 76.2 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -2781,7 +2781,7 @@
 		(dnp no)
 		(uuid "e4da472a-7c7d-5e8c-945a-b739cd6945b3")
 		(property "Reference" "SW69"
-			(at 279.4 56.642 0)
+			(at 177.8 71.882 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2789,7 +2789,7 @@
 			)
 		)
 		(property "Value" "right"
-			(at 279.4 63.5 0)
+			(at 177.8 78.74 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2797,7 +2797,7 @@
 			)
 		)
 		(property "Footprint" "ko-switch:Key_Choc_V1V2_Hotswap_CPG1350"
-			(at 279.4 60.96 0)
+			(at 177.8 76.2 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2806,7 +2806,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 279.4 60.96 0)
+			(at 177.8 76.2 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2815,7 +2815,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 279.4 60.96 0)
+			(at 177.8 76.2 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2824,7 +2824,7 @@
 			)
 		)
 		(property "MPN" "Kailh CPG135001S30"
-			(at 279.4 60.96 0)
+			(at 177.8 76.2 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2849,8 +2849,8 @@
 	)
 	(wire
 		(pts
-			(xy 274.32 60.96)
-			(xy 271.78 60.96)
+			(xy 172.72 76.2)
+			(xy 170.18 76.2)
 		)
 		(stroke
 			(width 0)
@@ -2860,7 +2860,7 @@
 	)
 	(global_label "COL15"
 		(shape passive)
-		(at 271.78 60.96 180)
+		(at 170.18 76.2 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -2870,7 +2870,7 @@
 		)
 		(uuid "4b417806-d616-5bbf-9e17-c8388c8708d2")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 271.78 60.96 0)
+			(at 170.18 76.2 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2881,8 +2881,8 @@
 	)
 	(wire
 		(pts
-			(xy 284.48 60.96)
-			(xy 287.02 60.96)
+			(xy 182.88 76.2)
+			(xy 185.42 76.2)
 		)
 		(stroke
 			(width 0)
@@ -2891,7 +2891,7 @@
 		(uuid "f8ba56da-7db5-54e9-80aa-d36ef577d3fd")
 	)
 	(label "K_right"
-		(at 287.02 60.96 0)
+		(at 185.42 76.2 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -2903,7 +2903,7 @@
 	)
 	(symbol
 		(lib_id "Device:D")
-		(at 314.96 58.42 0)
+		(at 213.36 76.2 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -2911,7 +2911,7 @@
 		(dnp no)
 		(uuid "75bac84d-5a9b-5d16-9476-beee597dc6ce")
 		(property "Reference" "D169"
-			(at 314.96 55.88 0)
+			(at 213.36 73.66 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2919,7 +2919,7 @@
 			)
 		)
 		(property "Value" "1N4148W"
-			(at 314.96 62.23 0)
+			(at 213.36 80.01 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2927,7 +2927,7 @@
 			)
 		)
 		(property "Footprint" "Diode_SMD:D_SOD-123"
-			(at 314.96 58.42 0)
+			(at 213.36 76.2 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2936,7 +2936,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 314.96 58.42 0)
+			(at 213.36 76.2 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2945,7 +2945,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 314.96 58.42 0)
+			(at 213.36 76.2 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2954,7 +2954,7 @@
 			)
 		)
 		(property "LCSC" "C81598"
-			(at 314.96 58.42 0)
+			(at 213.36 76.2 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2963,7 +2963,7 @@
 			)
 		)
 		(property "MPN" "1N4148W"
-			(at 314.96 58.42 0)
+			(at 213.36 76.2 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2988,8 +2988,8 @@
 	)
 	(wire
 		(pts
-			(xy 311.15 58.42)
-			(xy 308.61 58.42)
+			(xy 209.55 76.2)
+			(xy 207.01 76.2)
 		)
 		(stroke
 			(width 0)
@@ -2999,7 +2999,7 @@
 	)
 	(global_label "ROW4"
 		(shape passive)
-		(at 308.61 58.42 180)
+		(at 207.01 76.2 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -3009,7 +3009,7 @@
 		)
 		(uuid "c23c9e5f-494f-55ba-bbdf-24139af04d39")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 308.61 58.42 0)
+			(at 207.01 76.2 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3020,8 +3020,8 @@
 	)
 	(wire
 		(pts
-			(xy 318.77 58.42)
-			(xy 321.31 58.42)
+			(xy 217.17 76.2)
+			(xy 219.71 76.2)
 		)
 		(stroke
 			(width 0)
@@ -3030,7 +3030,7 @@
 		(uuid "ef5a443c-889b-5af3-87d3-de978e802b9d")
 	)
 	(label "K_right"
-		(at 321.31 58.42 0)
+		(at 219.71 76.2 0)
 		(fields_autoplaced yes)
 		(effects
 			(font

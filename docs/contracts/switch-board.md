@@ -98,7 +98,7 @@ the MCU. Diodes run column → row (COL2ROW).
 | SWB-006 | Every key shall have its own diode (full n-key rollover, no ghosting). | P1 | T |
 | SWB-007 | The matrix shall use ≤ 8 directly-read rows and shift-register-driven columns, so the interface is independent of keyboard size. | P1 | T |
 | SWB-008 | A descriptor EEPROM shall carry the data listed above; the generator writes it; the firmware configures itself from it. | P1 | T |
-| SWB-009 | The board shall be generated entirely by the generator pipeline from a layout file, with no manual routing. | P1 | I |
+| ~~SWB-009~~ | ~~The board shall be generated entirely by the generator pipeline from a layout file, with no manual routing.~~ Superseded by SWB-021 (D-59). | P1 | I |
 | SWB-010 | ERC/DRC shall be clean, the board orderable at JLCPCB as generated, and sockets assemblable by JLCPCB or by hand. | P1 | I |
 | ~~SWB-011~~ | ~~v1 shall include a 75 % ISO board (the owner's Swiss build) and a 75 % ANSI board.~~ Superseded by SWB-018 (D-57). | P1 | I |
 | SWB-012 | Mounting and soft-mount points shall support the Choc plate height (slim case) and the MX plate height (taller case). | P1 | I |
@@ -110,3 +110,4 @@ the MCU. Diodes run column → row (COL2ROW).
 | SWB-018 | The generator shall build a switch board for every size, style and standard the layout builder offers, from the builder's KO layout file; v1 starts with the owner's 65 % ISO-CH board. | P1 | T |
 | SWB-019 | With underglow selected in the layout file, the board shall carry underglow RGB LEDs on its underside on spare LED-driver channels (D-40 A, GEN-014). | P1 | T |
 | SWB-020 | Per-key and underglow LEDs shall be addressable RGB LEDs in one data chain from contact 18, powered only from `LED_5V` (so they draw nothing while the rail is off), with the data buffered to 5 V by a buffer that is unpowered with the rail (D-58). | P1 | T |
+| SWB-021 | The generator shall produce the schematic, the placed PCB and the descriptor from the layout file; the copper is routed by hand in KiCad (an optional autorouter may help) (D-59). | P1 | I |
