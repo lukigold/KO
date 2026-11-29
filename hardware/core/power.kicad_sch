@@ -6295,6 +6295,94 @@
 			)
 		)
 	)
+	(label "CHG_PMID"
+		(at 147.32 104.14 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "a413c71c-c692-5934-835b-b76a5cf5fb3f")
+	)
+	(label "CHG_ILIM"
+		(at 147.32 106.68 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "6495471f-17b6-5f4d-92c2-e9f0bc28f93f")
+	)
+	(label "CHG_CE"
+		(at 149.86 109.22 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "cd5776a6-37c9-51b3-b0dc-f2843ea42859")
+	)
+	(label "CHG_SW"
+		(at 231.14 90.17 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "9e277773-b9e1-500d-a940-a8965ca89a28")
+	)
+	(label "CHG_BTST"
+		(at 210.82 107.95 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "fddd8035-65e2-56dc-b410-70e1016f238c")
+	)
+	(label "CHG_REGN"
+		(at 210.82 110.49 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "cc229dcb-bed5-5cc6-bc61-224be4780fc8")
+	)
+	(label "CHG_TSB"
+		(at 205.74 118.11 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "e5604462-112c-58f4-be34-d4cfa60ea49b")
+	)
+	(label "CHG_TS"
+		(at 223.52 125.73 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "2be4b227-76fc-5460-8eeb-59e2fab309ab")
+	)
 	(symbol
 		(lib_id "power:GND")
 		(at 311.15 116.84 0)
@@ -6303,7 +6391,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "06119657-d088-5679-8d35-415a3a02a6fc")
+		(uuid "e4ea652e-49f8-5258-984f-3df9c4be1820")
 		(property "Reference" "#PWR0222"
 			(at 311.15 116.84 0)
 			(effects
@@ -6349,7 +6437,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "b107d99a-59d1-5797-bcc2-f2829380f374")
+			(uuid "a5470dc2-226f-5796-8ae4-281dda5709f9")
 		)
 		(instances
 			(project "ko-core"
@@ -6368,7 +6456,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "2bc1acf3-c6e6-5079-a582-5cf372fbac57")
+		(uuid "bb73ba5d-8429-5312-91aa-8d7de24a4223")
 		(property "Reference" "#PWR0223"
 			(at 302.26 109.22 0)
 			(effects
@@ -6414,7 +6502,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "a33c7d66-81d8-54d2-816b-167e7a907804")
+			(uuid "f4518b2d-8995-5181-a85a-12de365d09f1")
 		)
 		(instances
 			(project "ko-core"
@@ -6433,7 +6521,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "ea8e0955-1420-51c0-ad5d-7de48104545b")
+		(uuid "521f6d29-6aa8-5efa-a4dc-453c4f547f7f")
 		(property "Reference" "#PWR0224"
 			(at 370.84 123.19 0)
 			(effects
@@ -6479,7 +6567,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "2bf7ac6e-af40-5b9d-974b-b6b08169bb6a")
+			(uuid "a4166f72-66b3-5c0d-9fed-6d9ed6378d49")
 		)
 		(instances
 			(project "ko-core"
@@ -6500,7 +6588,7 @@
 			)
 			(justify left)
 		)
-		(uuid "7334e95b-5e4e-567d-8ce6-2caf40cfffe3")
+		(uuid "6d0a29f3-6f7b-55e1-9cf4-c765e6f37d5c")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 378.46 115.57 0)
 			(effects
@@ -6519,7 +6607,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "43ce519c-8705-5082-9774-044d3289f13d")
+		(uuid "18e06df2-2fad-5197-b651-02e7982e0170")
 		(property "Reference" "#PWR0225"
 			(at 325.12 167.64 0)
 			(effects
@@ -6565,7 +6653,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "3e85b5d1-ca21-5ca8-998d-3d1919db3853")
+			(uuid "8dc69a8e-7764-541d-b835-bfb87913c2f0")
 		)
 		(instances
 			(project "ko-core"
@@ -6584,7 +6672,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "1cc4cd4e-961a-5b16-982c-0febd120db28")
+		(uuid "e6c64520-c528-5ba8-8fcc-8b3040979141")
 		(property "Reference" "#PWR0226"
 			(at 314.96 160.02 0)
 			(effects
@@ -6630,7 +6718,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "74d54edf-1c82-5e22-a61a-6ba8dce9365e")
+			(uuid "705cdebd-167b-5fab-a298-f170d6ad569f")
 		)
 		(instances
 			(project "ko-core"
@@ -6649,7 +6737,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "915941b9-7235-55e6-be0f-db13289fb885")
+		(uuid "9186d32a-6447-534f-9a76-634337b5ccef")
 		(property "Reference" "#PWR0227"
 			(at 335.28 167.64 0)
 			(effects
@@ -6695,7 +6783,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "e34e5eca-212e-53c0-b6e0-639d3b4b10f2")
+			(uuid "39c0ffdf-3e0c-5458-b05e-8afd3f985606")
 		)
 		(instances
 			(project "ko-core"

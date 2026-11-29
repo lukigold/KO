@@ -145,6 +145,11 @@ def draw_charger_sheet(s):
     wire(p2, (p2[0] - 2.54, p2[1]), (p2[0] - 2.54, p2[1] + 2.54))
     L.append((p2[0] - 2.54, p2[1] + 2.54, "GND", (0, 1)))
     T.append((213.36, 142.24, "TS network: 0-60 C window for a 103AT NTC on J102", 1.5))
+    # net names on the wires (the routed PCB uses them)
+    for net, xy in (("CHG_PMID", (147.32, pmid[1])), ("CHG_ILIM", (147.32, ilim[1])), ("CHG_CE", (149.86, ce[1])),
+                    ("CHG_SW", (231.14, 90.17)), ("CHG_BTST", (210.82, btst[1])), ("CHG_REGN", (210.82, regn[1])),
+                    ("CHG_TSB", (205.74, tsb[1])), ("CHG_TS", (223.52, tsn[1]))):
+        L.append((xy[0], xy[1], net, (1, 0)))
 
     # ---- fuel gauge
     F["U102"] = (342.9, 110.49, 0)
