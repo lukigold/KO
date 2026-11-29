@@ -219,6 +219,7 @@ def build(b, outdir: pathlib.Path) -> None:
         z.SetThermalReliefGap(mm(0.25))
         z.SetThermalReliefSpokeWidth(mm(0.3))
         z.SetPadConnection(pcbnew.ZONE_CONNECTION_THERMAL)
+        z.SetIslandRemovalMode(pcbnew.ISLAND_REMOVAL_MODE_ALWAYS)   # no floating copper islands
         board.Add(z)
     t = pcbnew.PCB_TEXT(board)
     t.SetText(f"KO {b.name} v1\nCERN-OHL-S-2.0")
