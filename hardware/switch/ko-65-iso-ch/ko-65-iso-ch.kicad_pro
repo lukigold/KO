@@ -323,10 +323,6 @@
         "pattern": "LED_5V"
       },
       {
-        "netclass": "LEDsw",
-        "pattern": "D*_SW*"
-      },
-      {
         "netclass": "USB",
         "pattern": "USB_B_D*"
       }

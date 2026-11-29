@@ -333,8 +333,8 @@
 		(fill
 			(color 0 0 0 0.0000)
 		)
-		(uuid "9db7352f-77d5-51e0-9993-a53271658aa9")
-		(property "Sheetname" "LEDs driver 0 part 1"
+		(uuid "85d09c82-369f-5e45-980b-d025e40a9d90")
+		(property "Sheetname" "LEDs 1-24"
 			(at 114.3 151.7 0)
 			(effects
 				(font
@@ -343,7 +343,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Sheetfile" "leds_d0_1.kicad_sch"
+		(property "Sheetfile" "leds_1.kicad_sch"
 			(at 114.3 178.4 0)
 			(effects
 				(font
@@ -375,8 +375,8 @@
 		(fill
 			(color 0 0 0 0.0000)
 		)
-		(uuid "1fa69c35-a325-5972-becd-ddafe8a8cd2f")
-		(property "Sheetname" "LEDs driver 0 part 2"
+		(uuid "4debd653-9c9b-5b28-86f2-e5737590153c")
+		(property "Sheetname" "LEDs 25-48"
 			(at 203.2 151.7 0)
 			(effects
 				(font
@@ -385,7 +385,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Sheetfile" "leds_d0_2.kicad_sch"
+		(property "Sheetfile" "leds_2.kicad_sch"
 			(at 203.2 178.4 0)
 			(effects
 				(font
@@ -398,6 +398,90 @@
 			(project "ko-65-iso-ch"
 				(path "/0f3cfe9b-4165-512d-ba1f-8c453f7326fe"
 					(page "10")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 25.4 203.2)
+		(size 63.5 25.4)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "f5e2aa8e-40d5-51a7-9c68-b2cec14ee94a")
+		(property "Sheetname" "LEDs 49-72"
+			(at 25.4 202.5 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "leds_3.kicad_sch"
+			(at 25.4 229.2 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "ko-65-iso-ch"
+				(path "/0f3cfe9b-4165-512d-ba1f-8c453f7326fe"
+					(page "11")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 114.3 203.2)
+		(size 63.5 25.4)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "049024ff-8cf2-5356-82fc-2e95efc9dba0")
+		(property "Sheetname" "LEDs 73-87"
+			(at 114.3 202.5 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "leds_4.kicad_sch"
+			(at 114.3 229.2 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "ko-65-iso-ch"
+				(path "/0f3cfe9b-4165-512d-ba1f-8c453f7326fe"
+					(page "12")
 				)
 			)
 		)
