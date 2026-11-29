@@ -42,6 +42,140 @@ def lcsc(key: str) -> dict:
     row = PARTS[key]
     return {"lcsc": row["lcsc"], "mpn": row["mfr"]}
 
+def pinxy(sheet, ref, num):
+    """Screen position of pin `num` of a part placed with sheet.fixed (symbol pins, rotation applied)."""
+    from kisch.schematic import rot_xy, symbol_pins
+    part = next(p for p in sheet.parts if p.ref == ref)
+    x, y, rot = sheet.fixed[ref]
+    pin = next(q for q in symbol_pins(design.symbol(part.lib_id)) if q.number == num)
+    dx, dy = rot_xy(pin.x, pin.y, rot)
+    return (round(x + dx, 4), round(y + dy, 4))
+
+
+def draw_charger_sheet(s):
+    """Battery and charger, drawn by hand: the charger in the middle with its parts on wires, the left-side parts
+    in a staircase (top pin farthest out) so no wire crosses another; SW -> L101 -> SYS as one loop with the BTST
+    capacitor on the SW node; the TS network in one row; fuel gauge and battery connector to the right."""
+    s.paper = "A3"
+    F, Wd, J, L, T = s.fixed, s.wired, s.junctions, s.labels, s.texts
+
+    def wire(*pts):
+        for a, b in zip(pts, pts[1:]):
+            s.wires.append((a, b))
+
+    def pin(ref, num):
+        Wd.setdefault(ref, set()).add(num)
+        return pinxy(s, ref, num)
+
+    def hang(ref, top_xy, rot=0, bottom=None):
+        """Two-pin part hanging down from a point: pin 1 (rot 0) or pin 2 (rot 180) on top_xy."""
+        x, y = top_xy
+        F[ref] = (x, y + 3.81, rot)
+        Wd.setdefault(ref, set())
+        if bottom:
+            L.append((x, y + 7.62, bottom, (0, 1)))
+            Wd[ref].add("2" if rot == 0 else "1")
+        Wd[ref].add("1" if rot == 0 else "2")
+
+    # ---- charger
+    F["U101"] = (190.5, 110.49, 0)
+    vbus, pmid, ilim, ce = pin("U101", "18"), pin("U101", "17"), pin("U101", "4"), pin("U101", "14")
+    T.append((132.08, 81.28, "U101 BQ25628E charger", 1.8))
+    # staircase on the left: VBUS (farthest), PMID, ILIM, CE (closest), 12.7 mm apart
+    wire(vbus, (60.96, vbus[1]))
+    L.append((60.96, vbus[1], "VBUS", (0, -1)))
+    hang("C101", (73.66, vbus[1]), bottom="GND")
+    J.append((73.66, vbus[1]))
+    wire(pmid, (93.98, pmid[1]))
+    hang("C102", (93.98, pmid[1]), bottom="GND")
+    hang("C103", (109.22, pmid[1]), bottom="GND")
+    J.append((109.22, pmid[1]))
+    wire(ilim, (124.46, ilim[1]))
+    hang("R101", (124.46, ilim[1]), bottom="GND")
+    wire(ce, (139.7, ce[1]))
+    hang("R104", (139.7, ce[1]), bottom="GND")
+    # ~INT with its pull-up, label further out
+    nint = pin("U101", "11")
+    wire(nint, (157.48, nint[1]))
+    hang("R105", (167.64, nint[1]), bottom="3V0")
+    J.append((167.64, nint[1]))
+    L.append((157.48, nint[1], "CHG_INT", (-1, 0)))
+    # right side: SW up and over to L101, which comes down onto the SYS line
+    sw, btst, regn, sys_, bat, tsb, ts = (pin("U101", n) for n in ("16", "1", "2", "9", "8", "5", "6"))
+    xl = 254.0
+    wire(sw, (208.28, sw[1]), (208.28, 90.17), (xl, 90.17))
+    F["L101"] = (xl, 90.17 + 3.81, 0)
+    Wd["L101"] = {"1", "2"}
+    wire((xl, 90.17 + 7.62), (xl, sys_[1]))
+    # BTST capacitor between the SW node and BTST
+    F["C104"] = (226.06, 90.17 + 3.81, 180)
+    Wd["C104"] = {"1", "2"}
+    J.append((226.06, 90.17))
+    wire(btst, (226.06, btst[1]), (226.06, 90.17 + 7.62))
+    # REGN capacitor lying on its line
+    F["C105"] = (233.68 + 3.81, regn[1], 90)
+    Wd["C105"] = {"1", "2"}
+    s.text_at["C105"] = ((-2.54, -5.08), (-2.54, -3.81), "left")
+    wire(regn, pinxy(s, "C105", "1"))
+    L.append((pinxy(s, "C105", "2")[0], regn[1], "GND", (1, 0)))
+    # SYS line on past L101 to its capacitors and the SYS port
+    wire(sys_, (xl, sys_[1]), (284.48, sys_[1]))
+    J.append((xl, sys_[1]))
+    hang("C106", (266.7, sys_[1]), bottom="GND")
+    hang("C107", (279.4, sys_[1]), bottom="GND")
+    J.append((266.7, sys_[1]))
+    J.append((279.4, sys_[1]))
+    L.append((284.48, sys_[1], "SYS", (0, -1)))
+    wire(bat, (231.14, bat[1]))
+    L.append((231.14, bat[1], "VBAT", (0, 1)))
+    # TS network: TS_BIAS -> R102 -> TS node -> R103 / RT101 / NTC pads
+    wire(tsb, (220.98, tsb[1]))
+    hang("R102", (220.98, tsb[1]))
+    Wd["R102"].add("2")
+    tsn = (220.98, tsb[1] + 7.62)
+    wire(ts, (213.36, ts[1]), (213.36, tsn[1]), tsn, (271.78, tsn[1]))
+    J.append(tsn)
+    hang("R103", (236.22, tsn[1]), bottom="GND")
+    hang("RT101", (251.46, tsn[1]), bottom="GND")
+    J.append((236.22, tsn[1]))
+    J.append((251.46, tsn[1]))
+    F["J102"] = (271.78 + 5.08, tsn[1], 0)
+    Wd["J102"] = {"1", "2"}
+    p2 = pinxy(s, "J102", "2")
+    wire(p2, (p2[0] - 2.54, p2[1]), (p2[0] - 2.54, p2[1] + 2.54))
+    L.append((p2[0] - 2.54, p2[1] + 2.54, "GND", (0, 1)))
+    T.append((213.36, 142.24, "TS network: 0-60 C window for a 103AT NTC on J102", 1.5))
+
+    # ---- fuel gauge
+    F["U102"] = (342.9, 110.49, 0)
+    T.append((322.58, 92.71, "U102 MAX17048 fuel gauge", 1.8))
+    vdd, cell = pin("U102", "3"), pin("U102", "2")
+    xj = 320.04
+    wire(vdd, (xj, vdd[1]))
+    wire(cell, (xj, cell[1]), (xj, vdd[1]))
+    J.append((xj, vdd[1]))
+    wire((xj, vdd[1]), (302.26, vdd[1]))
+    hang("C109", (311.15, vdd[1]), bottom="GND")
+    J.append((311.15, vdd[1]))
+    L.append((302.26, vdd[1], "VBAT", (0, -1)))
+    alrt = pin("U102", "5")
+    wire(alrt, (378.46, alrt[1]))
+    hang("R106", (370.84, alrt[1]), bottom="3V0")
+    J.append((370.84, alrt[1]))
+    L.append((378.46, alrt[1], "FG_ALRT", (1, 0)))
+
+    # ---- battery connector with the charger's BAT capacitor
+    F["J101"] = (342.9, 160.02, 0)
+    T.append((312.42, 147.32, "J101 battery (pin 1 = +, check your cell)", 1.8))
+    b1, b2 = pin("J101", "1"), pin("J101", "2")
+    wire(b1, (314.96, b1[1]))
+    hang("C108", (325.12, b1[1]), bottom="GND")
+    J.append((325.12, b1[1]))
+    L.append((314.96, b1[1], "VBAT", (0, -1)))
+    wire(b2, (b2[0] - 2.54, b2[1]), (b2[0] - 2.54, b2[1] + 5.08))
+    L.append((b2[0] - 2.54, b2[1] + 5.08, "GND", (0, 1)))
+
+
 
 # --------------------------------------------------------------------------- custom symbols
 
@@ -189,6 +323,9 @@ C(s, "C109", "100n", "C_100n_0402_16V", "VBAT")
 R(s, "R106", "10k", "R_10k_0402", "FG_ALRT", "3V0")
 
 # --------------------------------------------------------------------------- sheet: power rails
+
+# drawn layout of this sheet (fixed positions, explicit wires): see draw_charger_sheet()
+draw_charger_sheet(s)
 
 s = design.sheet("Power rails", "power_rails.kicad_sch", paper="A4", note=(
     "Power rails (CORE-007, 009). An off-board switch on pads J103 drives the 3.0 V LDO enable (bridge the pads for\n"

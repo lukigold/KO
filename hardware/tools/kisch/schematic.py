@@ -775,8 +775,18 @@ class _SheetWriter:
             side_pins = any(p.outward()[0] != 0 for p in pins)
             self.place(part, sym, pins, nets, snap(x), snap(y), symbol_bbox(sym, pins), side_pins, rot=rot,
                        skip=self.s.wired.get(part.ref, set()))
-        for i, (a, b) in enumerate(self.s.wires):
-            self.wire((snap(a[0]), snap(a[1])), (snap(b[0]), snap(b[1])), f"fw{i}")
+        # KiCad joins a pin or a wire only at wire ends: split every wire at the junctions on it
+        js = [(snap(x), snap(y)) for x, y in self.s.junctions]
+        n_w = 0
+        for a, b in self.s.wires:
+            a, b = (snap(a[0]), snap(a[1])), (snap(b[0]), snap(b[1]))
+            cuts = [a, b] + [q for q in js if q not in (a, b) and (
+                (a[0] == b[0] == q[0] and min(a[1], b[1]) < q[1] < max(a[1], b[1])) or
+                (a[1] == b[1] == q[1] and min(a[0], b[0]) < q[0] < max(a[0], b[0])))]
+            cuts.sort(key=lambda c: (c[0], c[1]))
+            for c0, c1 in zip(cuts, cuts[1:]):
+                self.wire(c0, c1, f"fw{n_w}")
+                n_w += 1
         for i, (x, y) in enumerate(self.s.junctions):
             self.items.append(["junction", ["at", fmt(snap(x)), fmt(snap(y))], ["diameter", "0"],
                                ["color", "0", "0", "0", "0"], ["uuid", Str(self.u("j", str(i)))]])
