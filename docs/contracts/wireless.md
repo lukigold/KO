@@ -64,7 +64,7 @@ Rules, evaluated on every connection event, in this order:
 
 ## 5. Radio hardware and RF path
 
-- Pre-certified nRF52840 module with integrated antenna on the core board ([core-board.md](core-board.md)).
+- Pre-certified nRF52840 module on the core board with an approved external antenna on U.FL ([core-board.md](core-board.md), D-61).
 - The aluminium case blocks 2.4 GHz and there is **no bottom window**. The RF path has to be solved
   another way (OPEN-06, [mechanical.md](mechanical.md)) and **must pass RF-011 in the final case**.
 - Fallback for difficult desks: a short USB-C extension cable for the dongle.

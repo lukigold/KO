@@ -282,10 +282,10 @@ design.add_symbol("ko", ic_symbol(
     right=[("8", "D+", "bidirectional"), ("7", "D-", "bidirectional")],
     top=[("10", "VCC", "power_in")], bottom=[("5", "GND", "power_in")]))
 
-LF = "(LF)"  # "standard drive, low frequency I/O only" per BMD-340 datasheet
+LF = "(LF)"  # "standard drive, low frequency I/O only" per BMD-341 datasheet
 design.add_symbol("ko", ic_symbol(
-    "BMD-340", datasheet="https://content.u-blox.com/sites/default/files/BMD-340_DataSheet_UBX-19033353.pdf",
-    description="u-blox BMD-340 nRF52840 module, integrated antenna, LGA (pads 1-68)",
+    "BMD-341", datasheet="https://content.u-blox.com/sites/default/files/BMD-341_DataSheet_UBX-19033643.pdf",
+    description="u-blox BMD-341 nRF52840 module, U.FL connector for an external antenna, LGA (pads 1-68)",
     left=[("13", "P0.00/XL1", "bidirectional"), ("14", "P0.01/XL2", "bidirectional"),
           ("15", "P0.02/AIN0" + LF, "bidirectional"), ("19", "P0.03/AIN1" + LF, "bidirectional"),
           ("20", "P0.04/AIN2", "bidirectional"), ("21", "P0.05/AIN3", "bidirectional"),
@@ -420,11 +420,11 @@ draw_rails_sheet(s)
 # --------------------------------------------------------------------------- sheet: MCU and radio
 
 s = design.sheet("MCU and radio", "mcu_radio.kicad_sch", paper="A4", note=(
-    "BMD-340 (nRF52840) in normal (LV) mode: VCC = VCCH = 3.0 V. USB PHY powered from VBUS (pin 66).\n"
+    "BMD-341 (nRF52840) in normal (LV) mode: VCC = VCCH = 3.0 V. USB PHY powered from VBUS (pin 66).\n"
     "Pins marked (LF) are 'standard drive, low frequency I/O only': used for rows and static signals. SPI, I2C and UART use full-speed pins.\n"
     "32.768 kHz crystal ECS-.327-12.5-34B (CL 12.5 pF) with 18 pF load capacitors. I2C pull-ups 4.7 kOhm to 3V0.\n"
     "PCB blocks: B13 radio module + decoupling, B14 crystal, B08 I2C pull-ups."))
-s.add("U201", "ko:BMD-340", "BMD-340-A-R", {
+s.add("U201", "ko:BMD-341", "BMD-341-A-R", {
     # pins chosen for the 16 mm strip (D-43): the module's left pad column sits at the castellated edge and only
     # keeps its fixed-function pins (VCC, VBUS, USB); rows leave through the front pad row; port B's CC lines and
     # ROW2-ROW4 use left-column pins next to their edge contacts (D-48, D-53, D-54)
@@ -440,7 +440,7 @@ s.add("U201", "ko:BMD-340", "BMD-340-A-R", {
     "50": "BOOST_EN", "51": "NC", "52": "NC", "53": "NC", "54": "NC", "61": "NC",
     "62": "NC", "63": "NC", "64": "ROW2", "44": "SWDIO", "43": "SWCLK", "68": "USB_DP", "67": "USB_DN",
     "17": "3V0", "65": "3V0", "66": "VBUS", "GND": "GND"},
-    footprint="ko:u-blox_BMD-340", **lcsc("U_BMD340"))
+    footprint="ko:u-blox_BMD-341", **lcsc("U_BMD341"))
 C(s, "C201", "10u", "C_10u_0603_10V", "3V0")
 C(s, "C202", "100n", "C_100n_0402_16V", "3V0")
 C(s, "C203", "4u7", "C_4u7_0402_10V", "VBUS")

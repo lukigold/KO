@@ -12,7 +12,7 @@ Switch boards and modules change; the core board does not.
 
 | Block | Implementation (v1) |
 |---|---|
-| MCU + radio | Pre-certified nRF52840 module with integrated antenna (part: OPEN-01) |
+| MCU + radio | Pre-certified nRF52840 module with a U.FL connector and an approved external antenna (part: BMD-341, D-61) |
 | Battery | One flat LiPo pouch cell, ≤ 3.5 mm thick, under the switch board |
 | Power | Charger with power path, fuel gauge, NTC, power switch (off-board, on solder pads), 3.0 V system rail, switched 5 V rail for LEDs and modules (from USB, or boost converter on battery) |
 | USB | 2 × USB-C receptacles on the back edge: port A on the core board, port B on the switch board (D-41), both long-body receptacles through the case wall. From rev A: VBUS priority mux (port A first) and a 2:1 data switch, so either port can be the computer port. From rev B: CC role logic per port, 7-port USB 2.0 HS hub, current-limited accessory-port switch |
@@ -83,12 +83,14 @@ average, so the 3 mA target leaves a large margin for modules and ageing.
 | CORE-050 | The core board shall implement the core side of the core ↔ switch board interface ([switch-board.md](switch-board.md)). | P1 | T |
 | CORE-060 | PCB: 4 layers, JLCPCB impedance-controlled stackup, passives ≥ 0402, no BGA, all parts JLCPCB-assemblable. | P1 | I |
 | CORE-061 | Core board and battery together shall fit under the smallest supported layout (40 %, see [generator.md](generator.md)). Outline: OPEN-11. | P1 | I |
-| CORE-062 | The radio module's antenna keep-out shall be respected, and the antenna shall sit at the case's RF path ([mechanical.md](mechanical.md)). | P1 | I |
+| ~~CORE-062~~ | ~~The radio module's antenna keep-out shall be respected, and the antenna shall sit at the case's RF path ([mechanical.md](mechanical.md)).~~ Superseded by CORE-072 (D-61). | P1 | I |
 | CORE-063 | Every rail, USB, I2C and SWD shall have labelled test points the owner can probe. | P1 | I |
 | CORE-064 | A footprint/connector for a future body haptic driver (I2C) shall be reserved and left unpopulated (rev A: solder pads, D-43). | P1 | I |
 | CORE-066 | Rev A shall accept a computer or charger on either USB-C port: VBUS priority mux (port A first) with reverse-current blocking, D± 2:1 switch selected by the mux status, CC sensing on both ports, and an input overvoltage cut-off below 6 V. | P1 | T |
 | CORE-065 | An underglow strip port shall provide the switched LED rail, GND and a 5 V data line buffered from an MCU pin, for an addressable 5 V LED strip (WS2812/SK6812 class), within the LED rail's 1.5 A; the buffer shall be unpowered while the LED rail is off. Rev A: solder pads (D-43). | P1 | I/T |
-| CORE-070 | The radio shall be a pre-certified nRF52840 module with integrated antenna. | P1 | I |
+| ~~CORE-070~~ | ~~The radio shall be a pre-certified nRF52840 module with integrated antenna.~~ Superseded by CORE-071 (D-61). | P1 | I |
+| CORE-071 | The radio shall be a pre-certified nRF52840 module with a U.FL connector, used only with an antenna from the module maker's approved list. | P1 | I |
+| CORE-072 | The external antenna shall sit at the case's RF path ([mechanical.md](mechanical.md)) following its datasheet's placement rules, with its cable routed and secured so it cannot be pinched or pull off the U.FL plug. | P1 | I |
 
 ## Not in scope
 

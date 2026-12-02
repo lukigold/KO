@@ -6,7 +6,7 @@ Builds hardware/core/ko-core.kicad_pcb from the schematic, so the PCB always mat
   * exports KiCad's netlist from the schematic and places every footprint, linked to its symbol
     (KiCad's "Update PCB from Schematic" keeps working afterwards),
   * board outline, 4-layer 1.0 mm stackup, net classes (Default / Power / USB),
-  * GND planes, the BMD-340 antenna keep-out strip at the right board edge beside the module,
+  * GND planes (no antenna keep-out: the BMD-341 drives an external antenna on U.FL, D-61),
   * the placement below (board coordinates in mm, origin top-left, x right, y down).
 
 Routing is a separate step. Run with KiCad's Python:
@@ -32,9 +32,6 @@ from kisch.sexpr import find, find_all, parse  # noqa: E402
 
 BOARD_W, BOARD_H = 19.0, 80.0    # 16 mm (D-43) left too little room for routing; 17 mm (D-45); 18 mm (D-55); 19 mm (D-56)
 OX, OY = 100.0, 100.0           # board origin in KiCad page coordinates
-RF_STRIP = 4.2                   # BMD-340 datasheet 6.1: no copper within 4.4 mm of the antenna edge, which
-                                 # stands 0.2 mm beyond the board edge
-RF_Y = (32.0, 51.0)              # keep-out strip along the right edge, beside the module and ~4.1 mm beyond it
 USB_SHELL = (6.0, 15.6, 5.3)     # x0, x1, y1: no top-layer copper under the receptacle body but its pads
 
 # Blocks of the 50 x 32 mm placement whose hand routes (route_pcb.py) move with them.
@@ -381,11 +378,7 @@ def build() -> pcbnew.BOARD:
     add_zone(board, gnd, [pcbnew.In2_Cu], full, "GND In2", priority=0)
     add_zone(board, gnd, [pcbnew.F_Cu], full, "GND top", priority=0)
     add_zone(board, gnd, [pcbnew.B_Cu], full, "GND bottom", priority=0)
-    # antenna keep-out strip along the right edge (all copper layers)
-    x0, (y0, y1) = BOARD_W - RF_STRIP, RF_Y
-    add_zone(board, None, [pcbnew.F_Cu, pcbnew.In1_Cu, pcbnew.In2_Cu, pcbnew.B_Cu],
-             [(x0, y0), (BOARD_W + 0.5, y0), (BOARD_W + 0.5, y1), (x0, y1)],
-             "antenna keep-out", rule_area=True)
+    # no antenna keep-out: the BMD-341 needs none (datasheet UBX-19033643 sec. 5.2, D-61)
     # no top-layer tracks or vias under the USB-C receptacle's metal body (only its own pads)
     ux0, ux1, uy1 = USB_SHELL
     add_zone(board, None, [pcbnew.F_Cu], [(ux0, -0.5), (ux1, -0.5), (ux1, uy1), (ux0, uy1)],

@@ -16,7 +16,7 @@ C_10u_0603_10V,C19702,CL10A106KP8NNNC,0603,basic,yes,10V 10uF X5R ±10% 0603 Mul
 C_22u_0805_10V,C45783,CL21A226MAQNNNE,0805,basic,yes,22uF 25V X5R ±20% 0805 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS,2026-11-18
 C_2u2_0402_10V,C2999759,GRM155Z71A225KE44D,0402,2596,no,10V 2.2uF X7R ±10% 0402 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS,2026-11-18
 C_4u7_0402_10V,C23733,CL05A475MP5NRNC,0402,basic,yes,10V 4.7uF X5R ±20% 0402 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS,2026-11-18
-U_BMD340,C5456944,BMD-340-A-R,LGA-60,,no,verified via JLCPCB search on 2026-11-15 (docs/design/core-board-rev-a.md),2026-11-15
+U_BMD341,C5360631,BMD-341-A-R,LGA-68,,no,BMD-341 (U.FL) per D-61; JLCPCB stock 0 on 2026-12-02: global sourcing or supplied part,2026-12-02
 U_BQ25628E,C18221178,BQ25628ERYKR,WQFN-HR-18,,no,verified via JLCPCB search on 2026-11-15 (docs/design/core-board-rev-a.md),2026-11-15
 U_MAX17048,C2682616,MAX17048G+T10,TDFN-8,,no,verified via JLCPCB search on 2026-11-15 (docs/design/core-board-rev-a.md),2026-11-15
 U_TPS7A0230,C3747031,TPS7A0230PDBVR,SOT-23-5,,no,verified via JLCPCB search on 2026-11-15 (docs/design/core-board-rev-a.md),2026-11-15

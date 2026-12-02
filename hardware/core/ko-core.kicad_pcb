@@ -10854,12 +10854,12 @@
 			)
 		)
 	)
-	(footprint "ko:u-blox_BMD-340"
+	(footprint "ko:u-blox_BMD-341"
 		(layer "F.Cu")
 		(uuid "735194d6-d523-4310-b532-63742b5a5f7d")
 		(at 119.6 45.25 180)
-		(descr "u-blox BMD-340 nRF52840 module, 15.0x10.2 mm LGA, antenna on the left edge (place at board edge)")
-		(tags "nRF52840 BLE module u-blox BMD-340")
+		(descr "u-blox BMD-341 nRF52840 module, 15.0x10.2 mm LGA, U.FL connector for an external antenna at the left end, no RF keep-out")
+		(tags "nRF52840 BLE module u-blox BMD-341 U.FL")
 		(property "Reference" "U201"
 			(at 0.000001 -6.179972 0)
 			(layer "F.SilkS")
@@ -10937,7 +10937,7 @@
 				)
 			)
 		)
-		(property "Value" "BMD-340-A-R"
+		(property "Value" "BMD-341-A-R"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(uuid "0532d474-3d9f-496f-88ba-5aff7915d377")
@@ -10948,7 +10948,7 @@
 					(thickness 0.15)
 				)
 			)
-			(render_cache "BMD-340-A-R" 0
+			(render_cache "BMD-341-A-R" 0
 				(polygon
 					(pts
 						(xy 115.583995 44.656354) (xy 115.64235 44.666901) (xy 115.697835 44.685222) (xy 115.745848 44.711109)
@@ -11119,7 +11119,7 @@
 				)
 			)
 		)
-		(property "Description" "u-blox BMD-340 nRF52840 module, 15.0x10.2 mm LGA, antenna on the left edge (place at board edge)"
+		(property "Description" "u-blox BMD-341 nRF52840 module, 15.0x10.2 mm LGA, U.FL connector for an external antenna at the left end, no RF keep-out"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -11741,39 +11741,8 @@
 			(net "USB_DP")
 			(uuid "5c755b56-a4fd-4365-9d86-5b4b1bdddf09")
 		)
-		(zone
-			(layers "F.Cu" "B.Cu" "In1.Cu" "In2.Cu")
-			(uuid "08be58ae-3200-4c9f-9924-5192d2b2b302")
-			(name "BMD-340 antenna keep-out")
-			(hatch edge 0.5)
-			(connect_pads
-				(clearance 0)
-			)
-			(min_thickness 0.25)
-			(keepout
-				(tracks not_allowed)
-				(vias not_allowed)
-				(pads not_allowed)
-				(copperpour not_allowed)
-				(footprints allowed)
-			)
-			(placement
-				(enabled no)
-				(sheetname "")
-			)
-			(fill
-				(thermal_gap 0.5)
-				(thermal_bridge_width 0.5)
-				(island_removal_mode 0)
-			)
-			(polygon
-				(pts
-					(xy 127.1 50.65) (xy 122.7 50.65) (xy 122.7 39.85) (xy 127.1 39.85)
-				)
-			)
-		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/lib/ko.3dshapes/u-blox_BMD-340.wrl"
+		(model "${KIPRJMOD}/lib/ko.3dshapes/u-blox_BMD-341.wrl"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -25041,7 +25010,7 @@
 			(justify left top)
 		)
 	)
-	(gr_text "B13  Radio module BMD-340   [U201 C201 C202 C203]"
+	(gr_text "B13  Radio module BMD-341   [U201 C201 C202 C203]"
 		(at 181.3 103.15 0)
 		(layer "Dwgs.User")
 		(uuid "607b8835-5f54-46bf-9385-4100950e19e8")
@@ -26965,37 +26934,6 @@
 		(polygon
 			(pts
 				(xy 113.4 19.609049) (xy 123 19.609049) (xy 123 25.409049) (xy 113.4 25.409049)
-			)
-		)
-	)
-	(zone
-		(layers "F.Cu" "B.Cu" "In1.Cu" "In2.Cu")
-		(uuid "bd5248fc-34c0-47ce-a5ff-f2623b7bfd56")
-		(name "antenna keep-out")
-		(hatch edge 0.5)
-		(connect_pads
-			(clearance 0)
-		)
-		(min_thickness 0.25)
-		(keepout
-			(tracks not_allowed)
-			(vias not_allowed)
-			(pads not_allowed)
-			(copperpour not_allowed)
-			(footprints allowed)
-		)
-		(placement
-			(enabled no)
-			(sheetname "")
-		)
-		(fill
-			(thermal_gap 0.5)
-			(thermal_bridge_width 0.5)
-			(island_removal_mode 0)
-		)
-		(polygon
-			(pts
-				(xy 122.7 35.75) (xy 127.4 35.75) (xy 127.4 54.75) (xy 122.7 54.75)
 			)
 		)
 	)

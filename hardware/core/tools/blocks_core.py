@@ -65,7 +65,7 @@ BLOCKS = [
      "Switches V5 to LED_5V for all LEDs; off by default (R114), current limit 1.7 A (R113). R115 pulls up "
      "the fault line to the radio.",
      "V5 in, LED_5V out 0.6 mm. C118 at the output, LED_5V then to contacts 14-16 and the underglow pads."),
-    ("B13", "Radio module BMD-340", ["U201", "C201", "C202", "C203"],
+    ("B13", "Radio module BMD-341", ["U201", "C201", "C202", "C203"],
      "The brain: nRF52840 microcontroller with Bluetooth and antenna, pre-certified. Scans the keys, talks USB, "
      "runs the LEDs. C201/C202 decouple 3V0, C203 its USB supply (VBUS).",
      "Antenna end: no copper and no parts on any layer inside the module's keep-out. Decoupling caps at their "

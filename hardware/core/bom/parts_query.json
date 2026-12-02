@@ -93,13 +93,13 @@
   "value": 4.7e-06,
   "min_v": 10
  },
- "U_BMD340": {
+ "U_BMD341": {
   "kind": "fixed",
-  "lcsc": "C5456944",
-  "mfr": "BMD-340-A-R",
-  "package": "LGA-60",
-  "checked": "2026-11-15",
-  "description": "verified via JLCPCB search on 2026-11-15 (docs/design/core-board-rev-a.md)"
+  "lcsc": "C5360631",
+  "mfr": "BMD-341-A-R",
+  "package": "LGA-68",
+  "checked": "2026-12-02",
+  "description": "BMD-341 (U.FL, external antenna) per D-61; JLCPCB extended part, stock 0 on 2026-12-02 (DigiKey stocks it): order via JLCPCB global sourcing or supply it"
  },
  "U_BQ25628E": {
   "kind": "fixed",

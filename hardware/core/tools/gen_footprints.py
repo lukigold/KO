@@ -3,8 +3,9 @@
 """Generate the three custom footprints of the core board into lib/ko.pretty.
 
 All dimensions come from the manufacturers' drawings (see each function):
-  * u-blox BMD-340: "Recommended PCB land pads" (datasheet UBX-19033353 R13, fig. 12) for pad
-    positions, "Pin assignment (top view)" (fig. 2) for pad numbers, sec. 6.1 for the antenna keep-out.
+  * u-blox BMD-341: "Recommended PCB land pads" (datasheet UBX-19033643 R10, fig. 12; identical to
+    BMD-340 UBX-19033353 R13 fig. 12) for pad positions, "Pin assignment (top view)" (fig. 2) for pad
+    numbers. The BMD-341 needs no RF keep-out (sec. 5.2 and 6.1): its antenna is external, on U.FL.
   * TI BQ25628E, package RYK0018A (WQFN-HR 18): "Example board layout", datasheet SLUSFA4C p. 75.
   * Hirose FH34SRJ-24S-0.5SH: "Recommended PCB mounting pattern", catalogue 2018-10 p. 4.
 
@@ -132,9 +133,9 @@ class FP:
         (OUT / f"{self.name}.kicad_mod").write_text(self.head + "".join(self.items) + "\t(embedded_fonts no)\n)\n")
 
 
-# --------------------------------------------------------------------------- BMD-340
+# --------------------------------------------------------------------------- BMD-341
 
-def bmd340():
+def bmd341():
     """68 pads, 0.50 x 0.50 mm. Grid measured from fig. 12 (1.10 mm column pitch, staggered rows),
     numbering from fig. 2. Datasheet coordinates (y up) listed per pad, converted below."""
     cols_a = [-2.85, -1.75, -0.65, 0.45, 1.55, 2.65, 3.75, 4.85, 5.95]       # rows A and F (9 pads)
@@ -162,14 +163,14 @@ def bmd340():
     for n, y in zip([55, 54, 53], [1.10, 0.0, -1.10]):
         pads[n] = (4.15, y)                                                   # inner column
     pads[46], pads[47] = (-2.85, 1.65), (-2.85, -1.65)
-    assert sorted(pads) == list(range(1, 69)), "BMD-340 must have pads 1..68"
+    assert sorted(pads) == list(range(1, 69)), "BMD-341 must have pads 1..68"
     assert len(set(pads.values())) == 68, "duplicate pad position"
 
-    fp = FP("u-blox_BMD-340", "u-blox BMD-340 nRF52840 module, 15.0x10.2 mm LGA, antenna on the left edge (place at board edge)",
-            "nRF52840 BLE module u-blox BMD-340", -6.3, 6.3)
+    fp = FP("u-blox_BMD-341", "u-blox BMD-341 nRF52840 module, 15.0x10.2 mm LGA, U.FL connector for an external antenna at the left end, no RF keep-out",
+            "nRF52840 BLE module u-blox BMD-341 U.FL", -6.3, 6.3)
     hw, hh = 7.5, 5.1
     fp.rect(-hw, -hh, hw, hh, "F.Fab", 0.1)
-    fp.line(-3.1, -hh, -3.1, hh, "F.Fab", 0.1)                               # antenna section boundary
+    fp.line(-3.1, -hh, -3.1, hh, "F.Fab", 0.1)                               # U.FL end (antenna section on the BMD-340)
     c = 0.25
     fp.rect(-hw - c, -hh - c, hw + c, hh + c, "F.CrtYd", 0.05)
     s = 0.11
@@ -180,9 +181,8 @@ def bmd340():
     fp.circle(-2.85, 5.6, 0.15, "F.SilkS", 0.1)                              # pin 1 marker below pad 1
     for n, (x, y) in sorted(pads.items()):
         fp.pad(str(n), x, -y, 0.5, 0.5)
-    # Antenna keep-out on all copper layers: the 4.4 mm antenna section of the module (datasheet 6.1).
-    # The board adds a matching strip along its edge.
-    fp.keepout("BMD-340 antenna keep-out", [(-hw, -hh - 0.3), (-3.1, -hh - 0.3), (-3.1, hh + 0.3), (-hw, hh + 0.3)])
+    # No RF keep-out: the BMD-341 drives an external antenna through its U.FL connector (datasheet 5.2).
+    # Leave room above the U.FL end for the cable plug (see docs/design/core-board-rev-a.md).
     vrml_boxes(fp.name, [(-hw, -hh, 0, hw, hh, 0.5, (0.12, 0.35, 0.22)),            # module PCB
                          (-2.9, -4.6, 0.5, 6.9, 4.6, 1.9, (0.75, 0.75, 0.73))])     # shield can
     fp.model()
@@ -411,7 +411,7 @@ def wire_grid(key, cols=3, px=2.0, py=2.8, w=1.2, h=1.4):
 
 if __name__ == "__main__":
     standins()
-    bmd340()
+    bmd341()
     ryk18()
     fh34srj()
     usbc_hx_l10()

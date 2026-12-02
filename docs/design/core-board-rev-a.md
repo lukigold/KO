@@ -26,7 +26,7 @@ Rev A is deliberately simple. Its job is a daily-usable wireless keyboard and pr
  USB-C port B ═══╪═ VBUS_B ──────┘  (A first)  │    │   │ I²C, INT             └─ TPS61023 boost ─┐ │
   (switch board, │  CC1_B/CC2_B → Rd, MCU      │ ST │   └─ BAT ── LiPo 1S + NTC                 │ │
    back-left)    │                             ▼    └────────────── TPS2116 IN1 ◄── IN2 ◄───────┘ │
-                 │ D± A ─┬─ TS3USB221A ─► BMD-340 (nRF52840) ◄─ I²C ─ MAX17048      └ V5 ─ AP22653 ─► LED_5V
+                 │ D± A ─┬─ TS3USB221A ─► BMD-341 (nRF52840) ◄─ I²C ─ MAX17048      └ V5 ─ AP22653 ─► LED_5V
  D± B (contacts) ╪═══════┘   (S = ST)          │  32.768 kHz XTAL                               │
                  │  switch pads ─► LDO EN       ├─ SWD pads, test points                        │
                  │  underglow pads ◄─ buffer ◄──┤  (P0.28)                                      │
@@ -63,7 +63,7 @@ Stock and prices from JLCPCB/LCSC on 2026-11-15 (unit price at quantity 1, USD).
 
 | Function | Part | LCSC | Stock | ≈ USD | Why | Alternative |
 |---|---|---|---|---|---|---|
-| MCU + radio | u-blox **BMD-340-A-R** (nRF52840, integrated antenna, pre-certified, 10 × 15 × 1.9 mm, LGA-60) | C5456944 | 349 | 8.74 | Small, thin, certified, Zephyr/Embassy board support exists; -10 revision is in production | Ebyte E73-2G4M08S1CX (C2764963, 974, 6.79): castellated and hand-solderable but 18 × 13 mm; not footprint-compatible |
+| MCU + radio | u-blox **BMD-341-A-R** (nRF52840, U.FL for an external antenna, pre-certified, 15.0 × 10.2 × 1.9 mm, LGA-68; D-61) | C5360631 | 0 (2026-12-02) | 12.44 | Same outline, pads and pinout as the BMD-340 (D-30) but no RF keep-out on the board; antenna: Taoglas FXP73.07.0100A flex, 7 × 47 mm, 100 mm cable (OPEN-26) | BMD-340-A-R (C5456944): drop-in on the same footprint if the keep-out is restored |
 | Charger + power path | TI **BQ25628E** (2 A, I²C, NVDC power path, NTC/JEITA, ADC, 1.5 µA battery-only, 0.15 µA ship mode) | C18221178 | 3,208 | 2.74 | Lowest quiescent current in its class, power path for dead-battery operation | BQ25628 (C6055599) |
 | Fuel gauge | Analog Devices **MAX17048G+T10** | C2682616 | 26,611 | 2.18 | Accurate state of charge without calibration cycles; auto-hibernate | Charger ADC (voltage-based, misses ±5 %) |
 | 3.0 V rail | TI **TPS7A0230PDBVR** (200 mA, 25 nA Iq) | C3747031 | 27,347 | 0.51 | See §3 | TPS7A0233 (3.3 V) |
@@ -106,11 +106,11 @@ the switch-board design). The per-key LED sits 4.9 mm south of the switch centre
 
 ## 5. MCU pin assignment (rev A, final)
 
-Taken from the schematic (hardware/core/tools/gen_schematic.py). "LF" = BMD-340 pins rated
+Taken from the schematic (hardware/core/tools/gen_schematic.py). "LF" = BMD-341 pins rated
 "standard drive, low frequency I/O only"; they carry only rows, static outputs, interrupts and analog inputs.
 Firmware board support must use exactly this map.
 
-| Function | nRF52840 pin (BMD-340 pad) | Notes |
+| Function | nRF52840 pin (BMD-341 pad) | Notes |
 |---|---|---|
 | ROW0, ROW1 | P1.01, P1.02 (57, 58) LF | Inputs, internal pull-down, wake (SENSE) |
 | ROW2, ROW3 | P1.15 (64) LF, P0.11 (27) | Inputs, internal pull-down, wake (SENSE). Left pad columns, out towards contacts 32 and 33 (D-54; were P1.03/P1.04 on the inner front row, walled in by the lines crossing under the module) |
@@ -198,14 +198,15 @@ completely, so it grew to 17 mm (D-45), to 18 mm when the last two connections w
     switch-board contract.
   - Back edge: USB-C port A, a long-body receptacle (HX TYPE-C 16P L10.0) whose mouth stands 3.9 mm proud of
     the board edge, so it reaches through an aluminium or printed back wall.
-  - Right edge (case wall): BMD-340 with its antenna 0.2 mm beyond the edge (the module may overhang; it leaves
+  - Right edge (case wall): the radio module (BMD-340 then, BMD-341 since D-61, same footprint) 0.2 mm beyond the edge (the module may overhang; it leaves
     room beside its left pad column for the lines that pass it). Nothing else reaches the wall: the power switch is off the
     board (pads J103).
   - Front edge: the battery connector (JST PH, opening to the front), so the cable drops under the switch
     board where the battery sits (MECH-003).
-- **Antenna keep-out:** no copper on any layer within 4.4 mm of the antenna edge, i.e. a 4.2 mm strip along the
-  board's right edge, beside the module and about 4.1 mm beyond it on both sides (y = 32.0…51.0 mm; datasheet
-  section 6.1). The module footprint carries the same keep-out over its antenna section.
+- **No antenna keep-out (D-61):** the BMD-341 drives an external antenna through its U.FL connector at the
+  former antenna end, so copper may run beside and under that end (datasheet UBX-19033643 sections 5.2, 6.1).
+  Keep about 3 mm above the U.FL connector free of tall parts for the mating plug and the cable.
+  The BMD-340 needed a 4.2 mm copper-free strip along the right edge (y = 32.0…51.0 mm); it is gone from footprint and board.
 - **Layers:**
   - In1 is a solid GND plane, the reference for every signal.
   - Top, bottom and In2 get GND pours after routing.
@@ -226,7 +227,7 @@ completely, so it grew to 17 mm (D-45), to 18 mm when the last two connections w
     and its XL1 pad on the side of the load capacitors (the two lines no longer cross); VCC decoupling (100 nF
     about 5 mm of track from VCC pad 17, 10 µF), LED_5V capacitor; the VBOOST test point on the bottom behind
     the load capacitors.
-  - y 36–47 mm: BMD-340 across the full width, antenna 0.2 mm beyond the right edge. Its left pad column sits
+  - y 36–47 mm: BMD-341 across the full width, antenna 0.2 mm beyond the right edge. Its left pad column sits
     2.85 mm inside the castellated edge (1.85 mm on the 16 mm strip), so it keeps only its fixed-function pads
     (VCC, VBUS, USB D±); the rows moved to the front pad row, in the order of contacts 19–33, and port B's CC lines to analog pins on the back
     row (§5).
@@ -303,9 +304,9 @@ Before ordering:
 - **Select "Castellated Holes"** in JLCPCB's PCB options. Without it the half holes on the left edge are not
   plated through the cut and the board cannot be soldered to the switch board.
 - **Check part rotation in JLCPCB's placement preview.** JLCPCB's library sometimes defines a part's zero rotation
-  differently from KiCad. Pin 1 marks on the BMD-340, the BQ25628E, the TPS2121, the TS3USB221A, the other ICs
+  differently from KiCad. Pin 1 marks on the BMD-341, the BQ25628E, the TPS2121, the TS3USB221A, the other ICs
   and the connectors must match the silkscreen dots; JLCPCB corrects any offset on request.
-- **Nothing is assembled on the bottom side** (D-43): single-sided assembly. For the first flash (a new BMD-340
+- **Nothing is assembled on the bottom side** (D-43): single-sided assembly. For the first flash (a new BMD-341
   has no bootloader) solder five thin wires from the SWD pads (3V0, DIO, CLK, RST, GND) to the debug probe, or
   hold pogo pins on them.
 - **Wires the owner solders after assembly:** power switch (pads SYS/EN; or a solder bridge for always on), the
@@ -322,7 +323,7 @@ KiCad's API and drawn with its pad numbers to compare against the source drawing
 
 | Footprint | Source | How the geometry was taken |
 |---|---|---|
-| u-blox_BMD-340 | Datasheet R13, fig. 12 (land pads), fig. 2 (pin numbers), sec. 6.1 (keep-out) | Rendered fig. 12 at 600 dpi, calibrated on the 15.00 × 10.20 mm outline (126.3 px/mm), detected all 0.5 mm pad squares. They sit on a 1.10 mm column grid with half-pitch staggered rows. Numbering matched to fig. 2 row by row |
+| u-blox_BMD-341 | Datasheet R13, fig. 12 (land pads), fig. 2 (pin numbers), sec. 6.1 (keep-out) | Rendered fig. 12 at 600 dpi, calibrated on the 15.00 × 10.20 mm outline (126.3 px/mm), detected all 0.5 mm pad squares. They sit on a 1.10 mm column grid with half-pitch staggered rows. Numbering matched to fig. 2 row by row |
 | Texas_RYK_WQFN-HR-18 | BQ25628E datasheet p. 74–75 (RYK0018A) | Measured every pad edge on TI's 20× land pattern and checked against its dimension labels (±0.01 mm). Four L-shaped corner pads as custom pads |
 | Hirose_FH34SRJ-24S | Hirose catalogue p. 3–4 | First rev A layout only (FFC to the switch board, replaced by the castellated edge, D-41) |
 | USB_C_Receptacle_HX_TYPE-C-16P_L10.0 | HX TYPE-C 16P L10.0 drawing (LCSC C41427495) | 16 SMD pads at the drawing's pitch, two NPTH pegs Ø0.65 mm at ±2.89 mm, four shell slots (0.6 × 1.7 and 0.6 × 1.4 mm); board edge line 5.0 mm from the pegs, so the mouth stands 3.9 mm proud of the edge |
@@ -365,7 +366,7 @@ KiCad's API and drawn with its pad numbers to compare against the source drawing
 | LED rail limit | AP22653 with 15 kΩ → 1.735 A | Datasheet table |
 | 3.0 V LDO | 1 µF in, 2.2 µF out | ≥ 0.5 µF effective output required |
 | Power switch | Off-board SPST switch on pads J103 (SYS ↔ PWR_EN), 1 MΩ pull-down (D-43) | Off = LDO disabled; charger and fuel gauge stay powered. A solder bridge on the pads keeps the board on |
-| nRF52840 | VCC = VCCH = 3V0 (normal mode), 10 µF + 100 nF on VCC, 4.7 µF on VBUS | BMD-340 datasheet; total VBUS capacitance 6.7 µF (< 10 µF USB limit) |
+| nRF52840 | VCC = VCCH = 3V0 (normal mode), 10 µF + 100 nF on VCC, 4.7 µF on VBUS | BMD-341 datasheet; total VBUS capacitance 6.7 µF (< 10 µF USB limit) |
 
 **Owner review checklist:**
 1. **Battery connector polarity:** J101 pin 1 = +. JST PH cells from different vendors swap polarity; check your cell before plugging in.

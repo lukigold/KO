@@ -174,7 +174,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(symbol "BMD-340"
+	(symbol "BMD-341"
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
@@ -186,7 +186,7 @@
 				)
 			)
 		)
-		(property "Value" "BMD-340"
+		(property "Value" "BMD-341"
 			(at 0 -49.53 0)
 			(effects
 				(font
@@ -203,7 +203,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://content.u-blox.com/sites/default/files/BMD-340_DataSheet_UBX-19033353.pdf"
+		(property "Datasheet" "https://content.u-blox.com/sites/default/files/BMD-341_DataSheet_UBX-19033643.pdf"
 			(at 0 0 0)
 			(effects
 				(font
@@ -212,7 +212,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "u-blox BMD-340 nRF52840 module, integrated antenna, LGA (pads 1-68)"
+		(property "Description" "u-blox BMD-341 nRF52840 module, U.FL connector for an external antenna, LGA (pads 1-68)"
 			(at 0 0 0)
 			(effects
 				(font
@@ -221,7 +221,7 @@
 				(hide yes)
 			)
 		)
-		(symbol "BMD-340_0_1"
+		(symbol "BMD-341_0_1"
 			(rectangle
 				(start -15.24 48.26)
 				(end 15.24 -48.26)
@@ -234,7 +234,7 @@
 				)
 			)
 		)
-		(symbol "BMD-340_1_1"
+		(symbol "BMD-341_1_1"
 			(pin bidirectional line
 				(at -17.78 39.37 0)
 				(length 2.54)
