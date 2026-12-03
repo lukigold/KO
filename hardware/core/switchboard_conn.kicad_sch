@@ -1722,7 +1722,7 @@
 				)
 			)
 		)
-		(property "Footprint" "ko:Castellated_1x33_P2.00mm_Edge_1-17_18-33"
+		(property "Footprint" "ko:Castellated_1x33_P1.50mm_Edge_1-33"
 			(at 40.64 91.44 0)
 			(effects
 				(font

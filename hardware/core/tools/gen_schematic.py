@@ -514,7 +514,7 @@ s = design.sheet("Switch board connector", "switchboard_conn.kicad_sch", paper="
     "Rows are read with the nRF52840's internal pull-downs (columns driven high through the shift-register chain).\n"
     "PCB block: B15 (J401 with C401 at 3V0 and C402 at LED_5V)."))
 s.add("J401", "Connector_Generic:Conn_01x33", "SWITCH BOARD", SWB_PINOUT,
-      footprint="ko:Castellated_1x33_P2.00mm_Edge_1-17_18-33", in_bom=False, description="Castellated edge, no part")
+      footprint="ko:Castellated_1x33_P1.50mm_Edge_1-33", in_bom=False, description="Castellated edge, no part")
 C(s, "C401", "100n", "C_100n_0402_16V", "3V0")
 C(s, "C402", "10u", "C_10u_0603_10V", "LED_5V")
 

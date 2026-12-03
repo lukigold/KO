@@ -336,7 +336,7 @@ def ends(item, board=None):
             return ends(item) + extra
     x, y = item["pos"]["x"], item["pos"]["y"]           # KiCad page mm, as the router works in
     if " of J1" in d:                                   # castellated contact: start inside its copper, off the edge
-        return [(x - 1.2, y, li) for li in range(len(KLAYER))]
+        return [(x - 0.6, y, li) for li in range(len(KLAYER))]     # middle of the 1.0 mm copper (D-62)
     if "PTH pad" in d or d.startswith("Via"):
         return [(x, y, li) for li in range(len(KLAYER))]
     for name, li in LAYER.items():

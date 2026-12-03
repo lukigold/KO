@@ -16,7 +16,7 @@ Sources:
   * IS31FL3741A QFN-60 7 x 7: datasheet Rev. D p. 22 "Recommended land pattern": 0.22 x 0.74 pads, 0.40 pitch,
     15 per side, 6.05 mm between the inner pad edges, exposed pad 5.40 x 5.40; pin 1 at the top of the left side,
     counter-clockwise (p. 4).
-  * Castellated contacts: mirror of the core's edge (hardware/core/tools/gen_footprints.py, SWB-016).
+  * Castellated contacts: mirror of the core's edge (hardware/core/tools/gen_footprints.py, SWB-022, D-62).
 """
 import pathlib
 import shutil
@@ -184,21 +184,25 @@ def qfn60():
     fp.write()
 
 
-CAST = "Castellated_1x33_P2.00mm_Edge_Right_1-17_18-33"
+CAST = "Castellated_1x33_P1.50mm_Edge_Right_1-33"
 
 
-def castellated(groups=((1, 17, 0.0), (18, 33, 47.0)), pitch=2.0):
-    """The switch board's half of the core interface (SWB-016): board edge along x = 0, board at -x
-    (the core sits to the right). Same contacts and positions as the core's edge, copper reaching into this board."""
-    fp = FP(CAST, "33 castellated contacts to the KO core strip, 2.0 mm pitch, board edge at x=0, board at -x",
-            "castellated edge half hole board-to-board", 0, 80.0)
+def castellated(groups=((1, 33, 0.0),), pitch=1.5, hole=0.6, pad_w=1.0, reach=1.0, outside=0.5):
+    """The switch board's half of the core interface (SWB-022, D-62): board edge along x = 0, board at -x
+    (the core sits to the right). Mirror of the core's edge (hardware/core/tools/gen_footprints.py): one row,
+    1.5 mm pitch, 0.6 mm half holes, copper 1.0 mm along the edge reaching 1.0 mm into this board."""
+    fp = FP(CAST, f"33 castellated contacts to the KO core strip, {pitch} mm pitch, {hole} mm half holes, "
+            f"copper {reach} mm into the board, board edge at x=0, board at -x",
+            "castellated edge half hole board-to-board", 0, groups[-1][2] + (groups[-1][1] - groups[-1][0]) * pitch + 2.0)
+    w = reach + outside
     for first, last, y0 in groups:
         for i in range(first, last + 1):
-            fp.thpad(str(i), 0.0, y0 + (i - first) * pitch, 2.4, 1.4, 0.8, "rect", offset=(-0.6, 0), castellated=True)
+            fp.thpad(str(i), 0.0, y0 + (i - first) * pitch, w, pad_w, hole, "rect", offset=(-(reach - outside) / 2, 0),
+                     castellated=True)
         y1 = y0 + (last - first) * pitch
-        fp.line(0, y0 - 1.0, 0, y1 + 1.0, "F.Fab", 0.1)
-        fp.rect(-2.1, y0 - 1.0, 0.4, y1 + 1.0, "F.CrtYd", 0.05)
-    fp.circle(-2.4, 0.0, 0.15, "F.SilkS", 0.1)
+        fp.line(0, y0 - pitch / 2, 0, y1 + pitch / 2, "F.Fab", 0.1)
+        fp.rect(-(reach + 0.25), y0 - pitch / 2, 0.4, y1 + pitch / 2, "F.CrtYd", 0.05)
+    fp.circle(-(reach + 0.45), 0.0, 0.15, "F.SilkS", 0.1)
     fp.write()
 
 

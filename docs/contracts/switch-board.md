@@ -21,12 +21,14 @@ There is one switch board per layout and variant. All of them plug into the same
 
 ## Interface: core ↔ switch board
 
-**Connection (v2, D-41):** the core board is a strip beside the key area at the right. Its left edge carries
-**33 castellated contacts** (plated half holes, 2.0 mm pitch, contact 1 at the back) in two groups (D-43):
-contacts 1–17 at 1, 3, … 33 mm from the core's back end, contacts 18–33 at 48, 50, … 78 mm. Between the
-groups the radio module spans the full width of the strip. They are soldered to a matching castellated
-contact row on the switch board's right edge, the core's back end level with the switch board's back edge.
-This pinout replaces the 24-pin FFC of the first rev A layout and is fixed from then on.
+**Connection (v3, D-62; v2 was D-41/D-43):** the core board is a strip beside the key area at the right. Its
+left edge carries **33 castellated contacts in one row**: plated half holes of 0.6 mm centred on the edge,
+**1.5 mm pitch**, contact 1 at the back, contact *n* at 2.0 + 1.5 · (*n* − 1) mm from the core's back end
+(contact 1 at 2.0 mm, contact 33 at 50.0 mm). Each contact's copper is 1.0 mm along the edge and reaches
+1.0 mm into its board, on both boards, so the joint takes 1.0 mm of each board's width. They are soldered to
+the matching contact row on the switch board's right edge, the core's back end level with the switch board's
+back edge. The pinout (which signal on which contact) is unchanged since it replaced the 24-pin FFC of the
+first rev A layout (D-41); D-62 changed only pitch, positions and contact size.
 
 | Contact | Signal | Direction | Description |
 |---|---|---|---|
@@ -55,8 +57,8 @@ This pinout replaces the 24-pin FFC of the first rev A layout and is fixed from 
 | 30–33 | `ROW0`, `ROW1`, `ROW2`, `ROW3` | SWB → core | Matrix rows |
 
 The order follows the core strip's layout: port B power and data at the back next to the core's VBUS mux and
-data switch, 3V0, I²C and `LED_5V` beside the 5 V rail parts, and the matrix, its control lines and port B's
-CC lines in front of the radio module.
+data switch, then 3V0, I²C and `LED_5V`, then the matrix, its control lines and port B's CC lines beside the
+radio module and further forward.
 
 **Matrix scheme:** columns are driven through a chain of shift registers on the switch board, so the
 number of columns (and therefore keyboard size) never changes the connector. Rows (≤ 8) go directly to
@@ -105,9 +107,10 @@ the MCU. Diodes run column → row (COL2ROW).
 | SWB-013 | PCB thickness shall be 1.6 mm unless the height stack-up requires 1.2 mm (decided with OPEN-11). | P1 | I |
 | SWB-014 | Hall-effect and Gateron low-profile switch boards shall use the same connector and descriptor, declaring their variant. | Later | A |
 | SWB-015 | The board shall carry USB-C port B at its back-left corner (long-body 16-pin receptacle, ESD on D± and CC) and pass VBUS_B, D±, CC1/CC2 to the core contacts. | P1 | I/T |
-| SWB-016 | The board's right edge shall carry the 33 castellated contacts of the core interface (2.0 mm pitch, contact 1 at the back, two groups at the positions given under "Interface"), aligned so the core's back end is level with the board's back edge. | P1 | I |
+| ~~SWB-016~~ | ~~The board's right edge shall carry the 33 castellated contacts of the core interface (2.0 mm pitch, contact 1 at the back, two groups at the positions given under "Interface"), aligned so the core's back end is level with the board's back edge.~~ Superseded by SWB-022 (D-62). | P1 | I |
 | SWB-017 | Each key position shall accept a Kailh Choc v1/v2 hot-swap socket (CPG1350); the key footprint takes both switch generations (D-38). | P1 | T |
 | SWB-018 | The generator shall build a switch board for every size, style and standard the layout builder offers, from the builder's KO layout file; v1 starts with the owner's 65 % ISO-CH board. | P1 | T |
 | SWB-019 | With underglow selected in the layout file, the board shall carry underglow RGB LEDs on its underside on spare LED-driver channels (D-40 A, GEN-014). | P1 | T |
 | SWB-020 | Per-key and underglow LEDs shall be addressable RGB LEDs in one data chain from contact 18, powered only from `LED_5V` (so they draw nothing while the rail is off), with the data buffered to 5 V by a buffer that is unpowered with the rail (D-58). | P1 | T |
 | SWB-021 | The generator shall produce the schematic, the placed PCB and the descriptor from the layout file; the copper is routed by hand in KiCad (an optional autorouter may help) (D-59). | P1 | I |
+| SWB-022 | The board's right edge shall carry the 33 castellated contacts of the core interface in one row (0.6 mm half holes, 1.5 mm pitch, copper 1.0 mm into the board, contact 1 at the back, positions as given under "Interface"), aligned so the core's back end is level with the board's back edge. | P1 | I |

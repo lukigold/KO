@@ -330,24 +330,29 @@ def rux12():
 
 # --------------------------------------------------------------------------- castellated board edge
 
-def castellated(groups=((1, 17, 0.0), (18, 33, 47.0)), pitch=2.0):
+def castellated(groups=((1, 33, 0.0),), pitch=1.5, hole=0.6, pad_w=1.0, reach=1.0, outside=0.5):
     """Castellated edge (plated half holes) joining the core board to the switch board (switch-board
-    contract, D-43). The board edge runs along x = 0, the board lies at +x. Contacts come in groups
-    (first, last, y of the first); the origin is contact 1, contact 1 at the back (-y). Each contact: 0.8 mm
-    hole centred on the edge, copper 1.4 x 2.4 mm reaching 1.8 mm into the board on both sides."""
+    contract, SWB-022, D-62). The board edge runs along x = 0, the board lies at +x. Contacts come in groups
+    (first, last, y of the first); the origin is contact 1, contact 1 at the back (-y). Since D-62: one row,
+    1.5 mm pitch; each contact a 0.6 mm hole centred on the edge (JLCPCB minimum castellated hole), copper
+    1.0 mm along the edge, reaching 1.0 mm into the board (0.5 mm outside the edge is milled away), so the
+    contact row takes only 1.0 mm of the board's width (was 1.8 mm with 0.8 mm holes at 2.0 mm pitch)."""
     n = groups[-1][1]
     name = f"Castellated_1x{n}_P{pitch:.2f}mm_Edge_" + "_".join(f"{a}-{b}" for a, b, _ in groups)
     y_end = groups[-1][2] + (groups[-1][1] - groups[-1][0]) * pitch
-    fp = FP(name, f"{n} castellated edge contacts in {len(groups)} groups, {pitch} mm pitch, board edge at x=0, board at +x",
+    fp = FP(name, f"{n} castellated edge contacts in {len(groups)} group(s), {pitch} mm pitch, {hole} mm half holes, "
+            f"copper {reach} mm into the board, board edge at x=0, board at +x",
             "castellated edge half hole board-to-board", 0, y_end + 2.0)
+    w = reach + outside
     for first, last, y0 in groups:
         for i in range(first, last + 1):
-            # pad position = hole position (on the edge); the offset moves the copper 0.6 mm into the board
-            fp.thpad(str(i), 0.0, y0 + (i - first) * pitch, 2.4, 1.4, 0.8, "rect", offset=(0.6, 0), castellated=True)
+            # pad position = hole position (on the edge); the offset moves the copper into the board
+            fp.thpad(str(i), 0.0, y0 + (i - first) * pitch, w, pad_w, hole, "rect", offset=((reach - outside) / 2, 0),
+                     castellated=True)
         y1 = y0 + (last - first) * pitch
-        fp.line(0, y0 - 1.0, 0, y1 + 1.0, "F.Fab", 0.1)                         # board edge
-        fp.rect(-0.4, y0 - 1.0, 2.1, y1 + 1.0, "F.CrtYd", 0.05)
-    fp.circle(2.4, 0.0, 0.15, "F.SilkS", 0.1)                                  # contact 1 marker
+        fp.line(0, y0 - pitch / 2, 0, y1 + pitch / 2, "F.Fab", 0.1)             # board edge
+        fp.rect(-0.4, y0 - pitch / 2, reach + 0.25, y1 + pitch / 2, "F.CrtYd", 0.05)
+    fp.circle(reach + 0.45, 0.0, 0.15, "F.SilkS", 0.1)                          # contact 1 marker
     fp.write()
     return name
 

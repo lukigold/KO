@@ -3,6 +3,7 @@
 - **Contract:** [docs/contracts/core-board.md](../../docs/contracts/core-board.md)
 - **Design note (parts, power tree, pin map, schematic decisions):** [docs/design/core-board-rev-a.md](../../docs/design/core-board-rev-a.md)
 - **Status:** rev A as a 19 × 80 mm strip beside the keys (D-41, D-43, D-45, D-55, D-56): schematic verified, PCB placed by script, fully routed (4 layers, DRC clean, D-56), JLCPCB files in `fab/`. Only USB-C port A and the battery connector are connectors; switch, NTC, SWD, haptic and underglow wires solder to pads on the bottom.
+- **Owner's compact layout (D-59, D-62):** the owner is placing and routing the core by hand on `p1/core-owner-compact`: 14.25 × 58.85 mm, castellated contacts in one row at 1.5 mm pitch. `tools/gen_pcb.py` and `tools/route_pcb.py` still build the 19 × 80 mm strip: do not run them on the owner's board.
 
 ## The schematic is generated
 

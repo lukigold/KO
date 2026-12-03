@@ -2840,7 +2840,7 @@
 			(embedded_fonts no)
 		)
 	)
-	(text "33 castellated contacts to the core strip (switch-board contract, SWB-016); unused rows and the reserved lines\nstay unconnected. USB-C port B at the back-left corner (SWB-015): VBUS_B, D+/D- and CC straight to the core,\nESD arrays next to the receptacle; Rd and CC sensing are on the core."
+	(text "33 castellated contacts to the core strip (switch-board contract, SWB-022); unused rows and the reserved lines\nstay unconnected. USB-C port B at the back-left corner (SWB-015): VBUS_B, D+/D- and CC straight to the core,\nESD arrays next to the receptacle; Rd and CC sensing are on the core."
 		(exclude_from_sim no)
 		(at 20.32 15.24 0)
 		(effects
@@ -2876,7 +2876,7 @@
 				)
 			)
 		)
-		(property "Footprint" "ko-switch:Castellated_1x33_P2.00mm_Edge_Right_1-17_18-33"
+		(property "Footprint" "ko-switch:Castellated_1x33_P1.50mm_Edge_Right_1-33"
 			(at 40.64 86.36 0)
 			(effects
 				(font

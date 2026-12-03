@@ -63,7 +63,7 @@ def build(b) -> Design:
 
     # ---------------------------------------------------------------- core contacts, port B
     s = d.sheet("Core and port B", "core_port_b.kicad_sch", paper="A3", note=(
-        "33 castellated contacts to the core strip (switch-board contract, SWB-016); unused rows and the reserved lines\n"
+        "33 castellated contacts to the core strip (switch-board contract, SWB-022); unused rows and the reserved lines\n"
         "stay unconnected. USB-C port B at the back-left corner (SWB-015): VBUS_B, D+/D- and CC straight to the core,\n"
         "ESD arrays next to the receptacle; Rd and CC sensing are on the core."))
     used_rows = {f"ROW{r}" for r in range(b.rows)}
@@ -71,7 +71,7 @@ def build(b) -> Design:
     for c, net in CONTACTS.items():
         nc = (net.startswith("ROW") and net not in used_rows) or net.startswith("RSV")
         pins[str(c)] = "NC" if nc else net
-    s.add("J1", "Connector_Generic:Conn_01x33", "Core contacts", pins, footprint=KO + "Castellated_1x33_P2.00mm_Edge_Right_1-17_18-33",
+    s.add("J1", "Connector_Generic:Conn_01x33", "Core contacts", pins, footprint=KO + "Castellated_1x33_P1.50mm_Edge_Right_1-33",
           in_bom=False)
     s.add("J2", "Connector:USB_C_Receptacle_USB2.0_16P", "USB-C B", {
         "VBUS": "VBUS_B", "GND": "GND", "SHIELD": "GND", "CC1": "CC1_B", "CC2": "CC2_B", "D+": "USB_B_DP",

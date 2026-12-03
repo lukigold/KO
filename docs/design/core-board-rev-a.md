@@ -184,6 +184,14 @@ PPK2 measurements on rev A replace these estimates (CORE-008, SYS-03).
 
 ## 9. PCB
 
+**Owner's compact layout (D-59, D-62, work in progress since 2026-12-02):** the owner places and routes the core
+by hand on branch `p1/core-owner-compact`. The BMD-341 lies lengthwise, the USB block sits in about 10.5 mm
+behind it and the power parts in front of it; the outline is **14.25 × 58.85 mm** (left edge on the castellated
+holes, right edge just outside the crystal Y201, front edge just behind R312). The castellated contacts run in
+one row along the left edge (D-62). Still to place: battery connector J101, NTC pads J102, the test points, SWD
+and haptic pads. `tools/gen_pcb.py` and `route_pcb.py` still describe the 19 × 80 mm strip below: do not run
+them on the owner's board, they would overwrite it.
+
 The first rev A layout (50 × 32 mm board under the keys, 24-pin FFC to the switch board, D-34/D-35) was
 routed and DRC clean on 2026-11-22. The owner then moved the core board beside the keys (D-41, 22 × 80 mm,
 DRC clean on 2026-11-23) and asked for it narrower and simpler (D-43). The 16 × 80 mm strip did not route
@@ -192,10 +200,11 @@ completely, so it grew to 17 mm (D-45), to 18 mm when the last two connections w
 - **Outline:** **19 × 80 mm strip**, 4 layers, JLCPCB impedance-controlled stackup, **1.0 mm** thick. It sits
   right of the key area, its back end level with the switch board's back edge.
 - **Edges:**
-  - Left edge: **33 castellated contacts** (0.8 mm plated half holes on the edge, 2.0 mm pitch, copper
-    1.4 × 2.4 mm reaching 1.8 mm into the board on both sides) in two groups: contacts 1–17 at y = 1…33 mm,
-    contacts 18–33 at y = 48…78 mm. Between them the radio module spans the full width. Pinout and positions:
-    switch-board contract.
+  - Left edge: **33 castellated contacts**. Since D-62 in one row: 0.6 mm plated half holes on the edge,
+    1.5 mm pitch, copper 1.0 mm along the edge reaching 1.0 mm into the board, contact 1 at 2.0 mm and
+    contact 33 at 50.0 mm from the back end. (On the 19 × 80 mm strip described here they were 0.8 mm holes at
+    2.0 mm pitch, copper reaching 1.8 mm in, in two groups at y = 1…33 and 48…78 mm with the module across
+    the full width between them.) Pinout and positions: switch-board contract.
   - Back edge: USB-C port A, a long-body receptacle (HX TYPE-C 16P L10.0) whose mouth stands 3.9 mm proud of
     the board edge, so it reaches through an aluminium or printed back wall.
   - Right edge (case wall): the radio module (BMD-340 then, BMD-341 since D-61, same footprint) 0.2 mm beyond the edge (the module may overhang; it leaves
@@ -328,7 +337,7 @@ KiCad's API and drawn with its pad numbers to compare against the source drawing
 | Hirose_FH34SRJ-24S | Hirose catalogue p. 3–4 | First rev A layout only (FFC to the switch board, replaced by the castellated edge, D-41) |
 | USB_C_Receptacle_HX_TYPE-C-16P_L10.0 | HX TYPE-C 16P L10.0 drawing (LCSC C41427495) | 16 SMD pads at the drawing's pitch, two NPTH pegs Ø0.65 mm at ±2.89 mm, four shell slots (0.6 × 1.7 and 0.6 × 1.4 mm); board edge line 5.0 mm from the pegs, so the mouth stands 3.9 mm proud of the edge |
 | Texas_RUX_VQFN-HR-12_2x2.5mm | TPS2121 datasheet, RUX0012A land pattern | Eight 0.2 × 0.6 mm signal pads at 0.5 mm pitch, four 1.05 × 0.4 mm power pads (IN1, IN2, two OUT) |
-| Castellated_1x33_P2.00mm_Edge_1-17_18-33 | Switch-board contract (D-41, D-43), JLCPCB castellated-hole rules | 0.8 mm plated holes centred on the board edge, 2.0 mm pitch, copper 1.4 × 2.4 mm reaching 1.8 mm into the board (the outer 0.6 mm is milled away); contacts 1–17 and 18–33 in two groups 15 mm apart |
+| Castellated_1x33_P1.50mm_Edge_1-33 | Switch-board contract (D-62), JLCPCB castellated-hole rules (hole ≥ 0.6 mm, ≥ 0.6 mm between holes, recommended ≥ 0.8 mm; > 2 mm from a corner) | 0.6 mm plated holes centred on the board edge, 1.5 mm pitch (0.9 mm between holes), copper 1.0 × 1.5 mm reaching 1.0 mm into the board (the outer 0.5 mm is milled away); one row of 33. Replaced `Castellated_1x33_P2.00mm_Edge_1-17_18-33` (0.8 mm holes, 2.0 mm pitch, 1.8 mm into the board, two groups) |
 | WirePads_Switch, _NTC, _Underglow; WireGrid_SWD, _Haptic | D-43 | Rows of 1.3 × 1.8 mm SMD pads at 2.0 mm pitch, or 3 × 2 grids of 1.2 × 1.4 mm pads at 2.0 × 2.8 mm, for soldering wires, each labelled on the silkscreen; copper only, excluded from BOM and position files |
 
 ## 10. Rev A verification plan

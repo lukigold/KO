@@ -97,7 +97,7 @@ def placements(b) -> dict:
         P[f"D{500 + i + 1}"] = (ML + g.x, MB + g.y, 0, "B")
         P[f"C{500 + i + 1}"] = (ML + g.x + 2.4, MB + g.y, 90, "B")
     W = ML + b.width + MR
-    P["J1"] = (W, 1.0, 0, "T")
+    P["J1"] = (W, 2.0, 0, "T")                                     # contact 1 2.0 mm from the back edge (D-62)
     P["J2"] = (ML + 9.0, 5.0, 0, "B")                              # port B, mouth through the back edge
     P["U1"] = (ML + 18.0, 3.5, 0, "B")
     P["U2"] = (ML + 22.5, 3.5, 0, "B")

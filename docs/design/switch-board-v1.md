@@ -25,7 +25,7 @@ underglow), D-57.
 | LED data | 74AHCT1G125 SOT-23-5 (C7484) from `LED_5V`, 330 Ω series, 100 kΩ pull-down on the input, 10 µF + 100 nF | Contact 18 `LED_DATA` (3.0 V from the core) to the first LED; the buffer is unpowered while `LED_5V` is off, so the chain draws nothing (SWB-020) |
 | Descriptor | M24C02-WDW6TP TSSOP-8 (C283436) at 0x50, `VLOGIC` (2.5–5.5 V part, runs at 3.0 V), 100 nF | E0–E2 to GND (0x50); the generator writes the image (GEN-002); programmed by the core over I²C at first start |
 | Port B | HX TYPE-C 16P L10.0 (C41427495, same footprint as the core's port A), 2 × USBLC6-2SC6 (D±, CC) | Back-left corner, mouth through the back wall (SWB-015). VBUS_B for 3 A to contacts 1–3 |
-| Core contacts | 33 castellated half holes on the right edge, 2.0 mm pitch, at the core's positions (SWB-016) | The core's back end level with the board's back edge |
+| Core contacts | 33 castellated half holes on the right edge in one row: 0.6 mm holes, 1.5 mm pitch, copper 1.0 mm into the board, at the core's positions (SWB-022, D-62) | The core's back end level with the board's back edge; contact 1 at 2.0 mm from it |
 
 I²C addresses on the shared bus: EEPROM 0x50, core: MAX17048 0x36, BQ25628E 0x6A. No clash.
 
