@@ -1,8 +1,8 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Switch board schematic, generated from a layout (layout.Board) with kisch.
 
-Fixed blocks (every board): core contacts, port B, column shift registers, LED driver(s) with I2C isolation,
-descriptor EEPROM. Generated blocks: one socket + diode per key (matrix), one RGB LED per key and per underglow
+Fixed blocks (every board): core contacts, port B, the serial scan bus (74HC595 column chain, 74HC165 row chain,
+row pull-downs, KEY_INT diode OR), LED data buffer, descriptor EEPROM. Generated blocks: one socket + diode per key (matrix), one RGB LED per key and per underglow
 position (driver channels from layout.assign_leds). Circuit and parts: docs/design/switch-board-v1.md section 2.
 """
 from __future__ import annotations
@@ -20,12 +20,10 @@ FP_R, FP_C = "Resistor_SMD:R_0402_1005Metric", "Capacitor_SMD:C_0402_1005Metric"
 FP_C0805 = "Capacitor_SMD:C_0805_2012Metric"
 KO = "ko-switch:"
 
-# core interface, switch-board contract (contact -> signal)
-CONTACTS = {1: "VBUS_B", 2: "VBUS_B", 3: "VBUS_B", 4: "GND", 5: "USB_B_DN", 6: "USB_B_DP", 7: "GND", 8: "VLOGIC",
-            9: "I2C_SCL", 10: "I2C_SDA", 11: "GND", 12: "GND", 13: "GND", 14: "LED_5V", 15: "LED_5V", 16: "LED_5V",
-            17: "GND", 18: "LED_DATA", 19: "ROW7", 20: "ROW6", 21: "CC1_B", 22: "ROW5", 23: "CC2_B", 24: "ROW4",
-            25: "RSV_MISO", 26: "COL_LAT", 27: "COL_DAT", 28: "COL_CLK", 29: "RSV_INT", 30: "ROW0", 31: "ROW1",
-            32: "ROW2", 33: "ROW3"}
+# core interface, switch-board contract v4 (D-63): contact -> signal
+CONTACTS = {1: "GND", 2: "VBUS_B", 3: "VBUS_B", 4: "GND", 5: "USB_B_DN", 6: "USB_B_DP", 7: "CC1_B", 8: "VLOGIC",
+            9: "I2C_SCL", 10: "I2C_SDA", 11: "CC2_B", 12: "GND", 13: "SCAN_MISO", 14: "SCAN_LAT", 15: "SCAN_MOSI",
+            16: "SCAN_CLK", 17: "KEY_INT", 18: "LED_DATA", 19: "LED_5V", 20: "LED_5V"}
 
 def lcsc(key):
     r = PARTS[key]
@@ -63,15 +61,11 @@ def build(b) -> Design:
 
     # ---------------------------------------------------------------- core contacts, port B
     s = d.sheet("Core and port B", "core_port_b.kicad_sch", paper="A3", note=(
-        "33 castellated contacts to the core strip (switch-board contract, SWB-022); unused rows and the reserved lines\n"
-        "stay unconnected. USB-C port B at the back-left corner (SWB-015): VBUS_B, D+/D- and CC straight to the core,\n"
+        "20 castellated contacts to the core strip (switch-board contract v4, SWB-024, D-63).\n"
+        "USB-C port B at the back-left corner (SWB-015): VBUS_B, D+/D- and CC straight to the core,\n"
         "ESD arrays next to the receptacle; Rd and CC sensing are on the core."))
-    used_rows = {f"ROW{r}" for r in range(b.rows)}
-    pins = {}
-    for c, net in CONTACTS.items():
-        nc = (net.startswith("ROW") and net not in used_rows) or net.startswith("RSV")
-        pins[str(c)] = "NC" if nc else net
-    s.add("J1", "Connector_Generic:Conn_01x33", "Core contacts", pins, footprint=KO + "Castellated_1x33_P1.50mm_Edge_Right_1-33",
+    pins = {str(c): net for c, net in CONTACTS.items()}
+    s.add("J1", "Connector_Generic:Conn_01x20", "Core contacts", pins, footprint=KO + "Castellated_1x20_P1.50mm_Edge_Right_1-20",
           in_bom=False)
     s.add("J2", "Connector:USB_C_Receptacle_USB2.0_16P", "USB-C B", {
         "VBUS": "VBUS_B", "GND": "GND", "SHIELD": "GND", "CC1": "CC1_B", "CC2": "CC2_B", "D+": "USB_B_DP",
@@ -88,18 +82,35 @@ def build(b) -> Design:
 
     # ---------------------------------------------------------------- control
     s = d.sheet("Control", "control.kicad_sch", paper="A3", note=(
-        "Columns: 74HC595 chain from VLOGIC (COL_DAT -> SER, QH' -> next SER), 8 columns per register, COL2ROW.\n"
+        "Serial scan bus (D-63, SWB-023), all from VLOGIC. Columns: 74HC595 chain (SCAN_MOSI -> SER, QH' -> next SER),\n"
+        "8 columns per register, outputs on the rising edge of SCAN_LAT. Rows: 74HC165 chain (~PL = SCAN_LAT: low loads,\n"
+        "high shifts; Q7 of the first register -> SCAN_MISO, DS <- Q7 of the next), 8 rows per register, 47k pull-down\n"
+        "per row, unused inputs to GND. KEY_INT: BAT54C diode OR of all rows, 470k pull-down (wake line). COL2ROW.\n"
         "LEDs: addressable chain (D-58), data from the core through a 74AHCT1G125 powered from LED_5V (off by default).\n"
         "Descriptor EEPROM at 0x50."))
-    R(s, "R1", "33", "R_33_0402", "COL_CLK", "COL_SCK")
+    R(s, "R1", "33", "R_33_0402", "SCAN_CLK", "SCAN_SCK")
     for i in range(b.regs):
         q = {f"Q{chr(65 + j)}": (f"COL{8 * i + j}" if 8 * i + j < b.cols else "NC") for j in range(8)}
-        q.update({"SER": "COL_DAT" if i == 0 else f"COL_SER{i}", "QH'": f"COL_SER{i + 1}" if i < b.regs - 1 else "NC",
-                  "SRCLK": "COL_SCK", "RCLK": "COL_LAT", "~{SRCLR}": "VLOGIC", "~{OE}": "GND",
+        q.update({"SER": "SCAN_MOSI" if i == 0 else f"COL_SER{i}", "QH'": f"COL_SER{i + 1}" if i < b.regs - 1 else "NC",
+                  "SRCLK": "SCAN_SCK", "RCLK": "SCAN_LAT", "~{SRCLR}": "VLOGIC", "~{OE}": "GND",
                   "VCC": "VLOGIC", "GND": "GND"})
         s.add(f"U{10 + i}", "74xx:74HC595", "74HC595", q, footprint="Package_SO:SOIC-16_3.9x9.9mm_P1.27mm",
               **lcsc("U_74HC595"))
         C(s, f"C{10 + i}", "100n", "C_100n_0402", "VLOGIC")
+    for i in range(b.row_regs):                       # rows: U20 shifts out first, U21 feeds its DS, ...
+        q = {f"D{j}": (f"ROW{8 * i + j}" if 8 * i + j < b.rows else "GND") for j in range(8)}
+        q.update({"Q7": "SCAN_MISO" if i == 0 else f"ROW_SER{i}", "DS": f"ROW_SER{i + 1}" if i < b.row_regs - 1 else "GND",
+                  "~{Q7}": "NC", "CP": "SCAN_SCK", "~{PL}": "SCAN_LAT", "~{CE}": "GND", "VCC": "VLOGIC", "GND": "GND"})
+        s.add(f"U{20 + i}", "74xx:74HC165", "74HC165", q, footprint="Package_SO:SOIC-16_3.9x9.9mm_P1.27mm",
+              **lcsc("U_74HC165"))
+        C(s, f"C{20 + i}", "100n", "C_100n_0402", "VLOGIC")
+    for r in range(b.rows):
+        R(s, f"R{30 + r}", "47k", "R_47k_0402", f"ROW{r}", "GND")
+    for i in range((b.rows + 1) // 2):                # BAT54C: anodes 1, 2 on two rows, common cathode 3 on KEY_INT
+        s.add(f"D{20 + i}", "Diode:BAT54C", "BAT54C", {"1": f"ROW{2 * i}",
+              "2": f"ROW{2 * i + 1}" if 2 * i + 1 < b.rows else "GND", "3": "KEY_INT"},
+              footprint="Package_TO_SOT_SMD:SOT-23", **lcsc("D_BAT54C"))
+    R(s, "R6", "470k", "R_470k_0402", "KEY_INT", "GND")
     s.add("U3", "Memory_EEPROM:M24C02-WDW", "M24C02", {"E0": "GND", "E1": "GND", "E2": "GND", "VSS": "GND",
           "VCC": "VLOGIC", "SDA": "I2C_SDA", "SCL": "I2C_SCL", "~{WC}": "GND"},
           footprint="Package_SO:TSSOP-8_4.4x3mm_P0.65mm", **lcsc("U_24C02"))
@@ -118,8 +129,8 @@ def build(b) -> Design:
     DX, DY, X0, Y0 = 20.32, 25.4, 45.72, 50.8
     width = X0 + DX * b.cols + 30
     s = d.sheet("Key matrix", "key_matrix.kicad_sch", paper="A3" if width < 400 else "A2", note=(
-        "Key matrix, COL2ROW (SWB-006, SWB-007): a column line (from the 74HC595 chain) feeds the socket of every key in "
-        "that column; socket -> diode anode -> cathode on the row line (read by the MCU).\n"
+        "Key matrix, COL2ROW (SWB-006, SWB-023): a column line (from the 74HC595 chain) feeds the socket of every key in "
+        "that column; socket -> diode anode -> cathode on the row line (read through the 74HC165 chain).\n"
         "Drawn as on the board: columns left to right, rows top to bottom. Socket = Kailh CPG1350 for Choc v1/v2."))
     col_y, row_x = {}, {}
     for k in keys:

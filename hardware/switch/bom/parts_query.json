@@ -8,6 +8,15 @@
   "description": "8-bit shift register, 2-6 V",
   "checked": "2026-11-29"
  },
+ "U_74HC165": {
+  "kind": "fixed",
+  "lcsc": "C5613",
+  "mfr": "74HC165D,653",
+  "package": "SOIC-16",
+  "basic": "no",
+  "description": "8-bit parallel-in shift register, 2-6 V (rows, D-63); second source SN74HC165DR C61060",
+  "checked": "2026-12-04"
+ },
  "U_24C02": {
   "kind": "fixed",
   "lcsc": "C283436",
@@ -75,10 +84,24 @@
   "kind": "mpn",
   "mpn": "1N4148W"
  },
+ "D_BAT54C": {
+  "kind": "fixed",
+  "lcsc": "C37704",
+  "mfr": "BAT54C,215",
+  "package": "SOT-23",
+  "basic": "no",
+  "description": "dual Schottky, common cathode (KEY_INT diode OR, D-63); second source BAT54CLT1G C14308",
+  "checked": "2026-12-04"
+ },
  "R_33_0402": {
   "kind": "resistor",
   "package": "0402",
   "value": 33.0
+ },
+ "R_47k_0402": {
+  "kind": "resistor",
+  "package": "0402",
+  "value": 47000.0
  },
  "R_330_0402": {
   "kind": "resistor",
@@ -89,6 +112,11 @@
   "kind": "resistor",
   "package": "0402",
   "value": 100000.0
+ },
+ "R_470k_0402": {
+  "kind": "resistor",
+  "package": "0402",
+  "value": 470000.0
  },
  "C_100n_0402": {
   "kind": "capacitor",

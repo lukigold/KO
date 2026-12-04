@@ -18,14 +18,14 @@ underglow), D-57.
 | Block | Parts | Notes |
 |---|---|---|
 | Key | Kailh Choc hot-swap socket CPG1350 (Choc v1 + v2, SWB-017), 1N4148W SOD-123 (C81598, basic) | COL2ROW: column → switch → diode anode → cathode → row. One diode per key (SWB-006) |
-| Columns | 74HC595 SOIC-16 (C431479), daisy-chained (Q7S → SER), 100 nF each | One register per 8 columns: 65 % = 2, full size = 3. Powered from `VLOGIC` (3.0 V; the 74HC595 runs from 2 V). `COL_CLK` gets 33 Ω series resistance at the first register (slow edges, contract) |
-| Rows | none | ≤ 8 rows straight to the core contacts; pull-downs are the MCU's |
+| Columns | 74HC595 SOIC-16 (C431479), daisy-chained (Q7S → SER), 100 nF each | One register per 8 columns: 65 % = 2, full size = 3. Powered from `VLOGIC` (3.0 V; the 74HC595 runs from 2 V). Shares `SCAN_CLK` (SRCLK) and `SCAN_LAT` (RCLK) with the row chain; data in on `SCAN_MOSI`. `SCAN_CLK` gets 33 Ω series resistance at the switch board's contact (slow edges, contract) |
+| Rows | 74HC165D,653 SOIC-16 (C5613), daisy-chained (QH → SER of the next), 100 nF each; 47 kΩ pull-down per row; BAT54C,215 SOT-23 (C37704, two diodes each) | One register per 8 rows (D-63, SWB-023). CLK = `SCAN_CLK`, SH/LD̅ = `SCAN_LAT` (low loads, high shifts), CLK INH = GND, QH of the last register → `SCAN_MISO`; unused inputs to GND. The BAT54C diode-OR all rows onto `KEY_INT` with a 470 kΩ pull-down (wake line). Levels at VLOGIC 3.0 V: a pressed key pulls its row to ≈ 2.4 V (1N4148W at 50 µA), `KEY_INT` ≈ 2.3 V (BAT54 at 5 µA), above 0.7 · VLOGIC = 2.1 V for both the 74HC165 and the nRF52840 |
 | Per-key light | OPSCO SK6812MINI-E (C5149201), reverse mount in a 3.4 × 3.0 mm cut-out at (0, +4.7 mm) of every key (Choc light window), 100 nF each (D-58) | One data chain snaking through the rows; alternate rows turned 180° so DOUT faces the next key |
 | Underglow | OPSCO SK6812-EC20 (C2909058, 2 × 2 mm, 3.7–5.5 V) on the underside, lens down, 100 nF each (D-60) | End of the data chain (SWB-019) |
 | LED data | 74AHCT1G125 SOT-23-5 (C7484) from `LED_5V`, 330 Ω series, 100 kΩ pull-down on the input, 10 µF + 100 nF | Contact 18 `LED_DATA` (3.0 V from the core) to the first LED; the buffer is unpowered while `LED_5V` is off, so the chain draws nothing (SWB-020) |
 | Descriptor | M24C02-WDW6TP TSSOP-8 (C283436) at 0x50, `VLOGIC` (2.5–5.5 V part, runs at 3.0 V), 100 nF | E0–E2 to GND (0x50); the generator writes the image (GEN-002); programmed by the core over I²C at first start |
-| Port B | HX TYPE-C 16P L10.0 (C41427495, same footprint as the core's port A), 2 × USBLC6-2SC6 (D±, CC) | Back-left corner, mouth through the back wall (SWB-015). VBUS_B for 3 A to contacts 1–3 |
-| Core contacts | 33 castellated half holes on the right edge in one row: 0.6 mm holes, 1.5 mm pitch, copper 1.0 mm into the board, at the core's positions (SWB-022, D-62) | The core's back end level with the board's back edge; contact 1 at 2.0 mm from it |
+| Port B | HX TYPE-C 16P L10.0 (C41427495, same footprint as the core's port A), 2 × USBLC6-2SC6 (D±, CC) | Back-left corner, mouth through the back wall (SWB-015). VBUS_B for 3 A to contacts 2–3 |
+| Core contacts | 20 castellated half holes on the right edge in one row: 0.6 mm holes, 1.5 mm pitch, copper 1.0 mm into the board, at the core's positions (SWB-024, D-63) | The core's back end level with the board's back edge; contact 1 at 2.0 mm from it |
 
 I²C addresses on the shared bus: EEPROM 0x50, core: MAX17048 0x36, BQ25628E 0x6A. No clash.
 

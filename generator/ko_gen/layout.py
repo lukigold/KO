@@ -5,8 +5,9 @@ Positions are board millimetres of the key area: origin at the top-left corner o
 y towards the user (KiCad's y). Nothing here depends on KiCad, so it runs and is tested on any host.
 
   key centres      from x/y/w/h in units (19.05 mm, SWB-002); the ISO enter's switch sits in its 1.25 u lower part
-  matrix           rows = physical rows (<= 8, SWB-007), columns = 1 u buckets of the key centre, made unique per row;
-                   columns are shift-register outputs (8 per 74HC595)
+  matrix           rows = physical rows, columns = 1 u buckets of the key centre, made unique per row; columns are
+                   shift-register outputs (8 per 74HC595), rows shift-register inputs (8 per 74HC165), so neither
+                   count is limited by the core interface (SWB-023, D-63)
   LED chain        addressable LEDs (D-58): one data chain, snaking through the key rows (row 0 right to left, row 1
                    left to right, ...); LEDs of left-to-right rows are turned by 180 deg so DOUT always faces the next
                    key. The underglow LEDs follow at the end of the chain, around the board.
@@ -19,7 +20,7 @@ from dataclasses import dataclass, field
 
 U = 19.05
 COLS_PER_REG = 8
-MAX_ROWS = 8
+ROWS_PER_REG = 8
 
 
 @dataclass
@@ -55,7 +56,8 @@ class Board:
     glow: list[Glow]
     rows: int
     cols: int
-    regs: int
+    regs: int         # 74HC595 (columns)
+    row_regs: int     # 74HC165 (rows)
     drivers: int
     width: float      # key area, mm
     depth: float
@@ -89,16 +91,14 @@ def read(path: str) -> Board:
     per_key = bool(d["lighting"].get("per_key"))
     chain(keys if per_key else [], glow)
     drivers = 0
-    return Board(d["name"], slug_of(d["name"]), keys, glow, rows, cols, math.ceil(cols / COLS_PER_REG), drivers,
-                 width, depth, d)
+    return Board(d["name"], slug_of(d["name"]), keys, glow, rows, cols, math.ceil(cols / COLS_PER_REG),
+                 math.ceil(rows / ROWS_PER_REG), drivers, width, depth, d)
 
 
 def assign_matrix(keys: list[Key], unit: float) -> int:
     ys = sorted({round(k.y / unit * 4) / 4 for k in keys})
     # ISO enter's centre lies between two rows: it joins the row of its top edge
     rowy = sorted({round((k.y / unit - (k.h - 1) / 2) * 4) / 4 for k in keys})
-    if len(rowy) > MAX_ROWS:
-        raise SystemExit(f"{len(rowy)} key rows; at most {MAX_ROWS} (SWB-007)")
     for k in keys:
         k.row = rowy.index(round((k.y / unit - (k.h - 1) / 2) * 4) / 4)
     for r in range(len(rowy)):
@@ -153,7 +153,7 @@ def chain(keys: list[Key], glow: list[Glow]) -> None:
 if __name__ == "__main__":
     import sys
     b = read(sys.argv[1])
-    print(f"{b.name}: {len(b.keys)} keys, {b.rows} rows x {b.cols} cols ({b.regs} x 74HC595), "
+    print(f"{b.name}: {len(b.keys)} keys, {b.rows} rows x {b.cols} cols ({b.regs} x 74HC595, {b.row_regs} x 74HC165), "
           f"{len(b.glow)} underglow, key area {b.width:.2f} x {b.depth:.2f} mm")
     for r in range(b.rows):
         print(f"row {r}:", " ".join(f"{k.id}:c{k.col}/led{k.led[0]}{'t' if k.led[1] else ''}"

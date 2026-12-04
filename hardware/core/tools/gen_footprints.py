@@ -293,8 +293,8 @@ def usbc_hx_l10():
         fp.pad(n, x, pad_y, w, 1.15)
     for sx in (-1, 1):
         fp.npth(sx * 2.89, 0, 0.65)
-        fp.thpad("S1", sx * 4.32, -0.56, 1.0, 2.10, (0.6, 1.70), "oval")
-        fp.thpad("S1", sx * 4.32, 3.62, 1.0, 1.80, (0.6, 1.40), "oval")
+        fp.thpad("SH", sx * 4.32, -0.56, 1.0, 2.10, (0.6, 1.70), "oval")
+        fp.thpad("SH", sx * 4.32, 3.62, 1.0, 1.80, (0.6, 1.40), "oval")
     rear, mouth, edge = -1.11, 8.89, 5.0
     fp.rect(-4.47, rear, 4.47, mouth, "F.Fab", 0.1)
     fp.line(-5.5, edge, 5.5, edge, "F.Fab", 0.1)                                # PCB edge
@@ -330,11 +330,11 @@ def rux12():
 
 # --------------------------------------------------------------------------- castellated board edge
 
-def castellated(groups=((1, 33, 0.0),), pitch=1.5, hole=0.6, pad_w=1.0, reach=1.0, outside=0.5):
+def castellated(groups=((1, 20, 0.0),), pitch=1.5, hole=0.6, pad_w=1.0, reach=1.0, outside=0.5):
     """Castellated edge (plated half holes) joining the core board to the switch board (switch-board
-    contract, SWB-022, D-62). The board edge runs along x = 0, the board lies at +x. Contacts come in groups
+    contract, SWB-024, D-62, D-63). The board edge runs along x = 0, the board lies at +x. Contacts come in groups
     (first, last, y of the first); the origin is contact 1, contact 1 at the back (-y). Since D-62: one row,
-    1.5 mm pitch; each contact a 0.6 mm hole centred on the edge (JLCPCB minimum castellated hole), copper
+    1.5 mm pitch, 20 contacts since D-63; each contact a 0.6 mm hole centred on the edge (JLCPCB minimum castellated hole), copper
     1.0 mm along the edge, reaching 1.0 mm into the board (0.5 mm outside the edge is milled away), so the
     contact row takes only 1.0 mm of the board's width (was 1.8 mm with 0.8 mm holes at 2.0 mm pitch)."""
     n = groups[-1][1]

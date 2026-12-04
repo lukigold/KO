@@ -38,7 +38,7 @@ JSON is also valid YAML, so this file is the "KO YAML" input as well.
   1.5 u wide, lower part 1.25 u wide and right-aligned; its switch sits at (x + 0.875, y + 1).
 - `code` is the default keycode (QMK/Vial name, positional); `label` is only the printed legend.
 - Extra keys carry `block` and `action` (a function id, `"custom"`, or null for a blank key); `blocks` lists their rows and columns.
-- `matrix` is `"auto"`: the generator assigns the matrix (≤ 8 rows, SWB-007).
+- `matrix` is `"auto"`: the generator assigns the matrix (any number of rows and columns, SWB-023).
 
 **Preconditions (generator)**
 - Refuses a file whose `format` or `version` it does not know, and a layout the core board or battery does not fit under (GEN-005).

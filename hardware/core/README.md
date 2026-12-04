@@ -29,7 +29,7 @@ writes `ko-core-schematic.pdf` and `ko-core-bom.csv` to the output folder.
 | `power_rails.kicad_sch` | Power switch, 3.0 V LDO, 5 V boost, 5 V mux, LED rail switch |
 | `mcu_radio.kicad_sch` | BMD-340 (nRF52840), 32.768 kHz crystal, I²C pull-ups |
 | `usb.kicad_sch` | USB-C port A, port B inputs, TPS2121 VBUS mux, TS3USB221A data switch, CC resistors, ESD |
-| `switchboard_conn.kicad_sch` | 33 castellated contacts to the switch board (pinout fixed by the contract) |
+| `switchboard_conn.kicad_sch` | 20 castellated contacts to the switch board (pinout fixed by the contract) |
 | `service.kicad_sch` | SWD header, test points, haptic connector (DNP), underglow port |
 | `lib/ko.kicad_sym`, `sym-lib-table` | Project symbols drawn from datasheets (generated) |
 | `bom/parts_query.json`, `bom/parts.csv` | Part queries and resolved LCSC numbers (`hardware/tools/jlc_lookup.py`) |

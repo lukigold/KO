@@ -307,7 +307,7 @@ ORDER = [
      "contacts 14-16 and B18; 3V0 from B09 to everyone. Wide tracks, two vias where a rail changes layer."),
     ("4. Clock and decoupling", "B14 crystal right next to the module, short XL1/XL2. Every 100 nF / 1 uF next "
      "to its pin, GND via at the capacitor."),
-    ("5. Signals", "Rows, column chain, I2C, LED data from the module to the contacts (B15). Thin, any layer "
+    ("5. Signals", "Scan bus, KEY_INT, I2C, LED data from the module to the contacts (B15). Thin, any layer "
      "except across the antenna keep-out."),
     ("6. GND and check", "One GND via per GND pad. Press B to fill the zones, then Inspect > Design Rules Checker "
      "with 'test for parity between PCB and schematic'. Goal: 0 errors, 0 unconnected."),

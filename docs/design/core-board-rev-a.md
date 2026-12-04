@@ -32,8 +32,8 @@ Rev A is deliberately simple. Its job is a daily-usable wireless keyboard and pr
                  │  underglow pads ◄─ buffer ◄──┤  (P0.28)                                      │
                  │                              └─ haptic pads                                  │
                  └──────────┬────────────────────────────────────────────────────────────────────┘
-                            ╘═ 33 castellated contacts ═► switch board: rows, column chain, I²C,
-                                                          LED_SDB, LED_5V, 3V0, port B (VBUS, D±, CC)
+                            ╘═ 20 castellated contacts ═► switch board: scan bus, KEY_INT, I²C,
+                                                          LED_DATA, LED_5V, 3V0, port B (VBUS, D±, CC)
 ```
 
 ## 3. Power tree
@@ -74,7 +74,7 @@ Stock and prices from JLCPCB/LCSC on 2026-11-15 (unit price at quantity 1, USD).
 | VBUS input mux | TI **TPS2121RUXR** (4.5 A, priority, OVP, reverse blocking) | C485916 | 31,255 (2026-11-22) | — | Either port can power the board, port A first (CORE-066) | TPS2120 |
 | USB 2.0 data switch | TI **TS3USB221ARSER** (2:1, 6 Ω, UQFN-10) | C128396 | 99,897 (2026-11-15; not reported 2026-11-22) | 0.27 | Follows the TPS2121 status pin, so the data comes from the port that powers the board | FSUSB42 class |
 | USB ESD | ST **USBLC6-2SC6** | C5261088 | 70,038 | 0.04 | D+, D−, VBUS | — |
-| Switch-board connection | 33 castellated contacts (bare-board copper, no part) | — | — | — | Soldered edge to edge by the owner (D-41); replaced the FH34SRJ-24S FFC connector | — |
+| Switch-board connection | 20 castellated contacts (bare-board copper, no part) | — | — | — | Soldered edge to edge by the owner (D-41); replaced the FH34SRJ-24S FFC connector | — |
 | 32.768 kHz crystal | ECS **ECS-.327-12.5-34B** (CL 12.5 pF, ESR ≤ 70 kΩ) with 18 pF load capacitors | C387600 | 3,204 | — | Lowest-power BLE timing | Internal RC (higher sleep current) |
 
 Switch-board parts, for the matching interface ([switch-board.md](../contracts/switch-board.md)):
@@ -107,19 +107,16 @@ the switch-board design). The per-key LED sits 4.9 mm south of the switch centre
 ## 5. MCU pin assignment (rev A, final)
 
 Taken from the schematic (hardware/core/tools/gen_schematic.py). "LF" = BMD-341 pins rated
-"standard drive, low frequency I/O only"; they carry only rows, static outputs, interrupts and analog inputs.
+"standard drive, low frequency I/O only"; they carry only static outputs, interrupts and analog inputs.
 Firmware board support must use exactly this map.
 
 | Function | nRF52840 pin (BMD-341 pad) | Notes |
 |---|---|---|
-| ROW0, ROW1 | P1.01, P1.02 (57, 58) LF | Inputs, internal pull-down, wake (SENSE) |
-| ROW2, ROW3 | P1.15 (64) LF, P0.11 (27) | Inputs, internal pull-down, wake (SENSE). Left pad columns, out towards contacts 32 and 33 (D-54; were P1.03/P1.04 on the inner front row, walled in by the lines crossing under the module) |
-| ROW7, ROW6, ROW5 | P0.13, P0.14, P0.15 (31–33) | Inputs, internal pull-down, wake (SENSE). Left end of the front pad row: the front row runs left to right in the order of contacts 19–33, so the lines to the castellated edge do not cross (D-43) |
-| ROW4 | P0.07 (23) | Input, internal pull-down, wake (SENSE). Left pad column, straight out to contact 24 (D-53; was P0.16) |
-| RSV_MISO, COL_LAT, COL_DAT, COL_CLK | P0.17, P0.21, P0.20, P0.22 (35, 36, 38, 40) | COL_CLK/COL_DAT = SPIM SCK/MOSI, COL_LAT = latch GPIO, RSV_MISO reserved (Hall-effect boards); full-speed pins |
-| RSV_INT | P0.24 (42) | Reserved for Hall-effect switch boards |
+| SCAN_MISO, SCAN_LAT, SCAN_MOSI, SCAN_CLK | P0.17, P0.21, P0.20, P0.22 (35, 36, 38, 40) | Serial scan bus (D-63): SPIM MISO, latch GPIO, SPIM MOSI, SPIM SCK; full-speed pins. Before D-63 the same pads were RSV_MISO, COL_LAT, COL_DAT, COL_CLK |
+| KEY_INT | P0.24 (42) | Key-activity wake line from the switch board (input, no pull; SENSE high in sleep). Was RSV_INT |
+| (free) | P0.07, P0.11, P0.13, P0.14, P0.15, P1.01, P1.02, P1.15 (23, 27, 31–33, 57, 58, 64) | Were ROW4, ROW3, ROW7–ROW5, ROW0, ROW1, ROW2 until D-63 moved the rows to the switch board's 74HC165 chain; not connected |
 | I2C_SDA, I2C_SCL | P0.19, P0.12 (37, 28) | TWIM, 4.7 kΩ pull-ups to 3V0. SDA moved from P0.06 (D-35); SCL moved from P0.08 (pad 24, walled in by unused pads) to the outer front row on the strip; SDA and SCL then swapped pins, in the order of the charger's pins (D-52) |
-| LED_SDB, LED_EN, BOOST_EN | P1.05, P1.06, P1.07 (48–50) LF | LED_SDB carries the addressable-LED data since D-58 (switch-board contact 18 `LED_DATA`, WS2812 timing from PWM or I2S); LED_EN and BOOST_EN static outputs; LED_EN and BOOST_EN have 100 kΩ pull-downs |
+| LED_DATA, LED_EN, BOOST_EN | P1.05, P1.06, P1.07 (48–50) LF | LED_DATA (named LED_SDB until D-63) carries the addressable-LED data since D-58 (switch-board contact 18, WS2812 timing from PWM or I2S); LED_EN and BOOST_EN static outputs; LED_EN and BOOST_EN have 100 kΩ pull-downs |
 | LED_FAULT, CHG_INT | P0.26 (7), P0.23 (41) | Open-drain inputs, 10 kΩ pull-ups. Moved from P1.10/P1.11 for routing (D-35), LED_FAULT from P0.28 (D-47), CHG_INT from P1.08 to the front row above the charger (D-51) |
 | FG_ALRT | P1.00 (56) | Open-drain input, 10 kΩ pull-up; inner front row, towards the fuel gauge (D-43). SWO is not used |
 | HAPTIC_EN | P0.25 (6) | Haptic pads J503 (CORE-064); from the back pad row north like LED_FAULT (D-50) |
@@ -184,11 +181,13 @@ PPK2 measurements on rev A replace these estimates (CORE-008, SYS-03).
 
 ## 9. PCB
 
-**Owner's compact layout (D-59, D-62, work in progress since 2026-12-02):** the owner places and routes the core
-by hand on branch `p1/core-owner-compact`. The BMD-341 lies lengthwise, the USB block sits in about 10.5 mm
-behind it and the power parts in front of it; the outline is **14.25 × 58.85 mm** (left edge on the castellated
-holes, right edge just outside the crystal Y201, front edge just behind R312). The castellated contacts run in
-one row along the left edge (D-62). Still to place: battery connector J101, NTC pads J102, the test points, SWD
+**Owner's compact layout (D-59, D-62, D-63, work in progress since 2026-12-02):** the owner places and routes
+the core by hand on branch `p1/core-owner-compact`. The BMD-341 lies lengthwise, the USB block sits in about
+10.5 mm behind it and the power parts in front of it; the outline is **15.75 × 58.85 mm** (left edge on the
+castellated holes, right edge just outside the crystal Y201, front edge just behind R312). The castellated
+contacts run in one row along the left edge (D-62): 20 contacts at y 2.0…30.5 mm from the back edge, the scan
+bus level with the module (D-63). D-63 also widened the board by 1.5 mm on the left (14.25 mm before) as a
+routing channel between the contacts and the parts. Still to place: battery connector J101, NTC pads J102, the test points, SWD
 and haptic pads. `tools/gen_pcb.py` and `route_pcb.py` still describe the 19 × 80 mm strip below: do not run
 them on the owner's board, they would overwrite it.
 
@@ -200,9 +199,9 @@ completely, so it grew to 17 mm (D-45), to 18 mm when the last two connections w
 - **Outline:** **19 × 80 mm strip**, 4 layers, JLCPCB impedance-controlled stackup, **1.0 mm** thick. It sits
   right of the key area, its back end level with the switch board's back edge.
 - **Edges:**
-  - Left edge: **33 castellated contacts**. Since D-62 in one row: 0.6 mm plated half holes on the edge,
-    1.5 mm pitch, copper 1.0 mm along the edge reaching 1.0 mm into the board, contact 1 at 2.0 mm and
-    contact 33 at 50.0 mm from the back end. (On the 19 × 80 mm strip described here they were 0.8 mm holes at
+  - Left edge: **20 castellated contacts** (D-63; 33 until then). Since D-62 in one row: 0.6 mm plated half
+    holes on the edge, 1.5 mm pitch, copper 1.0 mm along the edge reaching 1.0 mm into the board, contact 1 at
+    2.0 mm and contact 20 at 30.5 mm from the back end. (On the 19 × 80 mm strip described here they were 0.8 mm holes at
     2.0 mm pitch, copper reaching 1.8 mm in, in two groups at y = 1…33 and 48…78 mm with the module across
     the full width between them.) Pinout and positions: switch-board contract.
   - Back edge: USB-C port A, a long-body receptacle (HX TYPE-C 16P L10.0) whose mouth stands 3.9 mm proud of
@@ -322,8 +321,8 @@ Before ordering:
   pack NTC (NTC/GND), the underglow strip (LED/DAT/GND), later a haptic driver (V5/3V0/GND/SDA/SCL/EN).
 - **TS3USB221A (C128396):** stock was not listed by the parts search; check it in the BOM step and pick the
   second source named in §4 if it is out.
-- **Joining the boards:** the owner solders the 33 castellated contacts to the switch board's matching edge row
-  (both boards flat on the bench, edges butted, back edges level). Solder all three VBUS_B and LED_5V contacts.
+- **Joining the boards:** the owner solders the 20 castellated contacts to the switch board's matching edge row
+  (both boards flat on the bench, edges butted, back edges level). Solder both VBUS_B and both LED_5V contacts.
 
 ### Custom footprints
 
@@ -337,7 +336,7 @@ KiCad's API and drawn with its pad numbers to compare against the source drawing
 | Hirose_FH34SRJ-24S | Hirose catalogue p. 3–4 | First rev A layout only (FFC to the switch board, replaced by the castellated edge, D-41) |
 | USB_C_Receptacle_HX_TYPE-C-16P_L10.0 | HX TYPE-C 16P L10.0 drawing (LCSC C41427495) | 16 SMD pads at the drawing's pitch, two NPTH pegs Ø0.65 mm at ±2.89 mm, four shell slots (0.6 × 1.7 and 0.6 × 1.4 mm); board edge line 5.0 mm from the pegs, so the mouth stands 3.9 mm proud of the edge |
 | Texas_RUX_VQFN-HR-12_2x2.5mm | TPS2121 datasheet, RUX0012A land pattern | Eight 0.2 × 0.6 mm signal pads at 0.5 mm pitch, four 1.05 × 0.4 mm power pads (IN1, IN2, two OUT) |
-| Castellated_1x33_P1.50mm_Edge_1-33 | Switch-board contract (D-62), JLCPCB castellated-hole rules (hole ≥ 0.6 mm, ≥ 0.6 mm between holes, recommended ≥ 0.8 mm; > 2 mm from a corner) | 0.6 mm plated holes centred on the board edge, 1.5 mm pitch (0.9 mm between holes), copper 1.0 × 1.5 mm reaching 1.0 mm into the board (the outer 0.5 mm is milled away); one row of 33. Replaced `Castellated_1x33_P2.00mm_Edge_1-17_18-33` (0.8 mm holes, 2.0 mm pitch, 1.8 mm into the board, two groups) |
+| Castellated_1x20_P1.50mm_Edge_1-20 | Switch-board contract (D-62, D-63), JLCPCB castellated-hole rules (hole ≥ 0.6 mm, ≥ 0.6 mm between holes, recommended ≥ 0.8 mm; > 2 mm from a corner) | 0.6 mm plated holes centred on the board edge, 1.5 mm pitch (0.9 mm between holes), copper 1.0 × 1.5 mm reaching 1.0 mm into the board (the outer 0.5 mm is milled away); one row of 20. Replaced `Castellated_1x33_P1.50mm_Edge_1-33` (D-62, 33 contacts), which had replaced `Castellated_1x33_P2.00mm_Edge_1-17_18-33` (0.8 mm holes, 2.0 mm pitch, 1.8 mm into the board, two groups) |
 | WirePads_Switch, _NTC, _Underglow; WireGrid_SWD, _Haptic | D-43 | Rows of 1.3 × 1.8 mm SMD pads at 2.0 mm pitch, or 3 × 2 grids of 1.2 × 1.4 mm pads at 2.0 × 2.8 mm, for soldering wires, each labelled on the silkscreen; copper only, excluded from BOM and position files |
 
 ## 10. Rev A verification plan

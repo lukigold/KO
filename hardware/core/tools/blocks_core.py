@@ -17,8 +17,8 @@ BLOCKS = [
      "USB_A_DP/DN as a pair (0.2 mm, gap 0.2 mm), J301 -> U301 -> U304, no stubs, no vias if possible. "
      "VBUS_A 0.6 mm to U303. U301/U302 GND pins: via straight down to the GND plane."),
     ("B02", "Port B CC resistors", ["R311", "R312"],
-     "Same job as R301/R302, for USB-C port B on the switch board. The CC lines arrive at contacts 21 and 23.",
-     "Short tracks from contacts 21/23; GND via next to each resistor."),
+     "Same job as R301/R302, for USB-C port B on the switch board. The CC lines arrive at contacts 7 and 11.",
+     "Short tracks from contacts 7/11; GND via next to each resistor."),
     ("B03", "VBUS mux TPS2121", ["U303", "C301", "C303"] + R(303, 309),
      "Chooses which port powers the keyboard: port A while it has more than 4.0 V, else port B. Cuts a port off "
      "above 5.57 V and limits the current to 3.5 A. R303/R304 set the 4.0 V priority, R305-R308 the over-voltage "
@@ -64,7 +64,7 @@ BLOCKS = [
     ("B12", "LED rail switch AP22653", ["U106", "R113", "R114", "R115", "C117", "C118"],
      "Switches V5 to LED_5V for all LEDs; off by default (R114), current limit 1.7 A (R113). R115 pulls up "
      "the fault line to the radio.",
-     "V5 in, LED_5V out 0.6 mm. C118 at the output, LED_5V then to contacts 14-16 and the underglow pads."),
+     "V5 in, LED_5V out 0.6 mm. C118 at the output, LED_5V then to contacts 19-20 and the underglow pads."),
     ("B13", "Radio module BMD-341", ["U201", "C201", "C202", "C203"],
      "The brain: nRF52840 microcontroller with Bluetooth and antenna, pre-certified. Scans the keys, talks USB, "
      "runs the LEDs. C201/C202 decouple 3V0, C203 its USB supply (VBUS).",
@@ -74,9 +74,9 @@ BLOCKS = [
      "Low-power clock for Bluetooth timing in sleep. C204/C205 are its load capacitors.",
      "XL1/XL2 as short as possible, next to the module; GND around it; no other track under the crystal."),
     ("B15", "Switch-board contacts", ["J401", "C401", "C402"],
-     "33 castellated half holes on the left edge, soldered to the switch board: rows, column chain, I2C, LED "
-     "data, 3V0, LED_5V and USB-C port B. C401 (3V0) and C402 (LED_5V) buffer the supplies at the contacts.",
-     "LED_5V (14-16) and VBUS_B (1-3) 0.6 mm; ROW and COL lines 0.15 mm; nothing crosses the edge pads."),
+     "20 castellated half holes in one row on the left edge, soldered to the switch board: serial scan bus, I2C, "
+     "LED data, 3V0, LED_5V and USB-C port B (D-63). C401 (3V0) and C402 (LED_5V) buffer the supplies at the contacts.",
+     "LED_5V (19-20) and VBUS_B (2-3) 0.6 mm; scan bus 0.15 mm, beside the module; nothing crosses the edge pads."),
     ("B16", "SWD pads", ["J501"],
      "Pads for a debug probe: first flash and recovery (3V0, SWCLK, SWDIO, GND, NRESET).",
      "Thin tracks; keep the pads free for soldering wires."),

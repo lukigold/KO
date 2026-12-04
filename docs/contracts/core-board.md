@@ -17,7 +17,7 @@ Switch boards and modules change; the core board does not.
 | Power | Charger with power path, fuel gauge, NTC, power switch (off-board, on solder pads), 3.0 V system rail, switched 5 V rail for LEDs and modules (from USB, or boost converter on battery) |
 | USB | 2 × USB-C receptacles on the back edge: port A on the core board, port B on the switch board (D-41), both long-body receptacles through the case wall. From rev A: VBUS priority mux (port A first) and a 2:1 data switch, so either port can be the computer port. From rev B: CC role logic per port, 7-port USB 2.0 HS hub, current-limited accessory-port switch |
 | Module ports | 4 × module side interfaces (left, right, back, front) per [module-interface.md](module-interface.md) |
-| Switch board | Castellated contact row (33 contacts) per [switch-board.md](switch-board.md); the core board is a strip soldered to the switch board's right edge |
+| Switch board | Castellated contact row (20 contacts) per [switch-board.md](switch-board.md); the core board is a strip soldered to the switch board's right edge |
 | Service | SWD access, test points, reserved footprint for a future body haptic driver |
 
 **Revisions:** rev A (P1) = MCU, power, both USB-C ports as computer ports (port B through the switch board), switch-board contacts;

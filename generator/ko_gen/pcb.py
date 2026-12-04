@@ -115,6 +115,16 @@ def placements(b) -> dict:
     P["R1"] = (rx - 5.0, cy - 4.0, 90, "B")
     P["U3"] = (rx + b.regs * 8.5, cy, 0, "B")
     P["C3"] = (rx + b.regs * 8.5, cy - 4.0, 0, "B")
+    lx = cx - 16.0                                                 # row chain on the other side of the switch (D-63)
+    for i in range(b.row_regs):
+        P[f"U{20 + i}"] = (lx - i * 8.5, cy, 0, "B")
+        P[f"C{20 + i}"] = (lx - i * 8.5, cy - 6.5, 0, "B")
+    px = lx - b.row_regs * 8.5 + 2.0                               # row pull-downs and the KEY_INT diode OR beside it
+    for r in range(b.rows):
+        P[f"R{30 + r}"] = (px - (r // 6) * 2.0, cy - 4.0 + (r % 6) * 1.6, 0, "B")
+    for i in range((b.rows + 1) // 2):
+        P[f"D{20 + i}"] = (px - 2.0 * ((b.rows + 5) // 6) - 2.5 - (i // 3) * 3.5, cy - 3.8 + (i % 3) * 3.8, 0, "B")
+    P["R6"] = (px - 2.0 * ((b.rows + 5) // 6) - 2.5, cy + 6.5, 0, "B")
     return P
 
 
@@ -182,7 +192,7 @@ def build(b, outdir: pathlib.Path) -> None:
         if ref == "J1":
             fp.SetExcludedFromBOM(True)
             fp.SetExcludedFromPosFiles(True)
-        if ref.startswith("SW"):            # sockets: assembled by JLCPCB if stocked, else by hand (SWB-010)
+        if ref.startswith("SW") or ref == "J1":   # sockets (JLCPCB or by hand, SWB-010) and the edge contacts
             fp.Reference().SetVisible(False)
         elif ref[:1] in "RCD" and not ref.startswith("D5"):
             fp.Reference().SetVisible(False)
@@ -238,9 +248,13 @@ def build(b, outdir: pathlib.Path) -> None:
               for k in sorted(b.keys, key=lambda k: k.ref)}
     groups.update({f"Underglow {i + 1}": [f"D{500 + i + 1}", f"C{500 + i + 1}"] for i in range(len(b.glow))})
     groups.update({
-        "USB-C port B (receptacle, ESD) -> core contacts 1-6, 21, 23": ["J2", "U1", "U2"],
+        "USB-C port B (receptacle, ESD) -> core contacts 1-7, 11": ["J2", "U1", "U2"],
         "Column shift registers 74HC595": [f"U{10 + i}" for i in range(b.regs)] + [f"C{10 + i}" for i in range(b.regs)]
                                           + ["R1"],
+        "Row shift registers 74HC165, pull-downs, KEY_INT": [f"U{20 + i}" for i in range(b.row_regs)]
+                                          + [f"C{20 + i}" for i in range(b.row_regs)]
+                                          + [f"R{30 + r}" for r in range(b.rows)]
+                                          + [f"D{20 + i}" for i in range((b.rows + 1) // 2)] + ["R6"],
         "Descriptor EEPROM": ["U3", "C3"],
         "LED data buffer (contact 18 -> first LED)": ["U4", "R2", "R5", "C4", "C5"],
         "Core contacts (castellated)": ["J1"],

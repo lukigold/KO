@@ -1,5 +1,6 @@
 key,lcsc,mfr,package,stock,basic,description,checked
 U_74HC595,C431479,74HC595D(BJ),SOIC-16,,no,"8-bit shift register, 2-6 V",2026-11-29
+U_74HC165,C5613,"74HC165D,653",SOIC-16,165907,no,"8-bit parallel-in shift register, 2-6 V (rows, D-63); second source SN74HC165DR C61060",2026-12-04
 U_24C02,C283436,M24C02-WDW6TP,TSSOP-8,,no,"2 kbit I2C EEPROM, 1.7-5.5 V, E0-E2 address pins",2026-11-29
 U_AHCT125,C7484,SN74AHCT1G125DBVR,SOT-23-5,,no,"single buffer, TTL input (3.0 V logic -> 5 V)",2026-11-29
 U_USBLC6,C5261088,USBLC6-2SC6,SOT-23-6,,no,USB ESD protection,2026-11-29
@@ -8,8 +9,11 @@ J_CHOC_SOCKET,,Kailh CPG135001S30,SMD,,no,Choc v1/v2 hot-swap socket; not in the
 LED_SK6812,C5149201,SK6812MINI-E,SMD 3.2x2.8,,no,"reverse-mount RGB LED with IC, 3.7-5.5 V",2026-11-29
 LED_EC20,C2909058,SK6812-EC20,SMD 2x2,,no,"RGB LED with IC, 3.7-5.5 V (D-60)",2026-11-29
 D_1N4148W,C81598,1N4148W,SOD-123,4143105,yes,150mA 1A 1V@50mA 1uA@75V 400mW 4ns 75V Independent SOD-123 Switching Diodes ROHS,2026-11-29
+D_BAT54C,C37704,"BAT54C,215",SOT-23,342530,no,"dual Schottky, common cathode (KEY_INT diode OR, D-63); second source BAT54CLT1G C14308",2026-12-04
 R_33_0402,C25105,0402WGF330JTCE,0402,basic,yes,-55℃~+155℃ 33Ω 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402 Chip Resistor - Surface M,2026-11-29
+R_47k_0402,C25792,0402WGF4702TCE,0402,basic,yes,-55℃~+155℃ 47kΩ 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402 Chip Resistor - Surface ,2026-12-04
 R_330_0402,C25104,0402WGF3300TCE,0402,basic,yes,-55℃~+155℃ 330Ω 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402 Chip Resistor - Surface ,2026-11-29
 R_100k_0402,C25741,0402WGF1003TCE,0402,basic,yes,-55℃~+155℃ 100kΩ 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402 Chip Resistor - Surface,2026-11-29
+R_470k_0402,C25790,0402WGF4703TCE,0402,unknown,no,-55℃~+155℃ 470kΩ 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402 Chip Resistor - Surface,2026-12-04
 C_100n_0402,C1525,CL05B104KO5NNNC,0402,basic,yes,100nF 16V X7R ±10% 0402 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS,2026-11-29
 C_10u_0805,C15850,CL21A106KAYNNNE,0805,basic,yes,10uF 25V X5R ±10% 0805 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS,2026-11-29

@@ -23,8 +23,12 @@
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
 			(property "Reference" "C"
 				(at 0.635 2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
 				(effects
 					(font
 						(size 1.27 1.27)
@@ -34,6 +38,8 @@
 			)
 			(property "Value" "C"
 				(at 0.635 -2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
 				(effects
 					(font
 						(size 1.27 1.27)
@@ -43,47 +49,57 @@
 			)
 			(property "Footprint" ""
 				(at 0.9652 -3.81 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
 				(effects
 					(font
 						(size 1.27 1.27)
 					)
-					(hide yes)
 				)
 			)
-			(property "Datasheet" "~"
+			(property "Datasheet" ""
 				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
 				(effects
 					(font
 						(size 1.27 1.27)
 					)
-					(hide yes)
 				)
 			)
 			(property "Description" "Unpolarized capacitor"
 				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
 				(effects
 					(font
 						(size 1.27 1.27)
 					)
-					(hide yes)
 				)
 			)
 			(property "ki_keywords" "cap capacitor"
 				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
 				(effects
 					(font
 						(size 1.27 1.27)
 					)
-					(hide yes)
 				)
 			)
 			(property "ki_fp_filters" "C_*"
 				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
 				(effects
 					(font
 						(size 1.27 1.27)
 					)
-					(hide yes)
 				)
 			)
 			(symbol "C_0_1"
@@ -118,7 +134,7 @@
 				(pin passive line
 					(at 0 3.81 270)
 					(length 2.794)
-					(name "~"
+					(name ""
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -136,7 +152,7 @@
 				(pin passive line
 					(at 0 -3.81 90)
 					(length 2.794)
-					(name "~"
+					(name ""
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -165,8 +181,12 @@
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
 			(property "Reference" "Y"
 				(at 0 3.81 0)
+				(show_name no)
+				(do_not_autoplace no)
 				(effects
 					(font
 						(size 1.27 1.27)
@@ -175,6 +195,8 @@
 			)
 			(property "Value" "Crystal"
 				(at 0 -3.81 0)
+				(show_name no)
+				(do_not_autoplace no)
 				(effects
 					(font
 						(size 1.27 1.27)
@@ -183,47 +205,57 @@
 			)
 			(property "Footprint" ""
 				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
 				(effects
 					(font
 						(size 1.27 1.27)
 					)
-					(hide yes)
 				)
 			)
-			(property "Datasheet" "~"
+			(property "Datasheet" ""
 				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
 				(effects
 					(font
 						(size 1.27 1.27)
 					)
-					(hide yes)
 				)
 			)
 			(property "Description" "Two pin crystal"
 				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
 				(effects
 					(font
 						(size 1.27 1.27)
 					)
-					(hide yes)
 				)
 			)
 			(property "ki_keywords" "quartz ceramic resonator oscillator"
 				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
 				(effects
 					(font
 						(size 1.27 1.27)
 					)
-					(hide yes)
 				)
 			)
 			(property "ki_fp_filters" "Crystal*"
 				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
 				(effects
 					(font
 						(size 1.27 1.27)
 					)
-					(hide yes)
 				)
 			)
 			(symbol "Crystal_0_1"
@@ -341,8 +373,12 @@
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
 			(property "Reference" "R"
 				(at 2.032 0 90)
+				(show_name no)
+				(do_not_autoplace no)
 				(effects
 					(font
 						(size 1.27 1.27)
@@ -351,6 +387,8 @@
 			)
 			(property "Value" "R"
 				(at 0 0 90)
+				(show_name no)
+				(do_not_autoplace no)
 				(effects
 					(font
 						(size 1.27 1.27)
@@ -359,47 +397,57 @@
 			)
 			(property "Footprint" ""
 				(at -1.778 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
 				(effects
 					(font
 						(size 1.27 1.27)
 					)
-					(hide yes)
 				)
 			)
-			(property "Datasheet" "~"
+			(property "Datasheet" ""
 				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
 				(effects
 					(font
 						(size 1.27 1.27)
 					)
-					(hide yes)
 				)
 			)
 			(property "Description" "Resistor"
 				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
 				(effects
 					(font
 						(size 1.27 1.27)
 					)
-					(hide yes)
 				)
 			)
 			(property "ki_keywords" "R res resistor"
 				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
 				(effects
 					(font
 						(size 1.27 1.27)
 					)
-					(hide yes)
 				)
 			)
 			(property "ki_fp_filters" "R_*"
 				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
 				(effects
 					(font
 						(size 1.27 1.27)
 					)
-					(hide yes)
 				)
 			)
 			(symbol "R_0_1"
@@ -419,7 +467,7 @@
 				(pin passive line
 					(at 0 3.81 270)
 					(length 1.27)
-					(name "~"
+					(name ""
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -437,7 +485,7 @@
 				(pin passive line
 					(at 0 -3.81 90)
 					(length 1.27)
-					(name "~"
+					(name ""
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1756,7 +1804,7 @@
 			(embedded_fonts no)
 		)
 		(symbol "ko:PWR_3V0"
-			(power)
+			(power global)
 			(pin_numbers
 				(hide yes)
 			)
@@ -1767,17 +1815,23 @@
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
 			(property "Reference" "#PWR"
 				(at 0 -3.81 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
 				(effects
 					(font
 						(size 1.27 1.27)
 					)
-					(hide yes)
 				)
 			)
 			(property "Value" "3V0"
 				(at 0 3.556 0)
+				(show_name no)
+				(do_not_autoplace no)
 				(effects
 					(font
 						(size 1.27 1.27)
@@ -1786,38 +1840,46 @@
 			)
 			(property "Footprint" ""
 				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
 				(effects
 					(font
 						(size 1.27 1.27)
 					)
-					(hide yes)
 				)
 			)
 			(property "Datasheet" ""
 				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
 				(effects
 					(font
 						(size 1.27 1.27)
 					)
-					(hide yes)
 				)
 			)
 			(property "Description" "Power port 3V0"
 				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
 				(effects
 					(font
 						(size 1.27 1.27)
 					)
-					(hide yes)
 				)
 			)
 			(property "ki_keywords" "global power"
 				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
 				(effects
 					(font
 						(size 1.27 1.27)
 					)
-					(hide yes)
 				)
 			)
 			(symbol "PWR_3V0_0_1"
@@ -1865,7 +1927,7 @@
 				(pin power_in line
 					(at 0 0 90)
 					(length 0)
-					(name "~"
+					(name ""
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1884,7 +1946,7 @@
 			(embedded_fonts no)
 		)
 		(symbol "ko:PWR_VBUS"
-			(power)
+			(power global)
 			(pin_numbers
 				(hide yes)
 			)
@@ -1895,17 +1957,23 @@
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
 			(property "Reference" "#PWR"
 				(at 0 -3.81 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
 				(effects
 					(font
 						(size 1.27 1.27)
 					)
-					(hide yes)
 				)
 			)
 			(property "Value" "VBUS"
 				(at 0 3.556 0)
+				(show_name no)
+				(do_not_autoplace no)
 				(effects
 					(font
 						(size 1.27 1.27)
@@ -1914,38 +1982,46 @@
 			)
 			(property "Footprint" ""
 				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
 				(effects
 					(font
 						(size 1.27 1.27)
 					)
-					(hide yes)
 				)
 			)
 			(property "Datasheet" ""
 				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
 				(effects
 					(font
 						(size 1.27 1.27)
 					)
-					(hide yes)
 				)
 			)
 			(property "Description" "Power port VBUS"
 				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
 				(effects
 					(font
 						(size 1.27 1.27)
 					)
-					(hide yes)
 				)
 			)
 			(property "ki_keywords" "global power"
 				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
 				(effects
 					(font
 						(size 1.27 1.27)
 					)
-					(hide yes)
 				)
 			)
 			(symbol "PWR_VBUS_0_1"
@@ -1993,7 +2069,7 @@
 				(pin power_in line
 					(at 0 0 90)
 					(length 0)
-					(name "~"
+					(name ""
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -2012,7 +2088,7 @@
 			(embedded_fonts no)
 		)
 		(symbol "power:GND"
-			(power)
+			(power global)
 			(pin_numbers
 				(hide yes)
 			)
@@ -2023,17 +2099,23 @@
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
 			(property "Reference" "#PWR"
 				(at 0 -6.35 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
 				(effects
 					(font
 						(size 1.27 1.27)
 					)
-					(hide yes)
 				)
 			)
 			(property "Value" "GND"
 				(at 0 -3.81 0)
+				(show_name no)
+				(do_not_autoplace no)
 				(effects
 					(font
 						(size 1.27 1.27)
@@ -2042,38 +2124,46 @@
 			)
 			(property "Footprint" ""
 				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
 				(effects
 					(font
 						(size 1.27 1.27)
 					)
-					(hide yes)
 				)
 			)
 			(property "Datasheet" ""
 				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
 				(effects
 					(font
 						(size 1.27 1.27)
 					)
-					(hide yes)
 				)
 			)
 			(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
 				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
 				(effects
 					(font
 						(size 1.27 1.27)
 					)
-					(hide yes)
 				)
 			)
 			(property "ki_keywords" "global power"
 				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
 				(effects
 					(font
 						(size 1.27 1.27)
 					)
-					(hide yes)
 				)
 			)
 			(symbol "GND_0_1"
@@ -2099,7 +2189,7 @@
 				(pin power_in line
 					(at 0 0 270)
 					(length 0)
-					(name "~"
+					(name ""
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -2118,7 +2208,7 @@
 			(embedded_fonts no)
 		)
 	)
-	(text "BMD-341 (nRF52840) in normal (LV) mode: VCC = VCCH = 3.0 V. USB PHY powered from VBUS (pin 66).\nPins marked (LF) are 'standard drive, low frequency I/O only': used for rows and static signals. SPI, I2C and UART use full-speed pins.\n32.768 kHz crystal ECS-.327-12.5-34B (CL 12.5 pF) with 18 pF load capacitors. I2C pull-ups 4.7 kOhm to 3V0.\nPCB blocks: B13 radio module + decoupling, B14 crystal, B08 I2C pull-ups."
+	(text "BMD-341 (nRF52840) in normal (LV) mode: VCC = VCCH = 3.0 V. USB PHY powered from VBUS (pin 66).\nPins marked (LF) are 'standard drive, low frequency I/O only': used for static signals only. SPI, I2C and UART use full-speed pins.\n32.768 kHz crystal ECS-.327-12.5-34B (CL 12.5 pF) with 18 pF load capacitors. I2C pull-ups 4.7 kOhm to 3V0.\nPCB blocks: B13 radio module + decoupling, B14 crystal, B08 I2C pull-ups."
 		(exclude_from_sim no)
 		(at 20.32 15.24 0)
 		(effects
@@ -2518,37 +2608,9 @@
 		(at 35.56 74.93)
 		(uuid "4aedcdbb-b594-50de-a304-961155d854bf")
 	)
-	(wire
-		(pts
-			(xy 35.56 77.47)
-			(xy 33.02 77.47)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "37a6d98f-0f07-57cc-9326-bb6c618e5dd4")
-	)
-	(global_label "ROW4"
-		(shape passive)
-		(at 33.02 77.47 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "e97fbad4-41b8-5540-8031-6156834d7a10")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 33.02 77.47 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
+	(no_connect
+		(at 35.56 77.47)
+		(uuid "667b1bfe-7574-5e2f-9c81-12edf9d22a03")
 	)
 	(no_connect
 		(at 35.56 80.01)
@@ -2562,37 +2624,9 @@
 		(at 35.56 85.09)
 		(uuid "b7c1c45d-e8ab-5ea6-a664-148bc3e9e71b")
 	)
-	(wire
-		(pts
-			(xy 35.56 87.63)
-			(xy 33.02 87.63)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "16a5f5ac-0a3c-5b2f-951f-36e0ae3cdd50")
-	)
-	(global_label "ROW3"
-		(shape passive)
-		(at 33.02 87.63 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "6245f235-1626-557e-9dd6-053a0ea557ac")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 33.02 87.63 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
+	(no_connect
+		(at 35.56 87.63)
+		(uuid "f6026046-81e6-50ef-b81d-99c2970cd21f")
 	)
 	(wire
 		(pts
@@ -2626,101 +2660,17 @@
 			)
 		)
 	)
-	(wire
-		(pts
-			(xy 35.56 92.71)
-			(xy 33.02 92.71)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "0b1ea96e-dce8-5382-973c-7657de22db8a")
+	(no_connect
+		(at 35.56 92.71)
+		(uuid "03e45563-09fe-54d9-aaba-209c166e3913")
 	)
-	(global_label "ROW7"
-		(shape passive)
-		(at 33.02 92.71 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "8509fd37-6e52-5d3b-a686-357c671f7dcf")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 33.02 92.71 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
+	(no_connect
+		(at 35.56 95.25)
+		(uuid "f10b7105-aaa8-53df-a330-aab562742d25")
 	)
-	(wire
-		(pts
-			(xy 35.56 95.25)
-			(xy 33.02 95.25)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "226e61fb-bc58-51ed-b681-841572353fb8")
-	)
-	(global_label "ROW6"
-		(shape passive)
-		(at 33.02 95.25 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "8bf0c4aa-8c17-5e53-9060-1a7737961805")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 33.02 95.25 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 35.56 97.79)
-			(xy 33.02 97.79)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "cb151cf4-421b-5852-b9cb-eba7441e8e91")
-	)
-	(global_label "ROW5"
-		(shape passive)
-		(at 33.02 97.79 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "0d4260d3-d7b9-5a96-abb2-22445d88dd9a")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 33.02 97.79 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
+	(no_connect
+		(at 35.56 97.79)
+		(uuid "d826ba3f-c816-5c5e-80fa-6ea34b346691")
 	)
 	(no_connect
 		(at 35.56 100.33)
@@ -2737,7 +2687,7 @@
 		)
 		(uuid "781f8e7e-cef0-5334-871c-a79a4181c98a")
 	)
-	(global_label "RSV_MISO"
+	(global_label "SCAN_MISO"
 		(shape passive)
 		(at 33.02 102.87 180)
 		(fields_autoplaced yes)
@@ -2833,7 +2783,7 @@
 		)
 		(uuid "783356b2-07a0-5406-bbb8-af9a94cf8eca")
 	)
-	(global_label "COL_DAT"
+	(global_label "SCAN_MOSI"
 		(shape passive)
 		(at 33.02 110.49 180)
 		(fields_autoplaced yes)
@@ -2865,7 +2815,7 @@
 		)
 		(uuid "f7c64e77-89e7-5e24-a51d-1ac84d1c3c93")
 	)
-	(global_label "COL_LAT"
+	(global_label "SCAN_LAT"
 		(shape passive)
 		(at 33.02 113.03 180)
 		(fields_autoplaced yes)
@@ -2897,7 +2847,7 @@
 		)
 		(uuid "a852afd0-adb9-5f21-9bb1-16b2a08deee4")
 	)
-	(global_label "COL_CLK"
+	(global_label "SCAN_CLK"
 		(shape passive)
 		(at 33.02 115.57 180)
 		(fields_autoplaced yes)
@@ -2961,7 +2911,7 @@
 		)
 		(uuid "388f928a-aa37-5e45-adb9-fa94fe61aac5")
 	)
-	(global_label "RSV_INT"
+	(global_label "KEY_INT"
 		(shape passive)
 		(at 33.02 120.65 180)
 		(fields_autoplaced yes)
@@ -3154,69 +3104,13 @@
 			)
 		)
 	)
-	(wire
-		(pts
-			(xy 71.12 77.47)
-			(xy 73.66 77.47)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "3a2aff68-3f00-5a2a-a254-61548bd79d22")
+	(no_connect
+		(at 71.12 77.47)
+		(uuid "63927809-fbdb-5b3e-b0a4-03962848bea6")
 	)
-	(global_label "ROW0"
-		(shape passive)
-		(at 73.66 77.47 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "20dd1cf0-390f-5a1c-9642-f710edf8f83b")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 73.66 77.47 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 71.12 80.01)
-			(xy 73.66 80.01)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "0829745a-a8f5-5884-8cf1-addb1e6ea2c9")
-	)
-	(global_label "ROW1"
-		(shape passive)
-		(at 73.66 80.01 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "1bccfb47-19bc-509c-922c-eccb0d77e17f")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 73.66 80.01 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
+	(no_connect
+		(at 71.12 80.01)
+		(uuid "45373c30-4090-5313-ad08-6ffef3d367aa")
 	)
 	(no_connect
 		(at 71.12 82.55)
@@ -3237,7 +3131,7 @@
 		)
 		(uuid "f4b3d30a-53f7-5ac4-8389-a387b70bb510")
 	)
-	(global_label "LED_SDB"
+	(global_label "LED_DATA"
 		(shape passive)
 		(at 73.66 87.63 0)
 		(fields_autoplaced yes)
@@ -3350,37 +3244,9 @@
 		(at 71.12 110.49)
 		(uuid "e2e6694b-5af6-5a73-b352-569494f418de")
 	)
-	(wire
-		(pts
-			(xy 71.12 113.03)
-			(xy 73.66 113.03)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "c92381eb-9615-5c0c-89e1-794c85c3ae29")
-	)
-	(global_label "ROW2"
-		(shape passive)
-		(at 73.66 113.03 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "8b85a63e-2ad1-5617-8ad8-18246c66637b")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 73.66 113.03 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
+	(no_connect
+		(at 71.12 113.03)
+		(uuid "15760614-58f7-5823-846e-8a1b9da732f8")
 	)
 	(wire
 		(pts
