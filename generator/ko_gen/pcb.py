@@ -13,6 +13,7 @@ import json
 import pathlib
 import subprocess
 import tempfile
+import zlib
 
 import pcbnew
 
@@ -160,6 +161,9 @@ def build(b, outdir: pathlib.Path) -> None:
     tree = export_netlist(outdir, b.slug)
     pcb_path = outdir / f"{b.slug}.kicad_pcb"
     board = pcbnew.NewBoard(str(pcb_path))
+    # GEN-004: every item created from here on gets its UUID from a generator seeded by the board's slug, so the
+    # same layout gives the same file (pcbnew would otherwise draw random UUIDs, and it orders footprints by UUID)
+    pcbnew.KIID.SeedGenerator(zlib.crc32(b.slug.encode()))
     board.SetCopperLayerCount(4)
     board.GetDesignSettings().SetBoardThickness(mm(1.6))
     tb = board.GetTitleBlock()
