@@ -13,10 +13,15 @@ Steps (each prints what it did):
 5. Clearance fixes: vias and track corners that DRC reports are nudged by the smallest step (<= 0.2 mm) that clears.
 6. GND stitching: a via into every GND pour island, a 2.5 mm stitching grid, maze routes and via stubs for GND
    pads boxed in by other nets.
+6b. GND pins with no way to the planes (OPEN-27, D-65): U101 pin 15 gets a via inside the package (the SYS via moves
+    above pin 9, SYS and CHG_PMID re-routed on B.Cu), U303 pin 3 a via below it (VBUS_B re-routed on B.Cu), and
+    U104 pin 4, U106 pin 2, U201 pads 29 / 30 the via their pour piece lacked (CC1_B re-routed).
 7. Labels: designators in Univers Next Pro Black, 0.9 mm, clear of pads and courtyards; else on the Fab layer.
+7b. Silkscreen fixes (D-65): board texts onto the board, BAT+ / BAT- off the edge, labels DRC finds too thin at 1.0 mm,
+    colliding footprint outlines trimmed.
 Pours refilled, board saved. Steps can be run alone: third argument, e.g. "labels" or "sync,pours".
 
-The owner's tracks are left as they are, except where steps 1 and 4 say otherwise.
+The owner's tracks are left as they are, except where steps 1, 4a and 6b say otherwise.
 Run with KiCad's Python (numpy needed for the maze router), e.g. on macOS:
     /Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3 \
         hardware/core/tools/d64_owner_finish.py hardware/core/ko-core.kicad_pcb <ko-core.net>
@@ -37,7 +42,7 @@ HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parent.parent / "tools"))
 PCB, NETLIST = sys.argv[1], sys.argv[2]
-STEPS = set(sys.argv[3].split(",")) if len(sys.argv) > 3 else {"sync", "pours", "fanout", "route", "fixes", "stitch", "labels"}
+STEPS = set(sys.argv[3].split(",")) if len(sys.argv) > 3 else {"sync", "pours", "fanout", "route", "fixes", "stitch", "gndpins", "labels", "silkfix"}
 LIB = str(HERE.parent / "lib" / "ko.pretty")
 KICAD_CLI = shutil.which("kicad-cli") or "/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli"
 
@@ -458,6 +463,7 @@ def move_node_to(net, a, c):
 
 
 def add_path(net, layer, width, pts):
+    out = []
     for a, c in zip(pts, pts[1:]):
         t = pcbnew.PCB_TRACK(b)
         t.SetStart(P(*a))
@@ -466,6 +472,8 @@ def add_path(net, layer, width, pts):
         t.SetLayer(layer)
         t.SetNet(net_(net))
         b.Add(t)
+        out.append(t)
+    return out
 
 
 def net_(name):
@@ -720,6 +728,251 @@ def step_gnd_pads():
         gnd_via_stub(ref, num)
 
 
+# --------------------------------------------------------------------------- 6b. walled-in GND pins (OPEN-27)
+def drop(it):
+    KEEP.append(it)
+    b.Remove(it)
+
+
+def find_via(net, x, y, tol=0.012):
+    return next((v for v in b.GetTracks() if v.GetClass() == "PCB_VIA" and v.GetNetname() == net
+                 and math.hypot(pcbnew.ToMM(v.GetPosition().x) - x, pcbnew.ToMM(v.GetPosition().y) - y) < tol), None)
+
+
+def find_line(net, a, c, tol=0.012):
+    for d in b.GetDrawings():
+        if d.IsOnCopperLayer() and d.GetNetname() == net and d.GetShapeStr() == "Line":
+            s0 = (pcbnew.ToMM(d.GetStart().x), pcbnew.ToMM(d.GetStart().y))
+            e0 = (pcbnew.ToMM(d.GetEnd().x), pcbnew.ToMM(d.GetEnd().y))
+            for u, v in ((s0, e0), (e0, s0)):
+                if math.hypot(u[0] - a[0], u[1] - a[1]) < tol and math.hypot(v[0] - c[0], v[1] - c[1]) < tol:
+                    return d
+    return None
+
+
+def via_stub(net, xy, pad_xy, width=0.15, add=True):
+    """A 0.45 / 0.2 mm via of `net` at xy tied to the pad centre by a straight F.Cu stub. Added (and returned) only
+    if both keep the board clearances to all copper (is_clear); else None."""
+    items = copper()
+    v = pcbnew.PCB_VIA(b)
+    v.SetWidth(mm(0.45))
+    v.SetDrill(mm(0.2))
+    v.SetNet(net_(net))
+    v.SetPosition(P(*xy))
+    t = pcbnew.PCB_TRACK(b)
+    t.SetWidth(mm(width))
+    t.SetLayer(pcbnew.F_Cu)
+    t.SetNet(net_(net))
+    t.SetStart(P(*pad_xy))
+    t.SetEnd(P(*xy))
+    if not (is_clear(v, items) and is_clear(t, items)):
+        return None
+    if add:
+        b.Add(v)
+        b.Add(t)
+    return [v, t]
+
+
+def gnd_via_at(x, y, pad_xy, width=0.2):
+    return via_stub("GND", (x, y), pad_xy, width) is not None
+
+
+def route_b(net, start, goal, widths=(0.6, 0.5), box=None, detour=None):
+    """Maze route on B.Cu from start to goal (mm); In2 is offered only as the router's second layer, a via costs
+    too much to be taken. A route longer than `detour` times the straight distance is refused. Returns the added
+    tracks and the width, or (None, None)."""
+    import maze
+    code = net_(net).GetNetCode()
+    for w in widths:
+        r = maze.Router(b, box or (OX, OY, OX + W, OY + H), [pcbnew.B_Cu, pcbnew.In2_Cu], clearance=0.16,
+                        hole_clearance=0.27, pitch=0.025)
+        path, _ = r.route(code, [(*start, 0)], [(*goal, 0)], w / 2, 0.3, 0.3, margin=6.0, via_cost=1e6)
+        if path and all(l == 0 for _, _, l in path):
+            pts = r.simplify(path, code, w / 2)[0][0][1]
+            pts = [start] + pts[1:-1] + [goal]             # grid cells -> the exact end points
+            k = 1
+            while k < len(pts) - 1:                        # drop points on a straight line
+                (x0, y0), (x1, y1), (x2, y2) = pts[k - 1], pts[k], pts[k + 1]
+                if abs((x1 - x0) * (y2 - y0) - (y1 - y0) * (x2 - x0)) < 1e-6:
+                    del pts[k]
+                else:
+                    k += 1
+            length = sum(math.hypot(c[0] - a[0], c[1] - a[1]) for a, c in zip(pts, pts[1:]))
+            if detour and length > detour * math.hypot(goal[0] - start[0], goal[1] - start[1]):
+                continue
+            return add_path(net, pcbnew.B_Cu, w, pts), w
+    return None, None
+
+
+def track_on(net, layer, a, c, tol=0.012):
+    for t in b.GetTracks():
+        if t.GetClass() == "PCB_TRACK" and t.GetNetname() == net and t.GetLayer() == layer:
+            s0 = (pcbnew.ToMM(t.GetStart().x), pcbnew.ToMM(t.GetStart().y))
+            e0 = (pcbnew.ToMM(t.GetEnd().x), pcbnew.ToMM(t.GetEnd().y))
+            for u, v in ((s0, e0), (e0, s0)):
+                if math.hypot(u[0] - a[0], u[1] - a[1]) < tol and math.hypot(v[0] - c[0], v[1] - c[1]) < tol:
+                    return t
+    return None
+
+
+def step_gnd_pins():
+    """OPEN-27: GND pins with no way out to the GND planes: U101 pin 15 (charger), U303 pin 3 (TPS2121), and
+    U104 pin 4 (boost), U106 pin 2, U201 pins 29 / 30 (radio module), whose pour pieces had no via."""
+    # U101: inside the package outline there is room for two vias side by side, but not with the owner's SYS via
+    # where it was and CHG_PMID's B.Cu diagonal under it. Pin 15 gets a GND via, pin 9 (SYS, walled in by pin 8,
+    # the L-shaped corner pad 10 and the VBAT copper below) its own via a little lower and to the right; SYS (to
+    # the north at (103.105, 121.133) and to the via at (103.405, 123.503)) and CHG_PMID (via (101.075, 121.72)
+    # to via (102.305, 119.578)) are re-routed on B.Cu with the maze router.
+    B, PM = pcbnew.B_Cu, "/Battery and charger/CHG_PMID"
+    old = [find_line("SYS", (102.005, 123.003), (102.005, 122.203)), find_via("SYS", 102.035, 122.203),
+           track_on("SYS", B, (103.105, 121.133), (102.035, 122.203)),
+           track_on("SYS", B, (103.335, 123.503), (102.035, 122.203)),
+           track_on("SYS", B, (103.405, 123.503), (103.335, 123.503)),
+           track_on(PM, B, (101.075, 121.720), (101.457, 121.720)),
+           track_on(PM, B, (101.457, 121.720), (102.355, 120.822)),
+           track_on(PM, B, (102.355, 120.822), (102.355, 119.628)),
+           track_on(PM, B, (102.355, 119.628), (102.305, 119.578))]
+    if any(o is None for o in old):
+        print("  U101: owner copper not where expected, left as it is:", [o is None for o in old])
+    else:
+        for o in old:
+            drop(o)
+        p15, p9 = (102.005, 121.128), (102.005, 123.028)
+        grid = [(101.8 + i * 0.025, 121.6 + j * 0.025) for i in range(18) for j in range(38)]
+        g_ok = [q for q in grid if via_stub("GND", q, p15, add=False)]
+        s_ok = [q for q in grid if via_stub("SYS", q, p9, add=False)]
+        pairs = sorted(((g, s) for g in g_ok for s in s_ok if math.hypot(g[0] - s[0], g[1] - s[1]) > 0.61),
+                       key=lambda gs: -math.hypot(gs[0][0] - gs[1][0], gs[0][1] - gs[1][1]))
+        box = (OX, 116.0, OX + W, 127.0)
+        legs = [("SYS", None, (103.105, 121.133)), ("SYS", None, (103.405, 123.503)), (PM, (101.075, 121.720), (102.305, 119.578))]
+        done = False
+        # first pass: CHG_PMID (USB input, up to 3 A, CORE-003) and SYS in the owner's 0.6 mm; then 0.5 mm allowed
+        # CHG_PMID's diagonal passes up-left of the GND via: lower-right GND via spots first for 0.6 mm
+        by_pmid = sorted(pairs, key=lambda gs: -(gs[0][0] + gs[0][1]))
+        for need, order in (({"SYS": (0.6, 0.5), PM: (0.6,)}, by_pmid), ({"SYS": (0.6, 0.5), PM: (0.6, 0.5)}, pairs)):
+            for g, s in order[:60]:
+                gv = via_stub("GND", g, p15)
+                sv = gv and via_stub("SYS", s, p9)
+                if not sv:
+                    for it in gv or []:
+                        drop(it)
+                    continue
+                added, widths = gv + sv, []
+                for net, a, c in legs:
+                    tr, w = route_b(net, a or s, c, widths=need[net], box=box)
+                    if tr is None:
+                        break
+                    added += tr
+                    widths.append(w)
+                if len(widths) == 3:
+                    print(f"  U101.15: GND via at ({g[0]:.3f}, {g[1]:.3f}); pin 9 SYS via at ({s[0]:.3f}, {s[1]:.3f});"
+                          f" SYS {widths[0]} / {widths[1]} mm and CHG_PMID {widths[2]} mm re-routed on B.Cu")
+                    done = True
+                    break
+                for it in added:
+                    drop(it)
+            if done:
+                break
+        if not done:
+            for o in old:
+                b.Add(o)
+            print("  U101.15: no room found, owner copper restored")
+    # U303: the VBUS_B track on B.Cu that walls pin 3 in is re-routed (maze router) around a GND via below pin 3
+    t = find_track("VBUS_B", (101.785, 83.703), (104.555, 83.703))
+    t2 = find_track("VBUS_B", (104.555, 83.703), (104.755, 83.903))
+    if t is None or t2 is None:
+        print("  U303: VBUS_B track not where expected, left as it is")
+        return
+    drop(t)
+    drop(t2)
+    # C303 pad 2 has two GND vias; the one at (103.045, 84.903) (and its stub) goes, so that 0.6 mm fits past
+    # the new via (the pad keeps its track to the via at (103.005, 85.453))
+    extra = [find_via("GND", 103.045, 84.903), track_on("GND", pcbnew.F_Cu, (103.345, 84.903), (103.045, 84.903))]
+    if all(extra) and track_on("GND", pcbnew.F_Cu, (103.355, 84.903), (103.005, 85.453)):
+        for it in extra:
+            drop(it)
+    pad = (102.305, 82.953)
+    cands = sorted(((102.305 + dx * 0.025, 82.953 + dy * 0.025) for dx in range(-8, 9) for dy in range(12, 40)),
+                   key=lambda q: math.hypot(q[0] - pad[0], q[1] - pad[1]))
+    # the VBUS_B via beside pin 2 may step aside (its F.Cu stub from pin 2 follows) to make room; VBUS_B (USB
+    # input, up to 3 A) is first tried in the owner's 0.6 mm, then 0.5 mm
+    home, goal = (101.785, 83.703), (104.755, 83.903)
+    vb = find_via("VBUS_B", *home)
+    moves = sorted(((dx * 0.025, dy * 0.025) for dx in range(-12, 5) for dy in range(-4, 13)), key=lambda d: math.hypot(*d))
+    box = (OX, 80.0, OX + W, 88.0)
+    for need, tries in (((0.6,), 40), ((0.6, 0.5), 3)):
+        start = home
+        for dx, dy in moves:
+            q = (home[0] + dx, home[1] + dy)
+            move_node_to("VBUS_B", start, q)
+            start = q
+            stubs = [e for e, _ in node_items(vb.GetNetCode(), vb.GetPosition())[1]]
+            items = copper()
+            if not (is_clear(vb, items) and all(is_clear(e, items) for e in stubs)):
+                continue
+            for c in cands:
+                gv = via_stub("GND", c, pad, width=0.15)
+                if not gv:
+                    continue
+                tr, w = route_b("VBUS_B", start, goal, widths=need, box=box, detour=1.5)
+                if tr:
+                    print(f"  U303.3: GND via at ({c[0]:.3f}, {c[1]:.3f}); VBUS_B via moved to ({start[0]:.3f},"
+                          f" {start[1]:.3f}); VBUS_B re-routed on B.Cu, {w} mm, {len(tr)} segments")
+                    break
+                for it in gv:
+                    drop(it)
+                tries -= 1
+                break                                      # next via position
+            else:
+                continue
+            if tr or tries <= 0:
+                break
+        if tr:
+            break
+        move_node_to("VBUS_B", start, home)
+    if not tr:
+        b.Add(t)
+        b.Add(t2)
+        print("  U303.3: no room for the GND via, owner copper restored")
+    # GND pads whose pour piece had no via, reported by DRC only as an unconnected zone piece
+    for ref, num in (("U104", "4"), ("U106", "2")):
+        gnd_via_stub(ref, num, reach=1.5)
+    # U201 (radio module) pads 29 and 30: one via between them; CC1_B on B.Cu re-routed below it
+    old = [track_on("CC1_B", pcbnew.B_Cu, (99.080, 87.586), (99.982, 88.488)),
+           track_on("CC1_B", pcbnew.B_Cu, (99.982, 88.488), (105.520, 88.488))]
+    if any(o is None for o in old):
+        print("  U201: CC1_B not where expected, left as it is")
+        return
+    for o in old:
+        drop(o)
+    p29, p30 = (100.755, 88.653), (99.655, 88.653)
+    spot = None
+    for q in sorted(((100.205 + dx * 0.025, 88.60 + dy * 0.0125) for dx in range(-8, 9) for dy in range(0, 12)),
+                    key=lambda q: abs(q[0] - 100.205) + abs(q[1] - 88.653)):
+        added = via_stub("GND", q, p30, width=0.2)
+        if not added:
+            continue
+        t = pcbnew.PCB_TRACK(b)
+        t.SetWidth(mm(0.2))
+        t.SetLayer(pcbnew.F_Cu)
+        t.SetNet(net_("GND"))
+        t.SetStart(P(*p29))
+        t.SetEnd(P(*q))
+        if is_clear(t, copper()):
+            b.Add(t)
+            spot = q
+            break
+        for it in added:
+            drop(it)
+    tr, w = route_b("CC1_B", (99.080, 87.586), (105.520, 88.488), widths=(0.15,), box=(OX, 84.0, OX + W, 93.0)) if spot else (None, None)
+    if not tr:
+        for o in old:
+            b.Add(o)
+        print("  U201.29/30: no room, CC1_B restored")
+        return
+    print(f"  U201.29/30: GND via at ({spot[0]:.3f}, {spot[1]:.3f}); CC1_B re-routed below it, {len(tr)} segments")
+
+
 # ----------------------------------------------------------------------------------------------- 7. labels
 FONT = "Univers Next Pro"         # the owner's typeface (assembly layer)
 SILK_FONT = os.environ.get("KO_SILK_FONT", "Univers Next Pro Medium")   # + bold = the Black cut (upright)
@@ -827,6 +1080,110 @@ def step_labels():
     print(f"  {n} designators on the silkscreen; {len(on_fab)} on the assembly drawing only: {', '.join(sorted(on_fab))}")
 
 
+BOARD_TEXTS = ("JLCJLCJLCJLC", "CERN-OHL-S-2.0", "KO core rev A")
+
+
+def step_silkfix():
+    """Silkscreen left over from the 19 x 80 mm strip and labels DRC flags: the board texts (JLCPCB order-number
+    placeholder, licence, board name) sat 26 mm below the board and go onto free bottom silkscreen; BAT+ / BAT-
+    move off the board edge; labels whose Univers strokes come out too thin (DRC text_thickness) get bigger;
+    U105 and U201 move their designators off their own outline. Each text goes to the nearest spot clear of pads,
+    other silkscreen and the board edge (vias are tented: text may cross them); a text with no room stays put."""
+    edge = b.GetBoardEdgesBoundingBox()
+    edge.Inflate(-mm(0.3))
+
+    def boxes(silk, skip):
+        cu = pcbnew.B_Cu if silk == pcbnew.B_SilkS else pcbnew.F_Cu
+        out = []
+        for f in b.GetFootprints():
+            out += [pd.GetBoundingBox() for pd in f.Pads() if pd.IsOnLayer(cu)]
+            for g in list(f.GraphicalItems()) + [f.Reference()]:
+                if g.GetLayer() == silk and g.m_Uuid.AsString() != skip:
+                    if g.GetClass() != "PCB_FIELD" or g.IsVisible():
+                        out.append(g.GetBoundingBox())
+        out += [d.GetBoundingBox() for d in b.GetDrawings() if d.GetLayer() == silk and d.m_Uuid.AsString() != skip]
+        return out
+
+    def place(t, near, rots=(0, 90), reach=25.0, sizes=(None,), margin=0.15):
+        obs = boxes(t.GetLayer(), t.m_Uuid.AsString())
+        keep = (t.GetPosition(), t.GetTextAngleDegrees(), t.GetTextSize())
+        n = int(reach * 10)
+        cands = sorted(((dx * 0.1, dy * 0.1) for dx in range(-n, n + 1) for dy in range(-n, n + 1)),
+                       key=lambda d: math.hypot(*d))
+        for h in sizes:
+            if h:
+                hh, ww = h if isinstance(h, tuple) else (h, h * SILK_W)
+                t.SetTextSize(pcbnew.VECTOR2I(mm(ww), mm(hh)))
+            for dx, dy in cands:
+                for rot in rots:
+                    t.SetTextAngleDegrees(rot)
+                    t.SetPosition(P(near[0] + dx, near[1] + dy))
+                    bb = t.GetBoundingBox()
+                    if not edge.Contains(bb):
+                        continue
+                    g = pcbnew.BOX2I(bb.GetOrigin(), bb.GetSize())
+                    g.Inflate(mm(margin))
+                    if not any(g.Intersects(o) for o in obs):
+                        return True
+        t.SetPosition(keep[0])
+        t.SetTextAngleDegrees(keep[1])
+        t.SetTextSize(keep[2])
+        return False
+
+    def report(t, ok):
+        x, y = pcbnew.ToMM(t.GetPosition().x), pcbnew.ToMM(t.GetPosition().y)
+        print(f"  {t.GetText()!r}: " + (f"({x:.2f}, {y:.2f}), {t.GetTextAngleDegrees():.0f} deg, "
+                                         f"{pcbnew.ToMM(t.GetTextHeight()):.1f} mm" if ok else "no room, left as it was"))
+
+    def here(t):
+        return pcbnew.ToMM(t.GetPosition().x), pcbnew.ToMM(t.GetPosition().y)
+
+    # upright, side by side in the free middle of the bottom, well apart from the designators
+    for d in b.GetDrawings():
+        if d.GetClass() == "PCB_TEXT" and d.GetLayer() == pcbnew.B_SilkS and d.GetText() in BOARD_TEXTS:
+            set_face(d, SILK_FONT, SILK_BOLD)
+            d.SetTextSize(pcbnew.VECTOR2I(mm(LABEL_H * SILK_W), mm(LABEL_H)))
+            d.SetPosition(P(OX - 50, OY))                 # out of the way while the others are placed
+    for d in b.GetDrawings():
+        if d.GetClass() == "PCB_TEXT" and d.GetLayer() == pcbnew.B_SilkS and d.GetText() in BOARD_TEXTS:
+            report(d, place(d, (OX + W - 4.2, OY + 26.0), rots=(90,), margin=0.35))
+    thin = ((1.0, 1.0), (1.1, 1.0), (1.2, 1.1))     # (height, width): wider glyphs keep thicker stems
+    for f in b.GetFootprints():
+        ref = f.GetReference()
+        if ref in ("C106", "TP506", "TP516", "TP509"):
+            report(f.Reference(), place(f.Reference(), here(f.Reference()), reach=3.0, sizes=thin))
+        if ref in ("U105", "U201"):
+            report(f.Reference(), place(f.Reference(), here(f.Reference()), reach=3.0))
+        for g in f.GraphicalItems():
+            if g.GetClass() == "PCB_TEXT" and g.GetLayer() in (pcbnew.F_SilkS, pcbnew.B_SilkS):
+                if ref == "J101":                         # no room below the pads: just above its own pad
+                    pad = next(pd for pd in f.Pads() if pd.GetNumber() == ("1" if "+" in g.GetText() else "2"))
+                    px, py = pcbnew.ToMM(pad.GetPosition().x), pcbnew.ToMM(pad.GetPosition().y)
+                    side = -1 if "+" in g.GetText() else 1   # else upright on the outer side of its pad
+                    report(g, place(g, (px, py - 1.65), rots=(0,), reach=0.5)
+                           or place(g, (px + side * 1.35, py), rots=(90,), reach=0.6)
+                           or place(g, (px + side * 2.1, py + 0.3), rots=(0,), reach=0.6))
+                if ref == "J503" and g.GetText() == "V5":
+                    report(g, place(g, here(g), rots=(g.GetTextAngleDegrees(),), reach=1.5, sizes=thin))
+    # footprint outlines the owner's tight placement makes collide (silk_overlap / silk_over_copper)
+    for f in b.GetFootprints():
+        ref = f.GetReference()
+        for g in list(f.GraphicalItems()):
+            if g.GetClass() != "PCB_SHAPE" or g.GetLayer() not in (pcbnew.F_SilkS, pcbnew.B_SilkS):
+                continue
+            if ref == "R108":                          # wedged between the pin-1 marks of U104 and U106; no polarity
+                f.Remove(g)
+                KEEP.append(g)
+            elif ref == "U104" and g.GetShapeStr() == "Polygon":
+                pad = next(pd for pd in b.FindFootprintByReference("R108").Pads() if pd.GetNumber() == "2")
+                if g.GetBoundingBox().GetTop() < pad.GetBoundingBox().GetBottom() + mm(0.08):
+                    g.Move(P(0, 0.1) - P(0, 0))        # pin-1 mark 0.1 mm off R108 pad 2, still above pin 1
+            elif ref in ("TP522", "TP523") and g.GetShapeStr() == "Circle":
+                pad = next(iter(f.Pads()))             # the ring sat on the pad edge
+                g.SetRadius(pad.GetSize(pcbnew.B_Cu).x // 2 + mm(0.16))
+    print("  R108 outline removed, U104 pin-1 mark 0.1 mm lower, TP522 / TP523 rings 0.15 mm wider")
+
+
 def fill():
     pcbnew.ZONE_FILLER(b).Fill(b.Zones())
 
@@ -860,6 +1217,12 @@ if "stitch" in STEPS:
     step_gnd_route(pitch=0.025, clr=0.158)
     step_gnd_pads()
     step_stitch(grid=False)
+if "gndpins" in STEPS:
+    print("6b. walled-in GND pins")
+    step_gnd_pins()
+if "silkfix" in STEPS:
+    print("7b. silkscreen fixes")
+    step_silkfix()
 fill()
 b.Save(PCB)
 print("saved", PCB)
