@@ -105,7 +105,7 @@ switch board, so neither the number of rows nor the number of columns ever chang
 |---|---|---|---|
 | ~~SWB-001~~ | ~~Each key position shall accept both a Kailh MX hot-swap socket and a Kailh Choc (v1/v2) hot-swap socket.~~ Superseded by SWB-017 (D-57). | P1 | T |
 | SWB-002 | Key pitch shall be 19.05 mm. | P1 | I |
-| SWB-003 | Keys 2u and wider shall have stabilizer footprints for both MX-style and Choc stabilizers. | P1 | I |
+| ~~SWB-003~~ | ~~Keys 2u and wider shall have stabilizer footprints for both MX-style and Choc stabilizers.~~ Superseded by SWB-025 (D-67). | P1 | I |
 | SWB-004 | Each key shall have one reverse-mount RGB LED placed for the switches' light windows; if one position cannot serve both families, Choc takes priority (OPEN-12). | P1 | T |
 | ~~SWB-005~~ | ~~LEDs shall be driven by I2C matrix LED driver(s) on the switch board, with hardware shutdown and a hard power cut.~~ Superseded by SWB-020 (D-58). | P1 | M |
 | SWB-006 | Every key shall have its own diode (full n-key rollover, no ghosting). | P1 | T |
@@ -127,3 +127,4 @@ switch board, so neither the number of rows nor the number of columns ever chang
 | ~~SWB-022~~ | ~~The board's right edge shall carry the 33 castellated contacts of the core interface in one row (0.6 mm half holes, 1.5 mm pitch, copper 1.0 mm into the board, contact 1 at the back, positions as given under "Interface"), aligned so the core's back end is level with the board's back edge.~~ Superseded by SWB-024 (D-63). | P1 | I |
 | SWB-023 | Rows and columns shall both be read and driven through shift-register chains on the switch board (serial scan bus, `KEY_INT` wake line), so neither the number of rows nor of columns changes the interface or the core. | P1 | T |
 | SWB-024 | The board's right edge shall carry the 20 castellated contacts of the core interface in one row (0.6 mm half holes, 1.5 mm pitch, copper 1.0 mm into the board, contact 1 at the back, positions as given under "Interface"), aligned so the core's back end is level with the board's back edge. | P1 | I |
+| SWB-025 | Keys 2u and longer shall have MX-style (Cherry) PCB-mount stabilizer holes, vertical for tall keys and the ISO enter (D-67). | P1 | I |

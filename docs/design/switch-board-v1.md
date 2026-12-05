@@ -53,8 +53,7 @@ the control parts; designators that would land on another part moved to the part
 
 ## 5. Open items
 
-- **OPEN-28:** stabilizers are MX-style (Cherry) PCB-mount holes; the Choc stabilizer footprint and the 6 u spacing
-  need the maker drawing of the owner's stabilizer.
+- **OPEN-28:** the 6 u stabilizer spacing (±47.625 mm, Cherry's table) needs confirming with the owner's stabilizer.
 - **OPEN-12:** LED position checked against Choc v1/v2 light windows when the key footprint is drawn.
 - Kailh CPG1350 socket: not in the JLCPCB catalogue (checked 2026-11-29); consign the sockets to JLCPCB or
   solder them by hand (SWB-010 allows both).
@@ -76,9 +75,9 @@ each part's package matches its footprint. The single source of truth for the sw
 
 Stock counts were not re-read in bulk; re-check them in the JLCPCB order screen before ordering (last single checks:
 SK6812MINI-E 137 k, 74HC595D(BJ) 38.9 k, M24C02 9.4 k, 74AHCT1G125 23 k, HX TYPE-C 16 k).
-- Stabilizers (SWB-003, D-66): every key 2 u or longer gets a board-only footprint `ST<n>` (`Stabilizer_MX_<u>`,
+- Stabilizers (SWB-025, D-66, D-67: MX-style only, owner's choice): every key 2 u or longer gets a board-only footprint `ST<n>` (`Stabilizer_MX_<u>`,
   `_Vertical` for 2 u tall keys and the ISO enter) with MX-style PCB-mount holes: 3.05 mm at −7.0 mm and 4.0 mm at
   +8.24 mm from the switch centre, wire spacing ±11.9 mm (2–2.75 u), ±19.05 (3 u), ±47.625 (6 u), ±50.0 (6.25 u),
   ±57.15 (7 u). Source: KiCad `Button_Switch_Keyboard` `SW_Cherry_MX_*_PCB` (Cherry catalogue). They clear the
-  socket pad (1.35 mm), the diode (1.7 mm) and the neighbouring key. Choc stabilizer holes: OPEN-28.
+  socket pad (1.35 mm), the diode (1.7 mm) and the neighbouring key. The 6 u spacing is still to be confirmed (OPEN-28).
 - Mounting / soft-mount points (SWB-012): with the plate design (P1 mechanical).

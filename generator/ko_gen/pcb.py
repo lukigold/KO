@@ -337,7 +337,7 @@ def build(b, outdir: pathlib.Path) -> None:
             if pa.y > pk.y:
                 fp.SetOrientationDegrees(rot + 180)
 
-    for k in sorted(b.keys, key=lambda k: k.ref):        # stabilizer holes (SWB-003), board-only footprints
+    for k in sorted(b.keys, key=lambda k: k.ref):        # stabilizer holes (SWB-025), board-only footprints
         st = stabilizer(board, k)
         if st is not None:
             board.Add(st)

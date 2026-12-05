@@ -3,7 +3,7 @@
 	(generator "ko-gen")
 	(generator_version "9.0")
 	(layer "F.Cu")
-	(descr "MX-style PCB-mount stabilizer holes, 7u key, wire spacing 114.3 mm (KO switch board, SWB-003)")
+	(descr "MX-style PCB-mount stabilizer holes, 7u key, wire spacing 114.3 mm (KO switch board, SWB-025)")
 	(tags "stabilizer mx cherry")
 	(property "Reference" "REF**"
 		(at 0 -10.4 0)
@@ -39,7 +39,7 @@
 			)
 		)
 	)
-	(property "Description" "MX-style PCB-mount stabilizer holes, 7u key, wire spacing 114.3 mm (KO switch board, SWB-003)"
+	(property "Description" "MX-style PCB-mount stabilizer holes, 7u key, wire spacing 114.3 mm (KO switch board, SWB-025)"
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)

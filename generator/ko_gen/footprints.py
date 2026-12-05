@@ -223,7 +223,7 @@ def copy_core(name):
 # MX-style (Cherry) PCB-mount stabilizer holes relative to the switch centre: 3.05 mm at -7.0 (towards the back)
 # and 4.0 mm at +8.24 on both sides of the switch, at the wire spacing of the key length. Source: KiCad library
 # Button_Switch_Keyboard SW_Cherry_MX_2.00u/2.25u/2.75u/6.25u_PCB, _2.00u_Vertical_PCB, _ISOEnter_PCB (Cherry MX
-# catalogue); 3u, 6u, 7u from Cherry's spacing table (D-66; OPEN-28: 6u and the Choc stabilizer to be confirmed).
+# catalogue); 3u, 6u, 7u from Cherry's spacing table (D-66, D-67: MX-style only; OPEN-28: 6u to be confirmed).
 STABS = {"2u": 11.9, "3u": 19.05, "6u": 47.625, "6.25u": 50.0, "7u": 57.15}
 
 
@@ -232,10 +232,10 @@ def stab_name(label, vertical=False):
 
 
 def stabilizer(label, spacing, vertical=False):
-    """Board-only footprint (no part, no schematic symbol) placed at the switch centre of a long key (SWB-003)."""
+    """Board-only footprint (no part, no schematic symbol) placed at the switch centre of a long key (SWB-025)."""
     name = stab_name(label, vertical)
     fp = FP(name, f"MX-style PCB-mount stabilizer holes, {label} key{' (vertical)' if vertical else ''}, "
-                  f"wire spacing {2 * spacing:g} mm (KO switch board, SWB-003)", "stabilizer mx cherry", -10.4, 10.4)
+                  f"wire spacing {2 * spacing:g} mm (KO switch board, SWB-025)", "stabilizer mx cherry", -10.4, 10.4)
     fp.items = [it.replace("(attr smd)", "(attr board_only exclude_from_pos_files exclude_from_bom)") for it in fp.items]
     for sx in (-1, 1):
         for along, dia in ((-7.0, 3.05), (8.24, 4.0)):

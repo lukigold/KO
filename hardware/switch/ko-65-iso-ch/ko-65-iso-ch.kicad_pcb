@@ -1790,7 +1790,7 @@
 		(layer "F.Cu")
 		(uuid "1d1d49fd-5f7d-48de-9a0f-39ddfdd350c3")
 		(at 231.96875 193.725)
-		(descr "MX-style PCB-mount stabilizer holes, 6.25u key, wire spacing 100 mm (KO switch board, SWB-003)")
+		(descr "MX-style PCB-mount stabilizer holes, 6.25u key, wire spacing 100 mm (KO switch board, SWB-025)")
 		(tags "stabilizer mx cherry")
 		(property "Reference" "ST63"
 			(at 0 -10.4 0)
@@ -1827,7 +1827,7 @@
 				)
 			)
 		)
-		(property "Description" "MX-style PCB-mount stabilizer holes, 6.25u key, wire spacing 100 mm (KO switch board, SWB-003)"
+		(property "Description" "MX-style PCB-mount stabilizer holes, 6.25u key, wire spacing 100 mm (KO switch board, SWB-025)"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -6269,7 +6269,7 @@
 		(layer "F.Cu")
 		(uuid "5317a6d4-726d-402a-9997-65cbbd0b3381")
 		(at 367.7 117.525)
-		(descr "MX-style PCB-mount stabilizer holes, 2u key, wire spacing 23.8 mm (KO switch board, SWB-003)")
+		(descr "MX-style PCB-mount stabilizer holes, 2u key, wire spacing 23.8 mm (KO switch board, SWB-025)")
 		(tags "stabilizer mx cherry")
 		(property "Reference" "ST14"
 			(at 0 -10.4 0)
@@ -6306,7 +6306,7 @@
 				)
 			)
 		)
-		(property "Description" "MX-style PCB-mount stabilizer holes, 2u key, wire spacing 23.8 mm (KO switch board, SWB-003)"
+		(property "Description" "MX-style PCB-mount stabilizer holes, 2u key, wire spacing 23.8 mm (KO switch board, SWB-025)"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -11762,7 +11762,7 @@
 		(layer "F.Cu")
 		(uuid "870314a7-2055-47c8-afb1-8ad34e74d955")
 		(at 374.84375 146.1)
-		(descr "MX-style PCB-mount stabilizer holes, 2u key (vertical), wire spacing 23.8 mm (KO switch board, SWB-003)")
+		(descr "MX-style PCB-mount stabilizer holes, 2u key (vertical), wire spacing 23.8 mm (KO switch board, SWB-025)")
 		(tags "stabilizer mx cherry")
 		(property "Reference" "ST29"
 			(at 0 -10.4 0)
@@ -11799,7 +11799,7 @@
 				)
 			)
 		)
-		(property "Description" "MX-style PCB-mount stabilizer holes, 2u key (vertical), wire spacing 23.8 mm (KO switch board, SWB-003)"
+		(property "Description" "MX-style PCB-mount stabilizer holes, 2u key (vertical), wire spacing 23.8 mm (KO switch board, SWB-025)"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
