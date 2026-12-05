@@ -213,7 +213,7 @@ def draw_charger_sheet(s):
 
     # ---- battery connector with the charger's BAT capacitor
     F["J101"] = (342.9, 160.02, 0)
-    T.append((312.42, 147.32, "J101 battery (pin 1 = +, check your cell)", 1.8))
+    T.append((312.42, 147.32, "J101 battery pads (1 = BAT+, 2 = BAT-)", 1.8))
     b1, b2 = pin("J101", "1"), pin("J101", "2")
     wire(b1, (314.96, b1[1]))
     hang("C108", (325.12, b1[1]), bottom="GND")
@@ -356,9 +356,9 @@ R(s, "R102", "5.23k", "R_5k23_0402", "CHG_TSB", "CHG_TS")
 R(s, "R103", "30.1k", "R_30k1_0402", "CHG_TS", "GND")
 R(s, "R104", "10k", "R_10k_0402", "CHG_CE", "GND")
 R(s, "R105", "10k", "R_10k_0402", "CHG_INT", "3V0")
-s.add("J101", "Connector_Generic_MountingPin:Conn_01x02_MountingPin", "BAT 1:+ 2:-",
-      {"1": "VBAT", "2": "GND", "MP": "GND"},
-      footprint="Connector_JST:JST_PH_S2B-PH-SM4-TB_1x02-1MP_P2.00mm_Horizontal", **lcsc("J_BAT"))
+# The LiPo leads solder to two pads (D-64): no connector to buy, no 4.5 mm tall housing on the thin strip.
+s.add("J101", "Connector_Generic:Conn_01x02", "BATTERY PADS", {"1": "VBAT", "2": "GND"},
+      footprint="ko:WirePads_Battery", in_bom=False, description="LiPo cell leads soldered to pads: 1 = +, 2 = -")
 # Solder pads for wires instead of connectors (D-43): copper only, nothing to buy or place.
 s.add("J102", "Connector_Generic:Conn_01x02", "NTC PADS", {"1": "CHG_TS", "2": "GND"},
       footprint="ko:WirePads_NTC", in_bom=False, description="Pack NTC (10 kOhm) soldered to pads")
@@ -542,7 +542,7 @@ s.add("J504", "Connector_Generic:Conn_01x03", "UNDERGLOW PADS", {
 # Nets with a wire pad (SYS, 3V0, V5, LED_5V, PWR_EN, I2C, SWD, GND) are probed there (D-43).
 for i, net in enumerate(["VBUS", None, "VBAT", None, None, "VBOOST", None, None, "USB_DP", "USB_DN",
                          None, None, None, None, None, "CHG_QON", None,
-                         None, None, None, None, "VBUS_A", None], start=1):   # VBUS_B: at contacts 1-3
+                         None, None, None, None, "VBUS_A", "GND"], start=1):   # VBUS_B: at contacts 1-3; TP523: GND beside USB-C
     if net:
         TP(s, f"TP{500 + i}", net)
 

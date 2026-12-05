@@ -365,7 +365,9 @@ WIRE_PADS = {
     "SWD": ("SWD", ["3V0", "CLK", "DIO", "GND", "RST"]),     # order of the module's SWD pins (D-46)
     "Haptic": ("HAPTIC", ["V5", "3V0", "GND", "SDA", "SCL", "EN"]),
     "Underglow": ("UNDERGLOW", ["LED", "DAT", "GND"]),
+    "Battery": ("BATTERY", ["BAT+", "BAT-"]),      # LiPo leads soldered straight to the board (D-64)
 }
+WIRE_PAD_SIZE = {"Battery": dict(pitch=2.5, w=1.5, h=2.0)}   # 26-28 AWG cell leads; fits the free strip at the front left
 
 
 def wire_pads(key, pitch=2.0, w=1.3, h=1.8):
@@ -410,7 +412,8 @@ def wire_grid(key, cols=3, px=2.0, py=2.8, w=1.2, h=1.4):
         x, y = x0 + (k % cols) * px, y0 + (k // cols) * py
         fp.pad(str(k + 1), x, y, w, h, "roundrect", 0.15, layers='"F.Cu" "F.Mask"')
         fp.text(lab, x, y - (h / 2 + 0.6), size=0.8, width=0.5)
-    fp.rect(x0 - w / 2 - 0.25, y0 - h / 2 - 1.2, -x0 + w / 2 + 0.25, -y0 + h / 2 + 0.25, "F.CrtYd", 0.05)
+    # courtyard around the copper only: the labels are silkscreen, and nothing is placed here (D-64)
+    fp.rect(x0 - w / 2 - 0.25, y0 - h / 2 - 0.25, -x0 + w / 2 + 0.25, -y0 + h / 2 + 0.25, "F.CrtYd", 0.05)
     fp.write()
 
 
@@ -423,7 +426,8 @@ if __name__ == "__main__":
     rux12()
     castellated()
     for k in WIRE_PADS:
-        wire_pads(k)
+        if k not in ("SWD", "Haptic"):
+            wire_pads(k, **WIRE_PAD_SIZE.get(k, {}))
     for k in ("SWD", "Haptic"):
         wire_grid(k)
     print("footprints written to", OUT)

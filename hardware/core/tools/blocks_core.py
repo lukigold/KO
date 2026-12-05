@@ -42,8 +42,8 @@ BLOCKS = [
      "Measures how full the battery is (percent) and reports it over I2C (address 0x36). R106 pulls up its "
      "alert line, C109 decouples.",
      "CELL/VDD track straight from the battery side (VBAT), thin is fine. C109 at the pin."),
-    ("B07", "Battery connector", ["J101"],
-     "JST-PH 2-pin socket for the LiPo cell: pin 1 +, pin 2 -.",
+    ("B07", "Battery pads", ["J101"],
+     "Two solder pads for the LiPo cell's leads (D-64): BAT+ and BAT-.",
      "VBAT 0.6 mm to the charger (C108, U101 BAT pins); several GND vias at pin 2."),
     ("B08", "I2C pull-ups", ["R201", "R202"],
      "4.7k pull-ups for the I2C bus (SDA, SCL) shared by charger, fuel gauge, switch-board EEPROM and haptic pads.",

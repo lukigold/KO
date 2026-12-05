@@ -171,204 +171,6 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Connector_Generic_MountingPin:Conn_01x02_MountingPin"
-			(pin_names
-				(offset 1.016)
-				(hide yes)
-			)
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "J"
-				(at 0 2.54 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Value" "Conn_01x02_MountingPin"
-				(at 1.27 -5.08 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify left)
-				)
-			)
-			(property "Footprint" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Datasheet" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" "Generic connectable mounting pin connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_keywords" "connector"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_fp_filters" "Connector*:*_1x??-1MP*"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "Conn_01x02_MountingPin_1_1"
-				(rectangle
-					(start -1.27 1.27)
-					(end 1.27 -3.81)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type background)
-					)
-				)
-				(rectangle
-					(start -1.27 0.127)
-					(end 0 -0.127)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(rectangle
-					(start -1.27 -2.413)
-					(end 0 -2.667)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy -1.016 -4.572)
-						(xy 1.016 -4.572)
-					)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(text "Mounting"
-					(at 0 -4.191 0)
-					(effects
-						(font
-							(size 0.381 0.381)
-						)
-					)
-				)
-				(pin passive line
-					(at -5.08 0 0)
-					(length 3.81)
-					(name "Pin_1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at -5.08 -2.54 0)
-					(length 3.81)
-					(name "Pin_2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 0 -7.62 90)
-					(length 3.048)
-					(name "MountPin"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "MP"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
 		(symbol "Device:C"
 			(pin_numbers
 				(hide yes)
@@ -3974,23 +3776,15 @@
 		)
 	)
 	(symbol
-		(lib_id "Connector_Generic_MountingPin:Conn_01x02_MountingPin")
+		(lib_id "Connector_Generic:Conn_01x02")
 		(at 342.9 160.02 0)
 		(unit 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(dnp no)
 		(uuid "f2756944-cd9d-5c7e-ac2e-553e18a570ba")
 		(property "Reference" "J101"
-			(at 342.9 154.94 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "BAT 1:+ 2:-"
 			(at 342.9 157.48 0)
 			(effects
 				(font
@@ -3998,7 +3792,15 @@
 				)
 			)
 		)
-		(property "Footprint" "Connector_JST:JST_PH_S2B-PH-SM4-TB_1x02-1MP_P2.00mm_Horizontal"
+		(property "Value" "BATTERY PADS"
+			(at 342.9 166.37 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "ko:WirePads_Battery"
 			(at 342.9 160.02 0)
 			(effects
 				(font
@@ -4016,25 +3818,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
-			(at 342.9 160.02 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "LCSC" "C54582899"
-			(at 342.9 160.02 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "MPN" "XY-S2B-PH-SM4-TB"
+		(property "Description" "LiPo cell leads soldered to pads: 1 = +, 2 = -"
 			(at 342.9 160.02 0)
 			(effects
 				(font
@@ -4049,89 +3833,10 @@
 		(pin "2"
 			(uuid "9086fc55-d1f1-5da4-b1f2-862c901a9257")
 		)
-		(pin "MP"
-			(uuid "90609e3d-0b86-56f9-9f50-5f9a700d9183")
-		)
 		(instances
 			(project "ko-core"
 				(path "/4614d36d-5410-5c37-b004-d94cd6991feb/52bae1ef-945d-5779-a4b0-4232a957e96f"
 					(reference "J101")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 342.9 167.64)
-			(xy 342.9 170.18)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "4aee4adf-0002-51e7-ad0d-e23300b75471")
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 342.9 170.18 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "7f10e1d6-7c74-5998-bf34-1910ae00dfaa")
-		(property "Reference" "#PWR0202"
-			(at 342.9 170.18 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Value" "GND"
-			(at 342.9 173.99 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 342.9 170.18 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 342.9 170.18 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" ""
-			(at 342.9 170.18 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "ec8e9b1f-08bf-527f-9f5f-bdf5a6edcd07")
-		)
-		(instances
-			(project "ko-core"
-				(path "/4614d36d-5410-5c37-b004-d94cd6991feb/52bae1ef-945d-5779-a4b0-4232a957e96f"
-					(reference "#PWR0202")
 					(unit 1)
 				)
 			)
@@ -4408,7 +4113,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "4027303f-b929-5798-b600-88641a4dfcb4")
-		(property "Reference" "#PWR0203"
+		(property "Reference" "#PWR0202"
 			(at 327.66 114.3 0)
 			(effects
 				(font
@@ -4458,7 +4163,7 @@
 		(instances
 			(project "ko-core"
 				(path "/4614d36d-5410-5c37-b004-d94cd6991feb/52bae1ef-945d-5779-a4b0-4232a957e96f"
-					(reference "#PWR0203")
+					(reference "#PWR0202")
 					(unit 1)
 				)
 			)
@@ -4484,7 +4189,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "bd601772-60f4-5763-996e-a38f8807747b")
-		(property "Reference" "#PWR0204"
+		(property "Reference" "#PWR0203"
 			(at 327.66 116.84 0)
 			(effects
 				(font
@@ -4534,7 +4239,7 @@
 		(instances
 			(project "ko-core"
 				(path "/4614d36d-5410-5c37-b004-d94cd6991feb/52bae1ef-945d-5779-a4b0-4232a957e96f"
-					(reference "#PWR0204")
+					(reference "#PWR0203")
 					(unit 1)
 				)
 			)
@@ -4624,7 +4329,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "2717e9a9-b379-5657-95d0-b4a7e29fa3d1")
-		(property "Reference" "#PWR0205"
+		(property "Reference" "#PWR0204"
 			(at 341.63 125.73 0)
 			(effects
 				(font
@@ -4674,7 +4379,7 @@
 		(instances
 			(project "ko-core"
 				(path "/4614d36d-5410-5c37-b004-d94cd6991feb/52bae1ef-945d-5779-a4b0-4232a957e96f"
-					(reference "#PWR0205")
+					(reference "#PWR0204")
 					(unit 1)
 				)
 			)
@@ -4700,7 +4405,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "a48fd45b-8aa7-5206-900a-89ec6a062b23")
-		(property "Reference" "#PWR0206"
+		(property "Reference" "#PWR0205"
 			(at 344.17 125.73 0)
 			(effects
 				(font
@@ -4750,7 +4455,7 @@
 		(instances
 			(project "ko-core"
 				(path "/4614d36d-5410-5c37-b004-d94cd6991feb/52bae1ef-945d-5779-a4b0-4232a957e96f"
-					(reference "#PWR0206")
+					(reference "#PWR0205")
 					(unit 1)
 				)
 			)
@@ -5474,7 +5179,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "0090405a-0cf0-5c94-8d07-0a6cf42685cf")
-		(property "Reference" "#PWR0207"
+		(property "Reference" "#PWR0206"
 			(at 60.96 101.6 0)
 			(effects
 				(font
@@ -5524,7 +5229,7 @@
 		(instances
 			(project "ko-core"
 				(path "/4614d36d-5410-5c37-b004-d94cd6991feb/52bae1ef-945d-5779-a4b0-4232a957e96f"
-					(reference "#PWR0207")
+					(reference "#PWR0206")
 					(unit 1)
 				)
 			)
@@ -5539,7 +5244,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "2aaadd09-2f86-513a-946d-9e7ba344d87c")
-		(property "Reference" "#PWR0208"
+		(property "Reference" "#PWR0207"
 			(at 73.66 109.22 0)
 			(effects
 				(font
@@ -5589,7 +5294,7 @@
 		(instances
 			(project "ko-core"
 				(path "/4614d36d-5410-5c37-b004-d94cd6991feb/52bae1ef-945d-5779-a4b0-4232a957e96f"
-					(reference "#PWR0208")
+					(reference "#PWR0207")
 					(unit 1)
 				)
 			)
@@ -5604,7 +5309,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "cca9541f-72c4-58fa-ad2d-9d90b879185f")
-		(property "Reference" "#PWR0209"
+		(property "Reference" "#PWR0208"
 			(at 93.98 111.76 0)
 			(effects
 				(font
@@ -5654,7 +5359,7 @@
 		(instances
 			(project "ko-core"
 				(path "/4614d36d-5410-5c37-b004-d94cd6991feb/52bae1ef-945d-5779-a4b0-4232a957e96f"
-					(reference "#PWR0209")
+					(reference "#PWR0208")
 					(unit 1)
 				)
 			)
@@ -5669,7 +5374,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "c06330e3-4784-58a8-98ad-3211cce809f2")
-		(property "Reference" "#PWR0210"
+		(property "Reference" "#PWR0209"
 			(at 109.22 111.76 0)
 			(effects
 				(font
@@ -5719,7 +5424,7 @@
 		(instances
 			(project "ko-core"
 				(path "/4614d36d-5410-5c37-b004-d94cd6991feb/52bae1ef-945d-5779-a4b0-4232a957e96f"
-					(reference "#PWR0210")
+					(reference "#PWR0209")
 					(unit 1)
 				)
 			)
@@ -5734,7 +5439,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "c772c885-ceea-5a45-abe4-8c1a7a7fe046")
-		(property "Reference" "#PWR0211"
+		(property "Reference" "#PWR0210"
 			(at 124.46 114.3 0)
 			(effects
 				(font
@@ -5784,7 +5489,7 @@
 		(instances
 			(project "ko-core"
 				(path "/4614d36d-5410-5c37-b004-d94cd6991feb/52bae1ef-945d-5779-a4b0-4232a957e96f"
-					(reference "#PWR0211")
+					(reference "#PWR0210")
 					(unit 1)
 				)
 			)
@@ -5799,7 +5504,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "204ec5b3-2bae-5760-acb6-ab3b4aca066a")
-		(property "Reference" "#PWR0212"
+		(property "Reference" "#PWR0211"
 			(at 139.7 116.84 0)
 			(effects
 				(font
@@ -5849,7 +5554,7 @@
 		(instances
 			(project "ko-core"
 				(path "/4614d36d-5410-5c37-b004-d94cd6991feb/52bae1ef-945d-5779-a4b0-4232a957e96f"
-					(reference "#PWR0212")
+					(reference "#PWR0211")
 					(unit 1)
 				)
 			)
@@ -5864,7 +5569,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "9ad21824-b73a-591a-9d64-7f1a9ffdc79f")
-		(property "Reference" "#PWR0213"
+		(property "Reference" "#PWR0212"
 			(at 167.64 127 0)
 			(effects
 				(font
@@ -5914,7 +5619,7 @@
 		(instances
 			(project "ko-core"
 				(path "/4614d36d-5410-5c37-b004-d94cd6991feb/52bae1ef-945d-5779-a4b0-4232a957e96f"
-					(reference "#PWR0213")
+					(reference "#PWR0212")
 					(unit 1)
 				)
 			)
@@ -5950,7 +5655,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "23e4e9f3-ab30-5eab-845f-25ec68dcb7d1")
-		(property "Reference" "#PWR0214"
+		(property "Reference" "#PWR0213"
 			(at 241.3 110.49 0)
 			(effects
 				(font
@@ -6000,7 +5705,7 @@
 		(instances
 			(project "ko-core"
 				(path "/4614d36d-5410-5c37-b004-d94cd6991feb/52bae1ef-945d-5779-a4b0-4232a957e96f"
-					(reference "#PWR0214")
+					(reference "#PWR0213")
 					(unit 1)
 				)
 			)
@@ -6015,7 +5720,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "2d5426a8-579c-5703-ba0d-727b61a88935")
-		(property "Reference" "#PWR0215"
+		(property "Reference" "#PWR0214"
 			(at 266.7 120.65 0)
 			(effects
 				(font
@@ -6065,7 +5770,7 @@
 		(instances
 			(project "ko-core"
 				(path "/4614d36d-5410-5c37-b004-d94cd6991feb/52bae1ef-945d-5779-a4b0-4232a957e96f"
-					(reference "#PWR0215")
+					(reference "#PWR0214")
 					(unit 1)
 				)
 			)
@@ -6080,7 +5785,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "3f7d0799-b325-5ffb-beeb-9aac3ead1362")
-		(property "Reference" "#PWR0216"
+		(property "Reference" "#PWR0215"
 			(at 279.4 120.65 0)
 			(effects
 				(font
@@ -6130,7 +5835,7 @@
 		(instances
 			(project "ko-core"
 				(path "/4614d36d-5410-5c37-b004-d94cd6991feb/52bae1ef-945d-5779-a4b0-4232a957e96f"
-					(reference "#PWR0216")
+					(reference "#PWR0215")
 					(unit 1)
 				)
 			)
@@ -6145,7 +5850,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "8c832d74-4c10-5ed3-a8ea-000ddf7ef46e")
-		(property "Reference" "#PWR0217"
+		(property "Reference" "#PWR0216"
 			(at 284.48 113.03 0)
 			(effects
 				(font
@@ -6195,7 +5900,7 @@
 		(instances
 			(project "ko-core"
 				(path "/4614d36d-5410-5c37-b004-d94cd6991feb/52bae1ef-945d-5779-a4b0-4232a957e96f"
-					(reference "#PWR0217")
+					(reference "#PWR0216")
 					(unit 1)
 				)
 			)
@@ -6210,7 +5915,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "8acaef2f-6b4d-5959-b4c8-339b1838cbe8")
-		(property "Reference" "#PWR0218"
+		(property "Reference" "#PWR0217"
 			(at 231.14 115.57 0)
 			(effects
 				(font
@@ -6260,7 +5965,7 @@
 		(instances
 			(project "ko-core"
 				(path "/4614d36d-5410-5c37-b004-d94cd6991feb/52bae1ef-945d-5779-a4b0-4232a957e96f"
-					(reference "#PWR0218")
+					(reference "#PWR0217")
 					(unit 1)
 				)
 			)
@@ -6275,7 +5980,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "c29683fa-bfed-5b6b-bf1b-2fbef80e69f6")
-		(property "Reference" "#PWR0219"
+		(property "Reference" "#PWR0218"
 			(at 236.22 133.35 0)
 			(effects
 				(font
@@ -6325,7 +6030,7 @@
 		(instances
 			(project "ko-core"
 				(path "/4614d36d-5410-5c37-b004-d94cd6991feb/52bae1ef-945d-5779-a4b0-4232a957e96f"
-					(reference "#PWR0219")
+					(reference "#PWR0218")
 					(unit 1)
 				)
 			)
@@ -6340,7 +6045,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "66e9cdc2-5f13-5107-b060-2c3d43260874")
-		(property "Reference" "#PWR0220"
+		(property "Reference" "#PWR0219"
 			(at 251.46 133.35 0)
 			(effects
 				(font
@@ -6390,7 +6095,7 @@
 		(instances
 			(project "ko-core"
 				(path "/4614d36d-5410-5c37-b004-d94cd6991feb/52bae1ef-945d-5779-a4b0-4232a957e96f"
-					(reference "#PWR0220")
+					(reference "#PWR0219")
 					(unit 1)
 				)
 			)
@@ -6405,7 +6110,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "f001674f-5242-5c1a-8db1-ddaa1e7a0736")
-		(property "Reference" "#PWR0221"
+		(property "Reference" "#PWR0220"
 			(at 269.24 130.81 0)
 			(effects
 				(font
@@ -6455,7 +6160,7 @@
 		(instances
 			(project "ko-core"
 				(path "/4614d36d-5410-5c37-b004-d94cd6991feb/52bae1ef-945d-5779-a4b0-4232a957e96f"
-					(reference "#PWR0221")
+					(reference "#PWR0220")
 					(unit 1)
 				)
 			)
@@ -6558,7 +6263,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "e4ea652e-49f8-5258-984f-3df9c4be1820")
-		(property "Reference" "#PWR0222"
+		(property "Reference" "#PWR0221"
 			(at 311.15 116.84 0)
 			(effects
 				(font
@@ -6608,7 +6313,7 @@
 		(instances
 			(project "ko-core"
 				(path "/4614d36d-5410-5c37-b004-d94cd6991feb/52bae1ef-945d-5779-a4b0-4232a957e96f"
-					(reference "#PWR0222")
+					(reference "#PWR0221")
 					(unit 1)
 				)
 			)
@@ -6623,7 +6328,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "bb73ba5d-8429-5312-91aa-8d7de24a4223")
-		(property "Reference" "#PWR0223"
+		(property "Reference" "#PWR0222"
 			(at 302.26 109.22 0)
 			(effects
 				(font
@@ -6673,7 +6378,7 @@
 		(instances
 			(project "ko-core"
 				(path "/4614d36d-5410-5c37-b004-d94cd6991feb/52bae1ef-945d-5779-a4b0-4232a957e96f"
-					(reference "#PWR0223")
+					(reference "#PWR0222")
 					(unit 1)
 				)
 			)
@@ -6688,7 +6393,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "521f6d29-6aa8-5efa-a4dc-453c4f547f7f")
-		(property "Reference" "#PWR0224"
+		(property "Reference" "#PWR0223"
 			(at 370.84 123.19 0)
 			(effects
 				(font
@@ -6738,7 +6443,7 @@
 		(instances
 			(project "ko-core"
 				(path "/4614d36d-5410-5c37-b004-d94cd6991feb/52bae1ef-945d-5779-a4b0-4232a957e96f"
-					(reference "#PWR0224")
+					(reference "#PWR0223")
 					(unit 1)
 				)
 			)
@@ -6774,7 +6479,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "18e06df2-2fad-5197-b651-02e7982e0170")
-		(property "Reference" "#PWR0225"
+		(property "Reference" "#PWR0224"
 			(at 325.12 167.64 0)
 			(effects
 				(font
@@ -6824,7 +6529,7 @@
 		(instances
 			(project "ko-core"
 				(path "/4614d36d-5410-5c37-b004-d94cd6991feb/52bae1ef-945d-5779-a4b0-4232a957e96f"
-					(reference "#PWR0225")
+					(reference "#PWR0224")
 					(unit 1)
 				)
 			)
@@ -6839,7 +6544,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "e6c64520-c528-5ba8-8fcc-8b3040979141")
-		(property "Reference" "#PWR0226"
+		(property "Reference" "#PWR0225"
 			(at 314.96 160.02 0)
 			(effects
 				(font
@@ -6889,7 +6594,7 @@
 		(instances
 			(project "ko-core"
 				(path "/4614d36d-5410-5c37-b004-d94cd6991feb/52bae1ef-945d-5779-a4b0-4232a957e96f"
-					(reference "#PWR0226")
+					(reference "#PWR0225")
 					(unit 1)
 				)
 			)
@@ -6904,7 +6609,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "9186d32a-6447-534f-9a76-634337b5ccef")
-		(property "Reference" "#PWR0227"
+		(property "Reference" "#PWR0226"
 			(at 335.28 167.64 0)
 			(effects
 				(font
@@ -6954,7 +6659,7 @@
 		(instances
 			(project "ko-core"
 				(path "/4614d36d-5410-5c37-b004-d94cd6991feb/52bae1ef-945d-5779-a4b0-4232a957e96f"
-					(reference "#PWR0227")
+					(reference "#PWR0226")
 					(unit 1)
 				)
 			)
@@ -6993,7 +6698,7 @@
 		)
 		(uuid "7d35f30e-f916-5271-b467-725db6eed431")
 	)
-	(text "J101 battery (pin 1 = +, check your cell)"
+	(text "J101 battery pads (1 = BAT+, 2 = BAT-)"
 		(exclude_from_sim no)
 		(at 312.42 147.32 0)
 		(effects

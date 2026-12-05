@@ -1,0 +1,132 @@
+(footprint "WirePads_Battery"
+	(version 20241229)
+	(generator "ko-gen")
+	(generator_version "9.0")
+	(layer "F.Cu")
+	(descr "2 solder pads for wires (BATTERY), 2.5 mm pitch, 1.5 x 2.0 mm")
+	(tags "solder pad wire")
+	(property "Reference" "REF**"
+		(at 0 -3 0)
+		(layer "F.Fab")
+		(uuid "fb697626-99cd-5bbd-872b-6ee4dea11f17")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "WirePads_Battery"
+		(at 0 3.2 0)
+		(layer "F.Fab")
+		(uuid "88eee270-c58b-505a-a555-57c01d0521e7")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "5ca1ce27-533d-5b4b-93c4-894ebdbcebab")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" "2 solder pads for wires (BATTERY), 2.5 mm pitch, 1.5 x 2.0 mm"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "a01e0871-c6a9-5520-8d26-9a4c6bff6845")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd exclude_from_pos_files exclude_from_bom)
+	(pad "1" smd roundrect
+		(at -1.25 0)
+		(size 1.5 2)
+		(layers "F.Cu" "F.Mask")
+		(roundrect_rratio 0.15)
+		(uuid "522a815e-7beb-510a-8f9b-a59fe83e5c52")
+	)
+	(fp_text user "BAT+"
+		(at -1.25 -1.7 0)
+		(layer "F.SilkS")
+		(uuid "f4be474e-7089-59c9-a5e6-da2641591dc3")
+		(effects
+			(font
+				(size 0.8 0.5)
+				(thickness 0.12)
+			)
+		)
+	)
+	(pad "2" smd roundrect
+		(at 1.25 0)
+		(size 1.5 2)
+		(layers "F.Cu" "F.Mask")
+		(roundrect_rratio 0.15)
+		(uuid "9f267444-7b87-558a-b68d-8a39c2258a57")
+	)
+	(fp_text user "BAT-"
+		(at 1.25 -1.7 0)
+		(layer "F.SilkS")
+		(uuid "cf1adeda-f912-5fdc-af9a-420b20d4b238")
+		(effects
+			(font
+				(size 0.8 0.5)
+				(thickness 0.12)
+			)
+		)
+	)
+	(fp_line
+		(start -2.25 -2.25)
+		(end 2.25 -2.25)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "47e6400d-423d-5c94-8706-302dd67b21ba")
+	)
+	(fp_line
+		(start 2.25 -2.25)
+		(end 2.25 1.25)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "fc222ab5-42c8-5d29-9b2b-22cec388acb7")
+	)
+	(fp_line
+		(start 2.25 1.25)
+		(end -2.25 1.25)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "e6ac3184-d72e-5433-8956-1d67f8da1241")
+	)
+	(fp_line
+		(start -2.25 1.25)
+		(end -2.25 -2.25)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "bc207d96-943b-565c-8d38-25fdcf1338ca")
+	)
+	(embedded_fonts no)
+)

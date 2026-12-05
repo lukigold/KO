@@ -210,7 +210,8 @@ completely, so it grew to 17 mm (D-45), to 18 mm when the last two connections w
     room beside its left pad column for the lines that pass it). Nothing else reaches the wall: the power switch is off the
     board (pads J103).
   - Front edge: the battery connector (JST PH, opening to the front), so the cable drops under the switch
-    board where the battery sits (MECH-003).
+    board where the battery sits (MECH-003). (Owner's compact layout, D-64: the cell's leads solder to pads J101,
+    BAT+ and BAT−, on the bottom side at the front left; no connector.)
 - **No antenna keep-out (D-61):** the BMD-341 drives an external antenna through its U.FL connector at the
   former antenna end, so copper may run beside and under that end (datasheet UBX-19033643 sections 5.2, 6.1).
   Keep about 3 mm above the U.FL connector free of tall parts for the mating plug and the cable.
@@ -377,7 +378,7 @@ KiCad's API and drawn with its pad numbers to compare against the source drawing
 | nRF52840 | VCC = VCCH = 3V0 (normal mode), 10 µF + 100 nF on VCC, 4.7 µF on VBUS | BMD-341 datasheet; total VBUS capacitance 6.7 µF (< 10 µF USB limit) |
 
 **Owner review checklist:**
-1. **Battery connector polarity:** J101 pin 1 = +. JST PH cells from different vendors swap polarity; check your cell before plugging in.
+1. **Battery polarity:** J101 pad BAT+ = cell +, BAT− = cell − (D-64: soldered leads, no connector). Solder one lead at a time with the other insulated, never let the bare ends touch, and fix both leads beside the pads with hot glue or Kapton tape as strain relief.
 2. **Power switch:** wired to pads J103, so it can sit anywhere in the case (OPEN-07).
 3. **Haptic driver:** solder pads J503 (V5, 3V0, GND, SDA, SCL, EN), nothing to fit (D-43). (The expansion header was dropped, D-42.)
 

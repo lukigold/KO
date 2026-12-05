@@ -11,13 +11,17 @@ from __future__ import annotations
 
 import copy
 import math
+import os
 import pathlib
 import uuid
 from dataclasses import dataclass, field
 
 from .sexpr import Str, dumps, find, find_all, parse
 
-KICAD_SYMBOLS = pathlib.Path("/usr/share/kicad/symbols")
+# KiCad's stock symbol library: $KICAD_SYMBOL_DIR, else the Linux or the macOS install location
+KICAD_SYMBOLS = next((pathlib.Path(p) for p in (os.environ.get("KICAD_SYMBOL_DIR", ""), "/usr/share/kicad/symbols",
+                      "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols") if p and pathlib.Path(p).is_dir()),
+                     pathlib.Path("/usr/share/kicad/symbols"))
 SCH_VERSION = "20250114"
 LIB_VERSION = "20241209"
 GRID = 1.27
