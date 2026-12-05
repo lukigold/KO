@@ -61,6 +61,7 @@ class Board:
     drivers: int
     width: float      # key area, mm
     depth: float
+    family: str = "choc"    # socket family: "choc" (Choc v1/v2, CPG1350) or "mx" (CPG151101S11), D-68
     source: dict = field(repr=False, default_factory=dict)
 
 
@@ -72,8 +73,10 @@ def read(path: str) -> Board:
     d = json.load(open(path))
     if d.get("format") != "ko-layout" or d.get("version") != 3:
         raise SystemExit(f"{path}: not a KO layout file v3 (GEN-012)")
-    if d["switch"]["mount"] != "hotswap" or not set(d["switch"]["types"]) <= {"choc_v1", "choc_v2"}:
-        raise SystemExit("v1 switch boards are Choc v1/v2 hot-swap only (D-57)")
+    types = set(d["switch"]["types"])
+    if d["switch"]["mount"] != "hotswap" or not types or not (types <= {"choc_v1", "choc_v2"} or types == {"mx"}):
+        raise SystemExit("switch boards are hot-swap with one socket family: Choc v1/v2 or MX (D-57, D-68)")
+    family = "mx" if types == {"mx"} else "choc"
     unit = d.get("unit_mm", U)
     keys = []
     for k in d["keys"]:
@@ -92,7 +95,7 @@ def read(path: str) -> Board:
     chain(keys if per_key else [], glow)
     drivers = 0
     return Board(d["name"], slug_of(d["name"]), keys, glow, rows, cols, math.ceil(cols / COLS_PER_REG),
-                 math.ceil(rows / ROWS_PER_REG), drivers, width, depth, d)
+                 math.ceil(rows / ROWS_PER_REG), drivers, width, depth, family, d)
 
 
 def assign_matrix(keys: list[Key], unit: float) -> int:
@@ -158,7 +161,7 @@ def chain(keys: list[Key], glow: list[Glow]) -> None:
 if __name__ == "__main__":
     import sys
     b = read(sys.argv[1])
-    print(f"{b.name}: {len(b.keys)} keys, {b.rows} rows x {b.cols} cols ({b.regs} x 74HC595, {b.row_regs} x 74HC165), "
+    print(f"{b.name} ({b.family}): {len(b.keys)} keys, {b.rows} rows x {b.cols} cols ({b.regs} x 74HC595, {b.row_regs} x 74HC165), "
           f"{len(b.glow)} underglow, key area {b.width:.2f} x {b.depth:.2f} mm")
     for r in range(b.rows):
         print(f"row {r}:", " ".join(f"{k.id}:c{k.col}/led{k.led[0]}{'t' if k.led[1] else ''}"

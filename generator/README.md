@@ -43,6 +43,9 @@ python3 generator/ko_gen/generate.py generator/examples/ko-65-iso-ch.json
 /Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3 generator/ko_gen/generate.py generator/examples/ko-65-iso-ch.json --pcb
 ```
 
+The owner's own board (75 % ISO-CH, MX, D-68) comes from `generator/examples/ko-75-iso-ch.json` the same way.
+A board takes one socket family: Choc v1 / v2 or MX alone; the generator refuses MX mixed with Choc (D-38).
+
 The first writes the schematic and runs ERC; `--pcb` (KiCad's Python, with numpy) also writes the placed PCB to
 `hardware/switch/<name>/`. Same layout file, same files. `KO_ROUTE_KEYS=1 ... --pcb --route` additionally routes
 the key matrix and the LED chain (about 4 minutes) and leaves port B, the registers, the EEPROM and the core

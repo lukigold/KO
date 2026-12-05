@@ -21,8 +21,8 @@ main keyboard to travel; modules can be bigger, but the default look is clean an
 | Switch + keycap above plate | ~8 |
 | **Total including keycaps** | **≈ 16–18 front, ≈ 20–22 back at ~2° tilt** |
 
-MX switches need ~5 mm more below the plate and ~8 mm more above it. They use the same switch board
-but need a taller top case (later variant). Exact numbers: OPEN-11.
+MX switches need ~5 mm more below the plate and ~8 mm more above it. They use the MX switch board
+(D-68: same layout, MX key footprint) and need a taller top case. Exact numbers: OPEN-11.
 
 ## Requirements
 
@@ -31,7 +31,8 @@ but need a taller top case (later variant). Exact numbers: OPEN-11.
 | MECH-001 | Height including keycaps (Choc build) shall be ≤ 18 mm front and ≤ 22 mm back; goal 20 mm at the back. | P6 | M |
 | MECH-002 | The case shall have a built-in tilt of about 2° (barely noticeable), no fold-out feet, and rubber feet. | P1 | I |
 | MECH-003 | The battery sits under the switch board. The core board is a strip beside the key area at the right, its back end at the back edge, soldered to the switch board's right edge. Both USB-C ports exit through the back edge: port A from the core board (right end), port B from the switch board (left end); both are long-body receptacles whose mouths reach through the case wall. (Changed by D-41.) | P1 | I |
-| MECH-004 | The MX variant shall reuse the switch board with a taller top case and plate. | Later | I |
+| ~~MECH-004~~ | ~~The MX variant shall reuse the switch board with a taller top case and plate.~~ Superseded by MECH-042 (D-68). | Later | I |
+| MECH-042 | The MX variant shall use the MX switch board (SWB-026, same outline and mounting rules as the Choc board of the same layout) with a taller top case and plate; numbers: OPEN-29. | Later | I |
 | MECH-010 | Final case: CNC-machined aluminium (top and bottom), anodized **dark creamy warm silver**. Physical anodizing samples shall be approved before the final order. | P6 | I |
 | MECH-011 | No transparent window, no visible status LEDs, no fold-out parts. | P1 | I |
 | MECH-012 | The case shall provide a 2.4 GHz RF path to the antenna without a bottom window (e.g. a colour-matched polymer section or plate zone near the antenna) and pass RF-011 in the final case (OPEN-06). | P1/P6 | M |

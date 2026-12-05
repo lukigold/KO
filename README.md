@@ -68,7 +68,7 @@ Every requirement has a permanent ID, a phase and a verification method.
 | Subsystem | What it is | Contract | ID prefix |
 |---|---|---|---|
 | Core board | Fixed "brain": radio MCU, battery, USB ports and hub, module ports | [core-board.md](docs/contracts/core-board.md) | `CORE` |
-| Switch board | Generated board: MX + Choc hot-swap sockets, RGB, owns the core↔switch interface | [switch-board.md](docs/contracts/switch-board.md) | `SWB` |
+| Switch board | Generated board: Choc or MX hot-swap sockets (one family per board), RGB, owns the core↔switch interface | [switch-board.md](docs/contracts/switch-board.md) | `SWB` |
 | Module interface | Open spec: magnets, contacts, power, bus, chaining, module catalog | [module-interface.md](docs/contracts/module-interface.md) | `MOD` |
 | Wireless | Bluetooth, 2.4 GHz link, dongle, automatic switching | [wireless.md](docs/contracts/wireless.md) | `RF` |
 | Firmware | Keyboard firmware (Rust, RMK-based) | [firmware.md](docs/contracts/firmware.md) | `FW` |
@@ -112,7 +112,8 @@ Verification: **T** test · **M** measurement · **I** inspection · **A** analy
 | SYS-13 | All boards and cases shall be orderable at JLCPCB/PCBWay (PCB, assembly, CNC) and repairable by hand. | P1 | I |
 | SYS-14 | Battery and all external contacts shall be protected: LiPo protection, current limits, ESD protection. | P1 | T |
 | SYS-15 | The main keyboard shall be one piece in any size the layout builder offers; the switch board is generated from the builder's KO layout file. The owner's first build is 65 % ISO-CH. | P1 | I |
-| SYS-16 | Any Kailh Choc v1 or v2 switch shall fit the v1 switch board without soldering (hot-swap), with per-key RGB under every key. | P1 | T |
+| ~~SYS-16~~ | ~~Any Kailh Choc v1 or v2 switch shall fit the v1 switch board without soldering (hot-swap), with per-key RGB under every key.~~ Superseded by SYS-17 (D-68). | P1 | T |
+| SYS-17 | Each switch board shall take one hot-swap socket family, chosen in the layout file: any Kailh Choc v1 or v2 switch on a Choc board, any MX-style switch on an MX board, without soldering and with per-key RGB under every key (D-68). | P1 | T |
 | SYS-15 | Total prototyping spend shall stay around CHF 2,000. | all | A |
 | SYS-16 | License: GPL-3.0-or-later (software), CERN-OHL-S-2.0 (hardware), CC-BY-4.0 + MIT/Apache-2.0 (module spec and its reference code). | P0 | I |
 

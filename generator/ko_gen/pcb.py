@@ -25,7 +25,8 @@ KICAD_FOOTPRINTS = next((pathlib.Path(p) for p in (os.environ.get("KICAD_FOOTPRI
                          "/Applications/KiCad/KiCad.app/Contents/SharedSupport/footprints") if p and pathlib.Path(p).is_dir()),
                         pathlib.Path("/usr/share/kicad/footprints"))
 OX, OY = 100.0, 100.0
-LED_Y = 4.7                              # per-key LED below the switch centre (Choc light window, D-58)
+# per-key LED below the switch centre: Choc light window 4.7 mm (D-58), MX light window 5.08 mm (D-68)
+LED_Y = {"choc": 4.7, "mx": 5.08}
 ML, MF, MB, MR = 1.0, 2.5, 8.0, 3.0      # key area margins: left, front (lines behind the front row), back (port B band, OPEN-24), right
 NETCLASSES = {
     "Default": {"track_width": 0.2, "clearance": 0.15, "via_diameter": 0.6, "via_drill": 0.3},
@@ -117,9 +118,10 @@ def placements(b) -> dict:
         x, y = ML + k.x, MB + k.y
         P[f"SW{k.ref}"] = (x, y, 0, "T")
         P[f"D{100 + k.ref}"] = (x + 7.6, y + 5.0, 90, "B")         # SOD-123 upright, anode north (checked below)
-        if k.led:                                                  # SK6812MINI-E under the Choc light window
-            P[f"D{300 + k.ref}"] = (x, y + LED_Y, 0 if k.led[1] else 180, "B")   # DOUT towards the next key
-            P[f"C{300 + k.ref}"] = (x, y + LED_Y + 2.6, 0, "B")
+        if k.led:                                                  # SK6812MINI-E under the switch's light window
+            ly = LED_Y[b.family]
+            P[f"D{300 + k.ref}"] = (x, y + ly, 0 if k.led[1] else 180, "B")   # DOUT towards the next key
+            P[f"C{300 + k.ref}"] = (x, y + ly + 2.6, 0, "B")
     for i, g in enumerate(b.glow):
         P[f"D{500 + i + 1}"] = (ML + g.x, MB + g.y, 0, "B")
         # 270 deg: the GND pad faces the LED's GND pad (at 90 deg the LED data-in pad sat between them, D-66)
@@ -163,18 +165,27 @@ def stab_label(u: float) -> str | None:
     return {3.0: "3u", 6.0: "6u", 6.25: "6.25u", 7.0: "7u"}.get(round(u * 4) / 4)
 
 
-def stabilizer(board, k):
-    """Board-only footprint ST<n> with the stabilizer holes of a key 2 u or longer (vertical for tall keys and the
-    ISO enter); None for shorter keys. Lengths without a known wire spacing are reported, not guessed (OPEN-28)."""
+def stab_fpid(k, report=False) -> str | None:
+    """Library id of the stabilizer footprint of a key 2 u or longer (vertical for tall keys and the ISO enter);
+    None for shorter keys. Lengths without a known wire spacing are reported, not guessed (OPEN-28)."""
     tall = (k.h >= 2 and k.h > k.w) or k.shape == "iso-enter"
     u = k.h if tall else k.w
     if u < 2:
         return None
     label = stab_label(u)
     if label is None or (tall and label != "2u"):
-        print(f"  no stabilizer known for a {u:g} u {'tall ' if tall else ''}key ({k.id}); left out (OPEN-28)")
+        if report:
+            print(f"  no stabilizer known for a {u:g} u {'tall ' if tall else ''}key ({k.id}); left out (OPEN-28)")
         return None
-    fp = footprint(f"ko-switch:Stabilizer_MX_{label}{'_Vertical' if tall else ''}")
+    return f"ko-switch:Stabilizer_MX_{label}{'_Vertical' if tall else ''}"
+
+
+def stabilizer(board, k):
+    """Board-only footprint ST<n> with the stabilizer holes of a long key, or None."""
+    fpid = stab_fpid(k, report=True)
+    if fpid is None:
+        return None
+    fp = footprint(fpid)
     fp.SetReference(f"ST{k.ref}")
     fp.Reference().SetVisible(False)
     return fp
@@ -270,6 +281,11 @@ def place_clear(board, text, spots) -> None:
 def build(b, outdir: pathlib.Path) -> None:
     tree = export_netlist(outdir, b.slug)
     pcb_path = outdir / f"{b.slug}.kicad_pcb"
+    # read every footprint first: parsing a library draws UUIDs for all its footprints, so a footprint added to a
+    # library would otherwise shift every UUID of the board (D-68)
+    for fpid in sorted({str(find(c, "footprint")[1]) for c in find_all(find(tree, "components"), "comp")}
+                       | {f for f in map(stab_fpid, b.keys) if f}):
+        footprint(fpid)
     pcbnew.KIID.SeedGenerator(0x4B4F)            # deterministic UUIDs: same layout file, same board file (GEN-004)
     board = pcbnew.NewBoard(str(pcb_path))
     board.SetCopperLayerCount(4)
@@ -362,7 +378,8 @@ def build(b, outdir: pathlib.Path) -> None:
         z.SetIslandRemovalMode(pcbnew.ISLAND_REMOVAL_MODE_ALWAYS)   # no floating copper islands
         board.Add(z)
     t = pcbnew.PCB_TEXT(board)
-    t.SetText(f"KO {b.name} v1\nCERN-OHL-S-2.0")
+    name = b.name if b.name.split()[:1] == ["KO"] else f"KO {b.name}"     # builder names start with KO already
+    t.SetText(f"{name} v1\nCERN-OHL-S-2.0")
     t.SetLayer(pcbnew.B_SilkS)
     t.SetTextSize(pcbnew.VECTOR2I(mm(1.5), mm(1.5)))
     t.SetTextThickness(mm(0.2))

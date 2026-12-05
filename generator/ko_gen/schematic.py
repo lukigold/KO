@@ -131,14 +131,17 @@ def build(b) -> Design:
     s = d.sheet("Key matrix", "key_matrix.kicad_sch", paper="A3" if width < 400 else "A2", note=(
         "Key matrix, COL2ROW (SWB-006, SWB-023): a column line (from the 74HC595 chain) feeds the socket of every key in "
         "that column; socket -> diode anode -> cathode on the row line (read through the 74HC165 chain).\n"
-        "Drawn as on the board: columns left to right, rows top to bottom. Socket = Kailh CPG1350 for Choc v1/v2."))
+        "Drawn as on the board: columns left to right, rows top to bottom. Socket = "
+        + ("Kailh CPG151101S11 for MX-style switches." if b.family == "mx" else "Kailh CPG1350 for Choc v1/v2.")))
+    key_fp, socket = (("Key_MX_Hotswap_CPG151101S11", "J_MX_SOCKET") if b.family == "mx"
+                      else ("Key_Choc_V1V2_Hotswap_CPG1350", "J_CHOC_SOCKET"))
     col_y, row_x = {}, {}
     for k in keys:
         xc, yr = X0 + DX * k.col, Y0 + DY * (k.row + 1)
         ys = yr - 10.16
         sw, dd, node = f"SW{k.ref}", f"D{100 + k.ref}", f"K_{k.id}"
         s.add(sw, "Switch:SW_Push", k.id, {"1": f"COL{k.col}", "2": node},
-              footprint=KO + "Key_Choc_V1V2_Hotswap_CPG1350", **lcsc("J_CHOC_SOCKET"))
+              footprint=KO + key_fp, **lcsc(socket))
         s.add(dd, "Device:D", "1N4148W", {"A": node, "K": f"ROW{k.row}"},
               footprint="Diode_SMD:D_SOD-123", **lcsc("D_1N4148W"))
         s.fixed[sw] = (xc + 5.08, ys, 0)                       # pin 1 at (xc, ys), pin 2 at (xc + 10.16, ys)

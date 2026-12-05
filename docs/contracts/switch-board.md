@@ -14,7 +14,8 @@ There is one switch board per layout and variant. All of them plug into the same
 
 | Variant | Status | Notes |
 |---|---|---|
-| Choc v1/v2 hot-swap, per-key RGB, optional underglow | **v1** | D-57: MX and Choc hot-swap with per-key light do not fit one key (D-38); v1 is Choc-only, in the slim case |
+| Choc v1/v2 hot-swap, per-key RGB, optional underglow | **v1** | D-57: MX and Choc hot-swap with per-key light do not fit one key (D-38); slim case |
+| MX hot-swap, per-key RGB, optional underglow | **v1** | D-68: same board with the MX key footprint and the LED under the MX light window; tall case (OPEN-29); the owner's 75 % ISO-CH build |
 | Soldered multi-footprint | Later (generator, GEN-015) | Holes for every selected switch type in one footprint, e.g. Choc v1 + v2 + MX + Gateron LP + Alps; switches are soldered |
 | Hall-effect | Later | Own board, same interface (its controller answers on the scan bus, D-63) |
 | Gateron low-profile | Later | Own board, same interface |
@@ -119,7 +120,7 @@ switch board, so neither the number of rows nor the number of columns ever chang
 | SWB-014 | Hall-effect and Gateron low-profile switch boards shall use the same connector and descriptor, declaring their variant. | Later | A |
 | SWB-015 | The board shall carry USB-C port B at its back-left corner (long-body 16-pin receptacle, ESD on D± and CC) and pass VBUS_B, D±, CC1/CC2 to the core contacts. | P1 | I/T |
 | ~~SWB-016~~ | ~~The board's right edge shall carry the 33 castellated contacts of the core interface (2.0 mm pitch, contact 1 at the back, two groups at the positions given under "Interface"), aligned so the core's back end is level with the board's back edge.~~ Superseded by SWB-022 (D-62). | P1 | I |
-| SWB-017 | Each key position shall accept a Kailh Choc v1/v2 hot-swap socket (CPG1350); the key footprint takes both switch generations (D-38). | P1 | T |
+| SWB-017 | On a Choc board, each key position shall accept a Kailh Choc v1/v2 hot-swap socket (CPG1350); the key footprint takes both switch generations (D-38). | P1 | T |
 | SWB-018 | The generator shall build a switch board for every size, style and standard the layout builder offers, from the builder's KO layout file; v1 starts with the owner's 65 % ISO-CH board. | P1 | T |
 | SWB-019 | With underglow selected in the layout file, the board shall carry underglow RGB LEDs on its underside on spare LED-driver channels (D-40 A, GEN-014). | P1 | T |
 | SWB-020 | Per-key and underglow LEDs shall be addressable RGB LEDs in one data chain from contact 18, powered only from `LED_5V` (so they draw nothing while the rail is off), with the data buffered to 5 V by a buffer that is unpowered with the rail (D-58). | P1 | T |
@@ -128,3 +129,4 @@ switch board, so neither the number of rows nor the number of columns ever chang
 | SWB-023 | Rows and columns shall both be read and driven through shift-register chains on the switch board (serial scan bus, `KEY_INT` wake line), so neither the number of rows nor of columns changes the interface or the core. | P1 | T |
 | SWB-024 | The board's right edge shall carry the 20 castellated contacts of the core interface in one row (0.6 mm half holes, 1.5 mm pitch, copper 1.0 mm into the board, contact 1 at the back, positions as given under "Interface"), aligned so the core's back end is level with the board's back edge. | P1 | I |
 | SWB-025 | Keys 2u and longer shall have MX-style (Cherry) PCB-mount stabilizer holes, vertical for tall keys and the ISO enter (D-67). | P1 | I |
+| SWB-026 | On an MX board (layout file `switch.types` = MX only), each key position shall accept a Kailh MX hot-swap socket (CPG151101S11) and 3- and 5-pin MX-style switches, with the per-key LED under the MX light window (5.08 mm south of the switch centre); one socket family per board, Choc and MX are never mixed (D-68). | P1 | T |

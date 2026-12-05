@@ -1,7 +1,7 @@
 # Switch board v1: design note
 
 **Implements:** [switch-board.md](../contracts/switch-board.md) (P1), [generator.md](../contracts/generator.md) (GEN-001, 002, 004, 011–015) ·
-**Status:** schematic and placement generated for every builder setting (70 of 70 checked, D-66); routing by hand, optional key-field routing (D-59, D-66) · **Date:** 2026-12-05
+**Status:** schematic and placement generated for every builder setting (70 of 70 checked, D-66; Choc and MX boards, D-68); routing by hand, optional key-field routing (D-59, D-66) · **Date:** 2026-12-05
 
 ## 1. What is generated
 
@@ -11,16 +11,17 @@ descriptor EEPROM image. The owner routes the tracks by hand (D-59, SWB-021). Ev
 builder offers goes through the same code (SWB-018); the owner changes the layout in the builder and regenerates.
 
 First board: `generator/examples/ko-65-iso-ch.json` (65 % ISO-CH, 69 keys, Choc v1 + v2 hot-swap, per-key RGB,
-underglow), D-57.
+underglow), D-57. Owner's own build: `generator/examples/ko-75-iso-ch.json` (75 % ISO-CH, 91 keys with 6 macro
+keys at the left, **MX** hot-swap, per-key RGB, underglow), D-68, in `hardware/switch/ko-75-iso-ch/`.
 
 ## 2. Circuit (per board, independent of size)
 
 | Block | Parts | Notes |
 |---|---|---|
-| Key | Kailh Choc hot-swap socket CPG1350 (Choc v1 + v2, SWB-017), 1N4148W SOD-123 (C81598, basic) | COL2ROW: column → switch → diode anode → cathode → row. One diode per key (SWB-006) |
+| Key | Choc board: Kailh Choc hot-swap socket CPG1350 (Choc v1 + v2, SWB-017); MX board: Kailh MX hot-swap socket CPG151101S11 (C2803348, SWB-026, D-68); 1N4148W SOD-123 (C81598, basic) | COL2ROW: column → switch → diode anode → cathode → row. One diode per key (SWB-006) |
 | Columns | 74HC595 SOIC-16 (C431479), daisy-chained (Q7S → SER), 100 nF each | One register per 8 columns: 65 % = 2, full size = 3. Powered from `VLOGIC` (3.0 V; the 74HC595 runs from 2 V). Shares `SCAN_CLK` (SRCLK) and `SCAN_LAT` (RCLK) with the row chain; data in on `SCAN_MOSI`. `SCAN_CLK` gets 33 Ω series resistance at the switch board's contact (slow edges, contract) |
 | Rows | 74HC165D,653 SOIC-16 (C5613), daisy-chained (QH → SER of the next), 100 nF each; 47 kΩ pull-down per row; BAT54C,215 SOT-23 (C37704, two diodes each) | One register per 8 rows (D-63, SWB-023). CLK = `SCAN_CLK`, SH/LD̅ = `SCAN_LAT` (low loads, high shifts), CLK INH = GND, QH of the last register → `SCAN_MISO`; unused inputs to GND. The BAT54C diode-OR all rows onto `KEY_INT` with a 470 kΩ pull-down (wake line). Levels at VLOGIC 3.0 V: a pressed key pulls its row to ≈ 2.4 V (1N4148W at 50 µA), `KEY_INT` ≈ 2.3 V (BAT54 at 5 µA), above 0.7 · VLOGIC = 2.1 V for both the 74HC165 and the nRF52840 |
-| Per-key light | OPSCO SK6812MINI-E (C5149201), reverse mount in a 3.4 × 3.0 mm cut-out at (0, +4.7 mm) of every key (Choc light window), 100 nF each (D-58) | One data chain snaking through the rows; alternate rows turned 180° so DOUT faces the next key |
+| Per-key light | OPSCO SK6812MINI-E (C5149201), reverse mount in a 3.4 × 3.0 mm cut-out at (0, +4.7 mm) of every key on a Choc board (Choc light window, D-58) or (0, +5.08 mm) on an MX board (MX light window, D-68), 100 nF each | One data chain snaking through the rows; alternate rows turned 180° so DOUT faces the next key |
 | Underglow | OPSCO SK6812-EC20 (C2909058, 2 × 2 mm, 3.7–5.5 V) on the underside, lens down, 100 nF each (D-60) | End of the data chain (SWB-019) |
 | LED data | 74AHCT1G125 SOT-23-5 (C7484) from `LED_5V`, 330 Ω series, 100 kΩ pull-down on the input, 10 µF + 100 nF | Contact 18 `LED_DATA` (3.0 V from the core) to the first LED; the buffer is unpowered while `LED_5V` is off, so the chain draws nothing (SWB-020) |
 | Descriptor | M24C02-WDW6TP TSSOP-8 (C283436) at 0x50, `VLOGIC` (2.5–5.5 V part, runs at 3.0 V), 100 nF | E0–E2 to GND (0x50); the generator writes the image (GEN-002); programmed by the core over I²C at first start |
@@ -45,7 +46,7 @@ I²C addresses on the shared bus: EEPROM 0x50, core: MAX17048 0x36, BQ25628E 0x6
 ## 4. Every builder setting (D-66)
 
 `node generator/configurator/export_matrix.js <dir>` writes a layout file for each size × standard × style (70),
-with Choc v1 / v1 + v2, per-key light and underglow on and off and the extra key rows and columns at their limits;
+with Choc v1 / v1 + v2 / MX (D-68), per-key light and underglow on and off and the extra key rows and columns at their limits;
 `generator/check_matrix.py <dir>` generates each board and checks ERC, schematic parity and DRC (all severities).
 2026-12-05: 70 of 70 pass, about 3 minutes on 16 threads. Placement rules that keep it so: matrix columns numbered
 without gaps; the KEY_INT diodes in columns of three, 4.2 mm apart; the board text placed on the free spot nearest
@@ -57,6 +58,9 @@ the control parts; designators that would land on another part moved to the part
 - **OPEN-12:** LED position checked against Choc v1/v2 light windows when the key footprint is drawn.
 - Kailh CPG1350 socket: not in the JLCPCB catalogue (checked 2026-11-29); consign the sockets to JLCPCB or
   solder them by hand (SWB-010 allows both).
+- Kailh CPG151101S11 (MX socket, D-68): LCSC C2803348; JLCPCB's parts search lists none (2026-12-05), stock not
+  confirmed: consign or solder by hand, as the Choc socket (OPEN-29).
+- **OPEN-29:** tall case and plate for MX boards.
 
 ## 6. Parts check (2026-11-29)
 

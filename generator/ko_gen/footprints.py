@@ -54,6 +54,7 @@ def boxes(name, bx):
 
 BCU = '"B.Cu" "B.Paste" "B.Mask"'
 KEY = "Key_Choc_V1V2_Hotswap_CPG1350"
+KEY_MX = "Key_MX_Hotswap_CPG151101S11"
 LED = "LED_E6CC1205RGBC3UDA_ReverseMount"
 QFN = "Lumissil_QFN-60_7x7mm_P0.4mm_EP5.4mm"
 
@@ -81,6 +82,33 @@ def key():
     boxes(KEY, [(-2.45, -8.45, -1.85, 7.75, -1.25, -1.6, (0.15, 0.15, 0.15)),        # socket under the board
                 (-7.5, -7.5, 0, 7.5, 7.5, 3.0, (0.2, 0.2, 0.22)),                   # switch housing
                 (-2.0, -1.5, 3.0, 2.0, 1.5, 6.0, (0.85, 0.2, 0.2))])                # stem
+    fp.model()
+    fp.write()
+
+
+def key_mx():
+    """One key position for MX-style switches (SWB-026, D-68): centre post 4.0, 5-pin pegs 1.75 at +-5.08, Kailh
+    CPG151101S11 socket sleeves 3.05 at the switch pins (-3.81, -2.54), (2.54, -5.08) and its pads 2.55 x 2.5 at
+    (-7.085, -2.54), (5.842, -5.08) on B.Cu (generator/switches/compat.py, kiswitch geometry, D-38). The per-key
+    LED sits under the MX light window, 5.08 mm south of the centre (placed by pcb.py). Pad 1 = left socket pin
+    (column side), pad 2 = right pin (diode side), as on the Choc key."""
+    fp = FP(KEY_MX, "MX-style switch with Kailh CPG151101S11 hot-swap socket on the bottom (KO switch board, SWB-026)",
+            "keyswitch mx hotswap CPG151101S11", -10.4, 10.4)
+    fp.npth(0, 0, 4.0)                                     # centre post
+    for sx in (-1, 1):
+        fp.npth(sx * 5.08, 0, 1.75)                        # 5-pin (PCB-mount) pegs
+    fp.npth(-3.81, -2.54, 3.05)                            # socket sleeves at the switch pins
+    fp.npth(2.54, -5.08, 3.05)
+    fp.pad("1", -7.085, -2.54, 2.55, 2.5, "roundrect", 0.1, BCU)
+    fp.pad("2", 5.842, -5.08, 2.55, 2.5, "roundrect", 0.1, BCU)
+    fp.rect(-7.0, -7.0, 7.0, 7.0, "F.Fab", 0.1)            # MX switch bottom housing (14 x 14)
+    fp.rect(-9.0, -9.0, 9.0, 9.0, "Dwgs.User", 0.1)        # MX keycap (18 x 18)
+    fp.rect(-6.0, -6.8, 4.8, -0.8, "B.Fab", 0.1)           # socket body
+    fp.rect(-8.0, -8.0, 8.0, 8.0, "F.CrtYd", 0.05)         # top housing 15.6 + margin, as the Choc key (D-66)
+    fp.rect(-8.6, -7.1, 7.35, -0.5, "B.CrtYd", 0.05)
+    boxes(KEY_MX, [(-6.0, -6.8, -1.85, 4.8, -0.8, -1.6, (0.15, 0.15, 0.15)),
+                   (-7.8, -7.8, 0, 7.8, 7.8, 11.6, (0.2, 0.2, 0.22)),
+                   (-2.0, -2.0, 11.6, 2.0, 2.0, 15.2, (0.85, 0.2, 0.2))])
     fp.model()
     fp.write()
 
@@ -247,6 +275,7 @@ def main():
     if OUT.exists():
         shutil.rmtree(OUT)
     key()
+    key_mx()
     for label, spacing in STABS.items():
         stabilizer(label, spacing)
     stabilizer("2u", STABS["2u"], vertical=True)

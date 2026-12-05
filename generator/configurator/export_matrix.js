@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Exports one KO layout file per builder setting the switch-board generator accepts (GEN-011, D-66):
 //   node generator/configurator/export_matrix.js <out-dir>
-// Every size x standard x style, Choc v1 / v1 + v2 hot-swap, per-key light on/off, underglow on/off, and extra
+// Every size x standard x style, Choc v1 / Choc v1 + v2 / MX hot-swap (D-68), per-key light on/off, underglow on/off, and extra
 // key rows/columns at their limits. generator/check_matrix.py then generates and checks a board for each file.
 // The page's own script runs in Node against a do-nothing DOM (no browser needed): only its layout functions
 // (window.__ko) are used, so what it would draw does not matter.
@@ -56,7 +56,7 @@ for (const style of ["staggered", "grid"]) for (const sz of ko.SIZES) for (const
   const v = n++ % 4;
   const s = structuredClone(ko.state);
   Object.assign(s, { size: sz.id, standard: st.id, style, mount: "hotswap",
-    types: v % 2 ? ["choc_v1", "choc_v2"] : ["choc_v1"], rgb: v !== 3, underglow: v >= 2,
+    types: [["choc_v1"], ["choc_v1", "choc_v2"], ["mx"]][n % 3], rgb: v !== 3, underglow: v >= 2,
     name: `KO ${style} ${sz.id} ${st.id}`, nameAuto: false,
     extra: structuredClone(n % 5 === 0 ? extras.max : extras.none) });
   ko.applyState(s);
