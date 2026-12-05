@@ -107,6 +107,11 @@ def assign_matrix(keys: list[Key], unit: float) -> int:
             k.col = max(last + 1, int(k.x / unit))
             last = k.col
     del ys
+    # columns no key uses (a 1 u bucket every row skips) would leave a shift-register output with one pin:
+    # number the used ones without gaps
+    used = sorted({k.col for k in keys})
+    for k in keys:
+        k.col = used.index(k.col)
     return len(rowy)
 
 

@@ -19,6 +19,7 @@ import json
 import math
 import os
 import pathlib
+import re
 import subprocess
 import sys
 import tempfile
@@ -32,6 +33,28 @@ import maze  # noqa: E402
 from pcb import MB, ML, OX, OY, mm  # noqa: E402
 
 LINE_OWN, LINE_ROW, LINE_SPARE = 7.6, 8.6, (9.4, 10.1, 10.8)
+# Mixed routing (owner's choice, D-66): with KO_ROUTE_KEYS=1 only the key field is routed (switch -> diode, row
+# and column lines between keys, the LED data chain and the LED / capacitor power vias); every connection that
+# ends at a control part (registers, pull-downs, KEY_INT diodes, LED buffer, EEPROM, port B, core contacts) is
+# left for the owner to route by hand.
+KEYS_ONLY = os.environ.get("KO_ROUTE_KEYS") == "1"
+
+
+def hand_refs(board) -> set:
+    """Parts the owner routes by hand: every U, R and J, the BAT54C KEY_INT diodes and the capacitors on VLOGIC."""
+    out = set()
+    for fp in board.GetFootprints():
+        ref = fp.GetReference()
+        nets = {p.GetNetname() for p in fp.Pads()}
+        if ref[0] in "URJ" or fp.GetValue().startswith("BAT54") or (ref.startswith("C") and "VLOGIC" in nets):
+            out.add(ref)
+    return out
+
+
+def to_hand(item, hand: set) -> bool:
+    """A DRC item at one of the owner's parts: named in its description, or (drc_unconnected) in its piece."""
+    m = re.search(r" of (\S+)", item["description"])
+    return bool(m and m.group(1) in hand) or bool(hand & set(item.get("refs", ())))
 LAYER = {"F.Cu": 0, "B.Cu": 1}                 # In2 stays a whole LED_5V plane: the maze routes on F and B
 KLAYER = [pcbnew.F_Cu, pcbnew.B_Cu]
 VIA = (0.6, 0.3)
@@ -262,13 +285,16 @@ def gnd_fanout(board, router) -> int:
         return math.hypot(ax + t_ * dx_ - qx, ay + t_ * dy_ - qy)
     cu = Copper(board)
     n = 0
+    hand = hand_refs(board) if KEYS_ONLY else set()
     for fp in board.GetFootprints():
+        if fp.GetReference() in hand:
+            continue
         for p in fp.Pads():
             if p.GetNetCode() not in planes or p.GetAttribute() != pcbnew.PAD_ATTRIB_SMD or not p.IsOnLayer(pcbnew.B_Cu):
                 continue
             gnd, code = planes[p.GetNetCode()], p.GetNetCode()
             c0 = p.GetPosition()
-            if any(t.GetClass() == "PCB_VIA" and t.GetNetCode() == code and (t.GetPosition() - c0).EuclideanNorm() < mm(1.6)
+            if any(t.GetClass() != "PCB_VIA" and t.GetNetCode() == code and (p.HitTest(t.GetStart()) or p.HitTest(t.GetEnd()))
                    for t in board.GetTracks()):
                 continue                                                  # already has its via (structured)
             c = p.GetPosition()
@@ -312,10 +338,96 @@ def gnd_fanout(board, router) -> int:
 
 
 def drc_unconnected(pcb: pathlib.Path) -> list:
-    out = pathlib.Path(tempfile.mkdtemp()) / "drc.json"
-    subprocess.run(["kicad-cli", "pcb", "drc", "--format", "json", "--severity-error", "-o", str(out), str(pcb)],
-                   capture_output=True)
-    return json.loads(out.read_text()).get("unconnected_items", [])
+    """Open connections, in kicad-cli's JSON shape ({"items": [{"description", "pos"}, ...]}), computed here
+    rather than taken from kicad-cli: its DRC runs in threads and picks the anchors of an open connection (which
+    pad, via or track end) differently on every run, and the routes depend on them. Per signal net the
+    connected pieces are found with KiCad's connectivity, then joined by a minimum spanning tree over the
+    nearest anchor pairs (pad centres, vias, track ends), ties broken by coordinates: same board, same list.
+    Each item also lists the parts of its piece under "refs"."""
+    board = pcbnew.LoadBoard(str(pcb))
+    board.BuildConnectivity()
+    conn = board.GetConnectivity()
+    planes = {"GND", "LED_5V"}
+    by_net = {}
+    for fp in board.GetFootprints():
+        for p in fp.Pads():
+            if p.GetNetCode() > 0:
+                by_net.setdefault(p.GetNetCode(), []).append(("pad", p))
+    for t in board.GetTracks():
+        if t.GetNetCode() > 0:
+            by_net.setdefault(t.GetNetCode(), []).append(("via" if t.GetClass() == "PCB_VIA" else "track", t))
+    out = []
+    for code in sorted(by_net):
+        net = board.FindNet(code).GetNetname()
+        if net in planes:
+            continue
+        members = by_net[code]
+        if sum(1 for k, _ in members if k == "pad") < 2:
+            continue
+        key = {}                                          # item -> index, by position in the member list
+        for n, (_k, it) in enumerate(members):
+            key[it.m_Uuid.AsString()] = n
+        parent = list(range(len(members)))
+
+        def find(i):
+            while parent[i] != i:
+                parent[i] = parent[parent[i]]
+                i = parent[i]
+            return i
+        for n, (_k, it) in enumerate(members):
+            for o in conn.GetConnectedItems(it):
+                m = key.get(o.m_Uuid.AsString())
+                if m is not None:
+                    parent[find(m)] = find(n)
+        groups = {}
+        for n in range(len(members)):
+            groups.setdefault(find(n), []).append(n)
+        if len(groups) < 2:
+            continue
+        pieces = []
+        for root in sorted(groups, key=lambda r: min(groups[r])):
+            anchors, refs = [], set()
+            for n in groups[root]:
+                kind, it = members[n]
+                if kind == "pad":
+                    fp = it.GetParentFootprint()
+                    refs.add(fp.GetReference())
+                    c = it.GetPosition()
+                    if it.GetAttribute() == pcbnew.PAD_ATTRIB_PTH:
+                        d = f"PTH pad {it.GetNumber()} [{net}] of {fp.GetReference()}"
+                    else:
+                        d = f"Pad {it.GetNumber()} [{net}] of {fp.GetReference()} on " \
+                            f"{'B.Cu' if it.IsOnLayer(pcbnew.B_Cu) else 'F.Cu'}"
+                    anchors.append((c.x, c.y, 0, d))
+                elif kind == "via":
+                    c = it.GetPosition()
+                    anchors.append((c.x, c.y, 1, f"Via [{net}] on F.Cu - B.Cu"))
+                else:
+                    d = f"Track [{net}] on {it.GetLayerName()}, length {pcbnew.ToMM(it.GetLength()):.4f} mm"
+                    for c in (it.GetStart(), it.GetEnd()):
+                        anchors.append((c.x, c.y, 2, d))
+            pieces.append((sorted(set(anchors)), sorted(refs)))
+        edges = []
+        for i in range(len(pieces)):
+            for j in range(i + 1, len(pieces)):
+                best = min(((ax - bx) ** 2 + (ay - by) ** 2, (ax, ay, ak, ad), (bx, by, bk, bd))
+                           for ax, ay, ak, ad in pieces[i][0] for bx, by, bk, bd in pieces[j][0])
+                edges.append((best[0], i, j, best[1], best[2]))
+        edges.sort()
+        tree = list(range(len(pieces)))
+
+        def top(i):
+            while tree[i] != i:
+                i = tree[i]
+            return i
+        for _d, i, j, ea, eb in edges:
+            if top(i) == top(j):
+                continue
+            tree[top(i)] = top(j)
+            out.append({"items": [
+                {"description": ea[3], "pos": {"x": pcbnew.ToMM(ea[0]), "y": pcbnew.ToMM(ea[1])}, "refs": pieces[i][1]},
+                {"description": eb[3], "pos": {"x": pcbnew.ToMM(eb[0]), "y": pcbnew.ToMM(eb[1])}, "refs": pieces[j][1]}]})
+    return out
 
 
 def ends(item, board=None):
@@ -370,10 +482,13 @@ def route(board_path: pathlib.Path, b, iters=15, workers=None) -> None:
 
     items = drc_unconnected(board_path)
     conns, nets = [], []
+    hand = hand_refs(board) if KEYS_ONLY else set()
     for it in items:
         a, c = it["items"][0], it["items"][1]
         net = a["description"].split("[", 1)[1].split("]", 1)[0] if "[" in a["description"] else ""
         if not net or net in ("GND", "LED_5V"):
+            continue
+        if to_hand(a, hand) or to_hand(c, hand):
             continue
         ni = board.FindNet(net)
         if ni is None:
@@ -429,23 +544,74 @@ def cleanup(board_path: pathlib.Path, box) -> int:
     r = maze.Router(board, box, KLAYER, clearance=0.22, hole_clearance=0.36, edge=0.36)
     cu = Copper(board)
     n = 0
+    failed = []
+    hand = hand_refs(board) if KEYS_ONLY else set()
     for k, it in enumerate(items):
         a, c = it["items"][0], it["items"][1]
         net = a["description"].split("[", 1)[1].split("]", 1)[0] if "[" in a["description"] else ""
         if not net or net in ("GND", "LED_5V") or board.FindNet(net) is None:
             continue
+        if to_hand(a, hand) or to_hand(c, hand):
+            continue
         ni = board.FindNet(net)
         hw = half_width(board, net, a["description"] + c["description"])
         path, _ = r.route(ni.GetNetCode(), ends(a, board), ends(c, board), hw, VIA[0] / 2, VIA[1], margin=40, max_nodes=8_000_000)
         if not path:
+            failed.append((k, ni, ends(a, board), ends(c, board), hw))
             continue
         segs, vias = r.simplify(path, ni.GetNetCode(), hw)
         r.add(100000 + k, ni.GetNetCode(), segs, vias, hw, VIA[0] / 2, VIA[1])
         add_route(cu, board, ni, segs, vias, hw)
         n += 1
+    if failed:
+        n += rip_up(board, box, failed, hand)
     pcbnew.ZONE_FILLER(board).Fill(board.Zones())
     pcbnew.SaveBoard(str(board_path), board)
     return n
+
+
+RIP_KEEP = []                                    # removed items stay referenced (freeing them crashes pcbnew)
+
+
+def rip_up(board, box, failed, hand) -> int:
+    """Connections that found no way: other nets' router tracks (unlocked, not at the owner's parts) within
+    1.2 mm of their ends are taken out, the walled-in connection is routed first, and the next clean-up round
+    routes the nets that were taken out (as the core's --repair does). Returns the connections routed."""
+    def seg_d(t, x, y):
+        a, b = t.GetStart(), t.GetEnd()
+        ax, ay, bx, by = pcbnew.ToMM(a.x), pcbnew.ToMM(a.y), pcbnew.ToMM(b.x), pcbnew.ToMM(b.y)
+        dx, dy = bx - ax, by - ay
+        ll = dx * dx + dy * dy
+        u = 0 if ll == 0 else max(0.0, min(1.0, ((x - ax) * dx + (y - ay) * dy) / ll))
+        return math.hypot(ax + u * dx - x, ay + u * dy - y)
+    hand_codes = {p.GetNetCode() for fp in board.GetFootprints() if fp.GetReference() in hand for p in fp.Pads()}
+    plane = {board.FindNet(n).GetNetCode() for n in ("GND", "LED_5V") if board.FindNet(n) is not None}
+    codes = {ni.GetNetCode() for _, ni, _, _, _ in failed}
+    pts = [(x, y) for _, _, ea, ec, _ in failed for (x, y, _l) in ea + ec]
+    gone = [t for t in board.GetTracks() if not t.IsLocked() and t.GetNetCode() not in codes | plane | hand_codes
+            and any(seg_d(t, x, y) < 1.2 for x, y in pts)]
+    if not gone:
+        return 0
+    for t in gone:
+        board.Remove(t)
+        RIP_KEEP.append(t)
+    r = maze.Router(board, box, KLAYER, clearance=0.22, hole_clearance=0.36, edge=0.36)
+    cu = Copper(board)
+    n = 0
+    for k, ni, ea, ec, hw in failed:
+        path, _ = r.route(ni.GetNetCode(), ea, ec, hw, VIA[0] / 2, VIA[1], margin=40, max_nodes=8_000_000)
+        if not path:
+            continue
+        segs, vias = r.simplify(path, ni.GetNetCode(), hw)
+        r.add(200000 + k, ni.GetNetCode(), segs, vias, hw, VIA[0] / 2, VIA[1])
+        add_route(cu, board, ni, segs, vias, hw)
+        n += 1
+    if n == 0:                                   # nothing gained: put the other nets' tracks back
+        for t in gone:
+            board.Add(t.Duplicate(False))
+        return 0
+    print(f"  rip-up: {len(gone)} tracks of other nets taken out for {n} walled-in connections", flush=True)
+    return n + len(gone)
 
 
 BAD = ("clearance", "shorting_items", "hole_to_hole", "holes_co_located", "tracks_crossing", "copper_edge_clearance",
@@ -456,7 +622,8 @@ def drc_violations(pcb: pathlib.Path) -> list:
     out = pathlib.Path(tempfile.mkdtemp()) / "drc.json"
     subprocess.run(["kicad-cli", "pcb", "drc", "--format", "json", "--severity-error", "-o", str(out), str(pcb)],
                    capture_output=True)
-    return [v for v in json.loads(out.read_text()).get("violations", []) if v["type"] in BAD]
+    viol = [v for v in json.loads(out.read_text()).get("violations", []) if v["type"] in BAD]
+    return sorted(viol, key=lambda v: [v["type"]] + [(i["description"], i["pos"]["x"], i["pos"]["y"]) for i in v["items"]])
 
 
 def legalize(board_path: pathlib.Path) -> int:
@@ -509,32 +676,214 @@ def legalize(board_path: pathlib.Path) -> int:
     return len(gone)
 
 
+def prune(board_path: pathlib.Path) -> int:
+    """Copper the router no longer uses. A signal via that touches at most one same-net item (track end or pad)
+    goes, and so does a track with a free end. Every removal is undone if KiCad's ratsnest then shows more open
+    connections, so pruning never opens a connection."""
+    board = pcbnew.LoadBoard(str(board_path))
+    planes = {n for n in ("GND", "LED_5V") if board.FindNet(n) is not None}
+    pads = [p for fp in board.GetFootprints() for p in fp.Pads()]
+
+    def unconnected():
+        board.BuildConnectivity()
+        return board.GetConnectivity().GetUnconnectedCount(True)
+
+    by_net = {}
+    for t in board.GetTracks():
+        by_net.setdefault(t.GetNetCode(), []).append(t)
+    pads_by_net = {}
+    for p in pads:
+        pads_by_net.setdefault(p.GetNetCode(), []).append(p)
+
+    def near(item, pt):
+        code, at = item.GetNetCode(), pcbnew.VECTOR2I(pt.x, pt.y)
+        return (sum(1 for t in by_net.get(code, ()) if t is not item and t.HitTest(at, 0))
+                + sum(1 for p in pads_by_net.get(code, ()) if p.HitTest(at)))
+
+    def layers_at(v):
+        at, layers = v.GetPosition(), set()
+        for t in by_net.get(v.GetNetCode(), ()):
+            if t.GetClass() == "PCB_TRACK" and (t.HitTest(at, 0) or v.HitTest(t.GetStart(), 0) or v.HitTest(t.GetEnd(), 0)):
+                layers.add(t.GetLayer())
+        for p in pads_by_net.get(v.GetNetCode(), ()):
+            if p.HitTest(at):
+                layers.update(l for l in (pcbnew.F_Cu, pcbnew.B_Cu) if p.IsOnLayer(l))
+        return layers
+
+    def useless(t):
+        if t.GetClass() == "PCB_VIA":
+            pos = t.GetPosition()
+            twin = any(w is not t and w.GetClass() == "PCB_VIA" and w.GetPosition() == pos
+                       for w in by_net.get(t.GetNetCode(), ()))
+            return twin or len(layers_at(t)) <= 1
+        if near(t, t.GetStart()) == 0 or near(t, t.GetEnd()) == 0:
+            return True
+        return any(w is not t and w.GetClass() == "PCB_TRACK" and w.GetLayer() == t.GetLayer()   # lies on a twin
+                   and w.HitTest(t.GetStart(), 0) and w.HitTest(t.GetEnd(), 0) and w.GetWidth() >= t.GetWidth()
+                   for w in by_net.get(t.GetNetCode(), ()))
+
+    keep, gone = [], 0                            # removed items stay referenced (freeing them breaks iteration)
+    base = unconnected()
+    changed = True
+    while changed:
+        changed = False
+        # the proxies in by_net are the only ones compared by identity (each GetTracks() call makes new ones)
+        for t in [t for code, lst in sorted(by_net.items()) for t in list(lst) if t.GetNetname() not in planes]:
+            if not any(t is w for w in by_net[t.GetNetCode()]) or not useless(t):
+                continue
+            board.Remove(t)
+            keep.append(t)                        # stays referenced either way (freed items crash pcbnew)
+            if unconnected() > base:
+                twin = t.Duplicate(False)              # re-adding the removed object itself crashes the save
+                board.Add(twin)
+                lst = by_net[t.GetNetCode()]
+                lst[next(i for i, w in enumerate(lst) if w is t)] = twin
+                continue
+            by_net[t.GetNetCode()] = [w for w in by_net[t.GetNetCode()] if w is not t]
+            gone += 1
+            changed = True
+    pcbnew.ZONE_FILLER(board).Fill(board.Zones())
+    pcbnew.SaveBoard(str(board_path), board)
+    return gone
+
+
+def plane_patch(board_path: pathlib.Path) -> int:
+    """GND and LED_5V pads on the bottom that the grid fan-out found no via spot for get one from the real
+    geometry: a via up to 3 mm away and a stub, 0.2 mm from all other copper (0.15 mm, the board minimum, with a
+    0.5 mm via and 0.2 mm stub where the normal via does not fit), holes and the edge."""
+    board = pcbnew.LoadBoard(str(board_path))
+    codes = {board.FindNet(n).GetNetCode() for n in ("GND", "LED_5V") if board.FindNet(n) is not None}
+    hand = hand_refs(board) if KEYS_ONLY else set()
+    err = mm(0.005)
+    edge = pcbnew.SHAPE_POLY_SET()
+    board.GetBoardPolygonOutlines(edge, True)
+    tracks = list(board.GetTracks())
+    pads = [p for fp in board.GetFootprints() for p in fp.Pads()]
+    holes = [p for p in pads if p.HasHole()] + [t for t in tracks if t.GetClass() == "PCB_VIA"]
+    n = 0
+
+    def obstacles(code, layer, c, r, clear):
+        poly = pcbnew.SHAPE_POLY_SET()
+        box = pcbnew.BOX2I(pcbnew.VECTOR2I(c.x - r, c.y - r), pcbnew.VECTOR2I(2 * r, 2 * r))
+        for it in tracks + pads:
+            if it.GetNetCode() != code and it.IsOnLayer(layer) and it.GetBoundingBox().Intersects(box):
+                it.TransformShapeToPolygon(poly, layer, clear, err, pcbnew.ERROR_OUTSIDE)
+        for fp in board.GetFootprints():                   # cut-outs drawn inside footprints (LED windows)
+            for g in fp.GraphicalItems():
+                if g.GetLayer() == pcbnew.Edge_Cuts and g.GetBoundingBox().Intersects(box):
+                    g.TransformShapeToPolygon(poly, pcbnew.Edge_Cuts, clear, err, pcbnew.ERROR_OUTSIDE)
+        return poly
+
+    def free(shape_fn, poly):
+        sp = pcbnew.SHAPE_POLY_SET()
+        shape_fn(sp)
+        inter = pcbnew.SHAPE_POLY_SET(sp)
+        inter.BooleanIntersection(poly)
+        return inter.OutlineCount() == 0
+
+    def spot(c, code, clear_mm, via_d, stub_w):
+        """Place a via and stub for the pad at c if one fits; True when placed."""
+        nonlocal n
+        clear = mm(clear_mm)
+        obs_b = obstacles(code, pcbnew.B_Cu, c, mm(4), clear)
+        obs_f = obstacles(code, pcbnew.F_Cu, c, mm(4), clear)
+        for d in (0.8, 1.0, 1.2, 1.5, 1.8, 2.2, 2.6, 3.0):
+            for ang in range(0, 360, 15):
+                q = pcbnew.VECTOR2I(c.x + mm(d * math.cos(math.radians(ang))), c.y + mm(d * math.sin(math.radians(ang))))
+                if any((h.GetPosition() - q).EuclideanNorm() < mm(via_d / 2 + 0.15 + 0.25) for h in holes):
+                    continue
+                via = pcbnew.PCB_VIA(board)
+                via.SetPosition(q)
+                via.SetWidth(mm(via_d))
+                via.SetDrill(mm(VIA[1]))
+                via.SetLayerPair(pcbnew.F_Cu, pcbnew.B_Cu)
+                via.SetNetCode(code)
+                st = pcbnew.PCB_TRACK(board)
+                st.SetStart(c)
+                st.SetEnd(q)
+                st.SetWidth(mm(stub_w))
+                st.SetLayer(pcbnew.B_Cu)
+                st.SetNetCode(code)
+                ring = pcbnew.SHAPE_POLY_SET()
+                via.TransformShapeToPolygon(ring, pcbnew.B_Cu, mm(0.3), err, pcbnew.ERROR_OUTSIDE)
+                ring.BooleanSubtract(edge)                 # copper to edge 0.3 mm
+                if ring.OutlineCount():
+                    continue
+                if not (free(lambda sp: via.TransformShapeToPolygon(sp, pcbnew.B_Cu, 0, err, pcbnew.ERROR_OUTSIDE), obs_b)
+                        and free(lambda sp: via.TransformShapeToPolygon(sp, pcbnew.F_Cu, 0, err, pcbnew.ERROR_OUTSIDE), obs_f)
+                        and free(lambda sp: st.TransformShapeToPolygon(sp, pcbnew.B_Cu, 0, err, pcbnew.ERROR_OUTSIDE), obs_b)):
+                    continue
+                board.Add(st)
+                board.Add(via)
+                tracks.extend([st, via])
+                holes.append(via)
+                n += 1
+                return True
+        return False
+
+    for fp in board.GetFootprints():
+        if fp.GetReference() in hand:
+            continue
+        for p in fp.Pads():
+            code = p.GetNetCode()
+            if code not in codes or p.GetAttribute() != pcbnew.PAD_ATTRIB_SMD or not p.IsOnLayer(pcbnew.B_Cu):
+                continue
+            if any(t.GetNetCode() == code and (p.HitTest(t.GetStart()) or p.HitTest(t.GetEnd())
+                                               or (t.GetClass() == "PCB_VIA" and p.HitTest(t.GetPosition())))
+                   for t in tracks):
+                continue
+            done = any(spot(p.GetPosition(), code, *size) for size in ((0.2, VIA[0], 0.3), (0.15, 0.5, 0.2)))
+            if not done:
+                print(f"  plane patch: no via spot for {fp.GetReference()} pad {p.GetNumber()}", flush=True)
+    pcbnew.ZONE_FILLER(board).Fill(board.Zones())
+    pcbnew.SaveBoard(str(board_path), board)
+    return n
+
+
 def _step(name: str, board_path: pathlib.Path) -> int:
     """Run one step in its own KiCad Python process: pcbnew objects of removed items break later loads."""
     r = subprocess.run([sys.executable, __file__, name, str(board_path)], capture_output=True, text=True)
-    lines = [ln for ln in r.stdout.splitlines() if ln.startswith("RESULT ")]
-    if not lines:
-        raise SystemExit(f"{name} failed:\n{r.stderr[-2000:]}")
-    return int(lines[-1].split()[1])
+    found = re.findall(r"RESULT (\d+)", r.stdout)     # SWIG writes leak notes to stdout without a line break
+    if not found:
+        raise SystemExit(f"{name} failed (exit {r.returncode}):\n{r.stderr[-2000:]}")
+    return int(found[-1])
+
+
+def snap(board_path: pathlib.Path, name: str) -> None:
+    """Debugging: KO_ROUTE_SNAP=<dir> keeps a copy of the board after each step."""
+    if os.environ.get("KO_ROUTE_SNAP"):
+        import shutil
+        shutil.copy(board_path, pathlib.Path(os.environ["KO_ROUTE_SNAP"]) / f"{name}.kicad_pcb")
 
 
 def finish(board_path: pathlib.Path, rounds=6) -> None:
+    snap(board_path, "maze")
     for k in range(rounds):
         removed = _step("legalize", board_path)
+        snap(board_path, f"legalize{k + 1}")
         added = _step("cleanup", board_path)
+        snap(board_path, f"cleanup{k + 1}")
         print(f"  legalize {k + 1}: removed {removed} router items, routed {added} connections", flush=True)
         if removed == 0 and added == 0:
             break
+    snap(board_path, "pre-prune")
+    print(f"  prune: {_step('prune', board_path)} unused vias and stubs removed", flush=True)
+    print(f"  plane patch: {_step('patch', board_path)} pads tied to their plane", flush=True)
 
 
 if __name__ == "__main__":
     step, path = sys.argv[1], pathlib.Path(sys.argv[2])
+    pcbnew.KIID.SeedGenerator(0x4B4F + len(step))  # new items get the same UUIDs on every run
     if step == "legalize":
         n = legalize(path)
+    elif step == "prune":
+        n = prune(path)
+    elif step == "patch":
+        n = plane_patch(path)
     else:
         b0 = pcbnew.LoadBoard(str(path))
         bb = b0.GetBoardEdgesBoundingBox()
         n = cleanup(path, (pcbnew.ToMM(bb.GetLeft()), pcbnew.ToMM(bb.GetTop()), pcbnew.ToMM(bb.GetRight()),
                            pcbnew.ToMM(bb.GetBottom())))
-    print(f"RESULT {n}", flush=True)
+    print(f"\nRESULT {n}", flush=True)
     os._exit(0)

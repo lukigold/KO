@@ -9,6 +9,7 @@ Steps: layout.read -> schematic.write (kisch) -> ERC and netlist export (kicad-c
 Output is deterministic (GEN-004): same layout file, same files.
 """
 import argparse
+import os
 import pathlib
 import subprocess
 import sys
@@ -37,19 +38,21 @@ def main():
     ap.add_argument("layout")
     ap.add_argument("--pcb", action="store_true")
     ap.add_argument("--route", action="store_true", help="with --pcb: route the board (minutes)")
+    ap.add_argument("--out", type=pathlib.Path, help="parent folder of the project (default hardware/switch)")
     a = ap.parse_args()
     b = layout.read(a.layout)
-    outdir = OUT / b.slug
+    outdir = (a.out or OUT) / b.slug
     schematic.write(b, outdir)
     (outdir / "fp-lib-table").write_text(
         '(fp_lib_table\n\t(version 7)\n\t(lib (name "ko-switch")(type "KiCad")'
-        '(uri "${KIPRJMOD}/../lib/ko-switch.pretty")(options "")(descr "KO switch-board footprints (generated)"))\n)\n')
+        f'(uri "${{KIPRJMOD}}/{os.path.relpath(OUT / "lib" / "ko-switch.pretty", outdir)}")(options "")'
+        '(descr "KO switch-board footprints (generated)"))\n)\n')
     pro = outdir / f"{b.slug}.kicad_pro"
     if not pro.exists():                                  # kicad-cli reads the project's library tables through it
         pro.write_text('{"meta": {"filename": "%s.kicad_pro", "version": 1}}\n' % b.slug)
     errs, warns = erc(outdir, b.slug)
     print(f"{b.name}: {len(b.keys)} keys, {b.rows}x{b.cols} matrix, {len(b.glow)} underglow, {b.drivers} driver(s); "
-          f"schematic in {outdir.relative_to(ROOT)}; ERC {errs} errors, {warns} warnings")
+          f"schematic in {outdir}; ERC {errs} errors, {warns} warnings")
     if a.pcb:
         import pcb
         pcb.build(b, outdir)
@@ -60,3 +63,7 @@ def main():
 
 if __name__ == "__main__":
     main()
+    # skip the interpreter's teardown: freeing a large board's pcbnew objects one by one can take many minutes
+    sys.stdout.flush()
+    sys.stderr.flush()
+    os._exit(0)

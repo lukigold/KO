@@ -74,7 +74,9 @@ def key():
     fp.rect(-7.5, -7.5, 7.5, 7.5, "F.Fab", 0.1)            # Choc switch body (15 x 15)
     fp.rect(-9.0, -8.5, 9.0, 8.5, "Dwgs.User", 0.1)        # Choc keycap (18 x 17)
     fp.rect(-2.45, -8.45, 7.75, -1.25, "B.Fab", 0.1)       # socket body
-    fp.rect(-9.4, -9.4, 9.4, 9.4, "F.CrtYd", 0.05)
+    # switch body + 0.5 mm (the keycaps never overlap: the layout builder checks that, GEN-011); a keycap-sized
+    # courtyard would flag the neighbouring key's stabilizer holes, which sit under its keycap edge (D-66)
+    fp.rect(-8.0, -8.0, 8.0, 8.0, "F.CrtYd", 0.05)
     fp.rect(-4.9, -8.6, 9.9, -1.0, "B.CrtYd", 0.05)
     boxes(KEY, [(-2.45, -8.45, -1.85, 7.75, -1.25, -1.6, (0.15, 0.15, 0.15)),        # socket under the board
                 (-7.5, -7.5, 0, 7.5, 7.5, 3.0, (0.2, 0.2, 0.22)),                   # switch housing
@@ -218,10 +220,36 @@ def copy_core(name):
         shutil.copy(wrl, OUT3D / wrl.name)
 
 
+# MX-style (Cherry) PCB-mount stabilizer holes relative to the switch centre: 3.05 mm at -7.0 (towards the back)
+# and 4.0 mm at +8.24 on both sides of the switch, at the wire spacing of the key length. Source: KiCad library
+# Button_Switch_Keyboard SW_Cherry_MX_2.00u/2.25u/2.75u/6.25u_PCB, _2.00u_Vertical_PCB, _ISOEnter_PCB (Cherry MX
+# catalogue); 3u, 6u, 7u from Cherry's spacing table (D-66; OPEN-28: 6u and the Choc stabilizer to be confirmed).
+STABS = {"2u": 11.9, "3u": 19.05, "6u": 47.625, "6.25u": 50.0, "7u": 57.15}
+
+
+def stab_name(label, vertical=False):
+    return f"Stabilizer_MX_{label}{'_Vertical' if vertical else ''}"
+
+
+def stabilizer(label, spacing, vertical=False):
+    """Board-only footprint (no part, no schematic symbol) placed at the switch centre of a long key (SWB-003)."""
+    name = stab_name(label, vertical)
+    fp = FP(name, f"MX-style PCB-mount stabilizer holes, {label} key{' (vertical)' if vertical else ''}, "
+                  f"wire spacing {2 * spacing:g} mm (KO switch board, SWB-003)", "stabilizer mx cherry", -10.4, 10.4)
+    fp.items = [it.replace("(attr smd)", "(attr board_only exclude_from_pos_files exclude_from_bom)") for it in fp.items]
+    for sx in (-1, 1):
+        for along, dia in ((-7.0, 3.05), (8.24, 4.0)):
+            fp.npth(*((along, sx * spacing) if vertical else (sx * spacing, along)), dia)
+    fp.write()
+
+
 def main():
     if OUT.exists():
         shutil.rmtree(OUT)
     key()
+    for label, spacing in STABS.items():
+        stabilizer(label, spacing)
+    stabilizer("2u", STABS["2u"], vertical=True)
     sk6812mini_e()
     sk6812_ec20()
     castellated()

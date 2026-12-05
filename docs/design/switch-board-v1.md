@@ -1,7 +1,7 @@
 # Switch board v1: design note
 
 **Implements:** [switch-board.md](../contracts/switch-board.md) (P1), [generator.md](../contracts/generator.md) (GEN-001, 002, 004, 011–015) ·
-**Status:** schematic and placement generated; routing by hand (D-59) · **Date:** 2026-11-29
+**Status:** schematic and placement generated for every builder setting (70 of 70 checked, D-66); routing by hand, optional key-field routing (D-59, D-66) · **Date:** 2026-12-05
 
 ## 1. What is generated
 
@@ -38,19 +38,28 @@ I²C addresses on the shared bus: EEPROM 0x50, core: MAX17048 0x36, BQ25628E 0x6
 - **Key area:** 19.05 mm pitch (SWB-002), key centres from the layout file; 1.0 mm margin to the left, front and
   right edges of the key area, more at the right for the castellations.
 - **Port B and the back edge:** the receptacle reaches 7 mm into the board from the back edge and is 10 mm wide;
-  it does not fit between the top-row sockets. v1 leaves an 8 mm band behind the top row (OPEN-24).
+  it does not fit between the top-row sockets. v1 leaves an 8 mm band behind the top row (owner's choice, D-66).
 - **Control parts** (LED data buffer, registers, EEPROM): in the free space under the space bar and the wide
   modifier keys, chosen by the generator from the layout.
 
-## 4. Open items
+## 4. Every builder setting (D-66)
 
-- **OPEN-24:** port B needs about 8 mm behind the top row (or a tab at the back-left corner); owner to confirm the
-  back band or choose a tab.
+`node generator/configurator/export_matrix.js <dir>` writes a layout file for each size × standard × style (70),
+with Choc v1 / v1 + v2, per-key light and underglow on and off and the extra key rows and columns at their limits;
+`generator/check_matrix.py <dir>` generates each board and checks ERC, schematic parity and DRC (all severities).
+2026-12-05: 70 of 70 pass, about 3 minutes on 16 threads. Placement rules that keep it so: matrix columns numbered
+without gaps; the KEY_INT diodes in columns of three, 4.2 mm apart; the board text placed on the free spot nearest
+the control parts; designators that would land on another part moved to the part's other side or hidden.
+
+## 5. Open items
+
+- **OPEN-28:** stabilizers are MX-style (Cherry) PCB-mount holes; the Choc stabilizer footprint and the 6 u spacing
+  need the maker drawing of the owner's stabilizer.
 - **OPEN-12:** LED position checked against Choc v1/v2 light windows when the key footprint is drawn.
 - Kailh CPG1350 socket: not in the JLCPCB catalogue (checked 2026-11-29); consign the sockets to JLCPCB or
   solder them by hand (SWB-010 allows both).
 
-## 5. Parts check (2026-11-29)
+## 6. Parts check (2026-11-29)
 
 Every LCSC number in both schematics was looked up in the JLCPCB parts database (jlcsearch); all are listed, and
 each part's package matches its footprint. The single source of truth for the switch board is now
@@ -67,5 +76,9 @@ each part's package matches its footprint. The single source of truth for the sw
 
 Stock counts were not re-read in bulk; re-check them in the JLCPCB order screen before ordering (last single checks:
 SK6812MINI-E 137 k, 74HC595D(BJ) 38.9 k, M24C02 9.4 k, 74AHCT1G125 23 k, HX TYPE-C 16 k).
-- Stabilizers (SWB-003): Choc and MX-style stabilizer holes on 2u and wider keys, if they fit beside the sockets.
+- Stabilizers (SWB-003, D-66): every key 2 u or longer gets a board-only footprint `ST<n>` (`Stabilizer_MX_<u>`,
+  `_Vertical` for 2 u tall keys and the ISO enter) with MX-style PCB-mount holes: 3.05 mm at −7.0 mm and 4.0 mm at
+  +8.24 mm from the switch centre, wire spacing ±11.9 mm (2–2.75 u), ±19.05 (3 u), ±47.625 (6 u), ±50.0 (6.25 u),
+  ±57.15 (7 u). Source: KiCad `Button_Switch_Keyboard` `SW_Cherry_MX_*_PCB` (Cherry catalogue). They clear the
+  socket pad (1.35 mm), the diode (1.7 mm) and the neighbouring key. Choc stabilizer holes: OPEN-28.
 - Mounting / soft-mount points (SWB-012): with the plate design (P1 mechanical).

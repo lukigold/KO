@@ -1,0 +1,84 @@
+(footprint "Stabilizer_MX_7u"
+	(version 20241229)
+	(generator "ko-gen")
+	(generator_version "9.0")
+	(layer "F.Cu")
+	(descr "MX-style PCB-mount stabilizer holes, 7u key, wire spacing 114.3 mm (KO switch board, SWB-003)")
+	(tags "stabilizer mx cherry")
+	(property "Reference" "REF**"
+		(at 0 -10.4 0)
+		(layer "F.SilkS")
+		(uuid "46716c5b-ab5e-5aa5-bb1e-8aa34197730a")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "Stabilizer_MX_7u"
+		(at 0 10.4 0)
+		(layer "F.Fab")
+		(uuid "efd29444-32ee-5f9a-8032-560feddde661")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "68d1dada-ec1a-5996-9a3d-b62dd99403c5")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" "MX-style PCB-mount stabilizer holes, 7u key, wire spacing 114.3 mm (KO switch board, SWB-003)"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "376b0317-336a-515d-93ee-aad191214124")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr board_only exclude_from_pos_files exclude_from_bom)
+	(pad "" np_thru_hole circle
+		(at -57.15 -7)
+		(size 3.05 3.05)
+		(drill 3.05)
+		(layers "*.Cu" "*.Mask")
+		(uuid "6d86c47f-de25-5c63-92ac-b0dd61120b75")
+	)
+	(pad "" np_thru_hole circle
+		(at -57.15 8.24)
+		(size 4 4)
+		(drill 4)
+		(layers "*.Cu" "*.Mask")
+		(uuid "4ef9877b-e608-5f69-b216-717be810dc57")
+	)
+	(pad "" np_thru_hole circle
+		(at 57.15 -7)
+		(size 3.05 3.05)
+		(drill 3.05)
+		(layers "*.Cu" "*.Mask")
+		(uuid "44d4f998-f125-5dc7-b12b-222f67d106d6")
+	)
+	(pad "" np_thru_hole circle
+		(at 57.15 8.24)
+		(size 4 4)
+		(drill 4)
+		(layers "*.Cu" "*.Mask")
+		(uuid "b32d13e1-2e2d-5184-b9d9-bade0df30a31")
+	)
+	(embedded_fonts no)
+)
