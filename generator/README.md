@@ -52,6 +52,15 @@ the key matrix and the LED chain (about 4 minutes) and leaves port B, the regist
 contacts open for routing by hand (D-66). Without `KO_ROUTE_KEYS`, `--route` routes every net (about 20 minutes for the
 owner's 75 % board: DRC 0, parity 0, 0 open, D-70); the result is deterministic and may still be reworked by hand.
 
+## JLCPCB order files (D-72)
+
+```bash
+python3 generator/ko_gen/fab.py hardware/switch/ko-75-iso-ch
+```
+
+Writes `fab/` beside the board: Gerbers + drills (zip), BOM, CPL, 1:1 fit-check PDF, renders and a README with
+the order settings. It refuses a board that is not DRC-clean, parity-clean and fully routed.
+
 ## Every builder setting (D-66)
 
 ```bash
