@@ -116,12 +116,12 @@ Firmware board support must use exactly this map.
 | KEY_INT | P0.24 (42) | Key-activity wake line from the switch board (input, no pull; SENSE high in sleep). Was RSV_INT |
 | (free) | P0.07, P0.11, P0.13, P0.14, P0.15, P1.01, P1.02, P1.15 (23, 27, 31–33, 57, 58, 64) | Were ROW4, ROW3, ROW7–ROW5, ROW0, ROW1, ROW2 until D-63 moved the rows to the switch board's 74HC165 chain; not connected |
 | I2C_SDA, I2C_SCL | P0.19, P0.12 (37, 28) | TWIM, 4.7 kΩ pull-ups to 3V0. SDA moved from P0.06 (D-35); SCL moved from P0.08 (pad 24, walled in by unused pads) to the outer front row on the strip; SDA and SCL then swapped pins, in the order of the charger's pins (D-52) |
-| LED_DATA, LED_EN, BOOST_EN | P1.05, P1.06, P1.07 (48–50) LF | LED_DATA (named LED_SDB until D-63) carries the addressable-LED data since D-58 (switch-board contact 18, WS2812 timing from PWM or I2S); LED_EN and BOOST_EN static outputs; LED_EN and BOOST_EN have 100 kΩ pull-downs |
+| LED_DATA, LED_EN, BOOST_EN | P1.05, P1.06, P1.07 (48–50) LF | LED_DATA (named LED_SDB until D-63) carries the addressable-LED data since D-58 (an 800 kHz signal on an LF pin: accepted for rev A, D-71; the data is buffered to 5 V on the switch board, so 5 V SK6812 / WS2812 work) (switch-board contact 18, WS2812 timing from PWM or I2S); LED_EN and BOOST_EN static outputs; LED_EN and BOOST_EN have 100 kΩ pull-downs |
 | LED_FAULT, CHG_INT | P0.26 (7), P0.23 (41) | Open-drain inputs, 10 kΩ pull-ups. Moved from P1.10/P1.11 for routing (D-35), LED_FAULT from P0.28 (D-47), CHG_INT from P1.08 to the front row above the charger (D-51) |
 | FG_ALRT | P1.00 (56) | Open-drain input, 10 kΩ pull-up; inner front row, towards the fuel gauge (D-43). SWO is not used |
 | HAPTIC_EN | P0.25 (6) | Haptic pads J503 (CORE-064); from the back pad row north like LED_FAULT (D-50) |
-| CC1_B, CC2_B | P0.03/AIN1 (19) LF, P0.05/AIN3 (21) | SAADC: port B current advertisement, as CC1/CC2. CC1_B from the left pad column out to contact 21 (D-53; was P0.29/AIN5 on the back row); CC2_B from the left pad column out past the module's left edge and down to contact 23 (D-48) |
-| CC1, CC2 | P0.02/AIN0, P0.31/AIN7 (15, 12) LF | SAADC: USB-C current advertisement (default ≈ 0.25–0.61 V, 1.5 A ≈ 0.70–1.16 V, 3 A ≈ 1.31–2.04 V across 5.1 kΩ) |
+| CC1_B_ADC, CC2_B_ADC | P0.03/AIN1 (19) LF, P0.05/AIN3 (21) | SAADC: port B current advertisement, as CC1/CC2, through R315 / R316 (100 kΩ, D-71). CC1_B from the left pad column out to contact 21 (D-53; was P0.29/AIN5 on the back row); CC2_B from the left pad column out past the module's left edge and down to contact 23 (D-48) |
+| CC1_ADC, CC2_ADC | P0.02/AIN0, P0.31/AIN7 (15, 12) LF | SAADC: USB-C current advertisement (default ≈ 0.25–0.61 V, 1.5 A ≈ 0.70–1.16 V, 3 A ≈ 1.31–2.04 V across 5.1 kΩ), through R313 / R314 (100 kΩ, D-71): SAADC acquisition time ≥ 10 µs. Without them the unpowered nRF52840 clamps CC to ≈ 0.6 V and a 3 A source never turns VBUS on |
 | 32.768 kHz crystal | P0.00, P0.01 (13, 14) | LFXO |
 | USB | USB_D+, USB_D− (68, 67); VBUS (66) | Direct to port A in rev A |
 | SWD | SWDIO, SWCLK (44, 43); P0.18/RESET (39) | Solder pads J501 (3V0, SWCLK, SWDIO, GND, RESET; D-46) on the bottom, D-43; SWO not connected: probe-rs and defmt use RTT over SWD (D-35) |
@@ -309,15 +309,27 @@ completely, so it grew to 17 mm (D-45), to 18 mm when the last two connections w
 | `ko-core-rev-a-fit-1to1.pdf` | Print at 100 % (no "fit to page"): page 1 top, page 2 bottom (mirrored, as seen from below). Check the strip against the case: USB-C mouth through the back wall, antenna end at the right wall, battery connector at the front, castellated edge against the switch board's edge; plan the wires to the bottom pads (power switch, NTC, underglow, haptic) |
 | `ko-core-rev-a-top.png`, `-bottom.png`, `-iso.png` | Renders |
 
-Before ordering:
+Before ordering (owner's compact core, checked 2026-12-06, D-71):
+- **PCB options:** 4 layers, 1.0 mm, JLCPCB impedance stackup, 1 oz outer copper, ENIG recommended (flat pads for
+  the LGA module and the 0.5 mm pitch QFNs), **"Castellated Holes: Yes"**, and **"Via Covering: Epoxy Filled &
+  Capped"** (JLCPCB's via-in-pad process; optional at 4 layers, default from 6). The board has 11 vias inside SMD
+  pads and 27 whose drill reaches into a pad (among them six BMD-341 pads, U101, U102, U106, U301, U302): open holes
+  there would wick solder away from the joints.
+- **Assembly:** PCBA type **Standard** (the BMD-341 is "Standard only"), **both sides** (R314, R315, R316 on the
+  bottom, D-71); for top-side-only assembly leave those three out and solder them by hand or not at all (USB still
+  works, firmware then lacks current detection on that CC line). The BMD-341 (C5360631) had
+  **0 in stock** on 2026-12-06: pre-order it in JLCPCB's parts library (≈ USD 12.46 each) and place the PCBA order
+  once it has arrived; JLCPCB X-rays the LGA module. Every other part was in stock on 2026-12-06.
 - **Select "Castellated Holes"** in JLCPCB's PCB options. Without it the half holes on the left edge are not
   plated through the cut and the board cannot be soldered to the switch board.
 - **Check part rotation in JLCPCB's placement preview.** JLCPCB's library sometimes defines a part's zero rotation
   differently from KiCad. Pin 1 marks on the BMD-341, the BQ25628E, the TPS2121, the TS3USB221A, the other ICs
   and the connectors must match the silkscreen dots; JLCPCB corrects any offset on request.
-- **Nothing is assembled on the bottom side** (D-43): single-sided assembly. For the first flash (a new BMD-341
+- **Bottom side:** only R314, R315, R316 (100 kΩ CC series resistors, D-71); everything else is on top. For the first flash (a new BMD-341
   has no bootloader) solder five thin wires from the SWD pads (3V0, DIO, CLK, RST, GND) to the debug probe, or
   hold pogo pins on them.
+- **Firmware before the first USB test:** SAADC acquisition time ≥ 10 µs on the CC inputs (100 kΩ source); the
+  NTC must be fitted, or the charger keeps charging suspended.
 - **Wires the owner solders after assembly:** power switch (pads SYS/EN; or a solder bridge for always on), the
   pack NTC (NTC/GND), the underglow strip (LED/DAT/GND), later a haptic driver (V5/3V0/GND/SDA/SCL/EN).
 - **TS3USB221A (C128396):** stock was not listed by the parts search; check it in the BOM step and pick the

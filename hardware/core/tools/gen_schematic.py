@@ -87,6 +87,8 @@ def draw_usb_sheet(s):
     F.update({"J301": (55.88, 101.6, 0), "U301": (106.68, 81.28, 0), "U302": (106.68, 119.38, 0),
               "R301": (132.08, 132.08, 0), "R302": (142.24, 132.08, 0), "C302": (121.92, 144.78, 0),
               "R311": (50.8, 200.66, 0), "R312": (66.04, 200.66, 0), "C303": (88.9, 200.66, 0),
+              "R313": (111.76, 139.7, 0), "R314": (147.32, 139.7, 0),
+              "R315": (127.0, 200.66, 0), "R316": (142.24, 200.66, 0),
               "#FLG301": (40.64, 147.32, 0), "#FLG302": (111.76, 200.66, 0),
               "U303": (215.9, 104.14, 0), "R303": (175.26, 157.48, 0), "R304": (185.42, 157.48, 0),
               "R305": (200.66, 157.48, 0), "R306": (210.82, 157.48, 0), "R307": (226.06, 157.48, 0),
@@ -428,12 +430,12 @@ s.add("U201", "ko:BMD-341", "BMD-341-A-R", {
     # D-63: the matrix is read over the serial scan bus (SPIM: SCAN_CLK = SCK, SCAN_MOSI = MOSI, SCAN_MISO = MISO,
     # SCAN_LAT a GPIO; KEY_INT wake-capable GPIO); the former row pins (P0.07, P0.11, P0.13-P0.15, P1.01, P1.02,
     # P1.15) are spare. The scan-bus pins sit in the module's left pad columns, beside contacts 13-17.
-    "13": "XL1", "14": "XL2", "15": "CC1", "19": "CC1_B", "20": "NC", "21": "CC2_B",   # D-48, D-53
+    "13": "XL1", "14": "XL2", "15": "CC1_ADC", "19": "CC1_B_ADC", "20": "NC", "21": "CC2_B_ADC",   # D-48, D-53, D-71
     "22": "NC", "23": "NC", "24": "NC", "25": "NC", "26": "NC", "27": "NC", "28": "I2C_SCL",
     "31": "NC", "32": "NC", "33": "NC", "34": "NC", "35": "SCAN_MISO", "36": "SCAN_LAT", "39": "NRESET",
     "37": "I2C_SDA", "38": "SCAN_MOSI", "40": "SCAN_CLK", "41": "CHG_INT", "42": "KEY_INT",
     "6": "HAPTIC_EN", "7": "LED_FAULT", "8": "NC", "9": "EXP_IO2", "10": "NC", "11": "NC",
-    "12": "CC2",
+    "12": "CC2_ADC",
     "56": "FG_ALRT", "57": "NC", "58": "NC", "59": "NC", "60": "NC", "48": "LED_DATA", "49": "LED_EN",
     "50": "BOOST_EN", "51": "NC", "52": "NC", "53": "NC", "54": "NC", "61": "NC",
     "62": "NC", "63": "NC", "64": "NC", "44": "SWDIO", "43": "SWCLK", "68": "USB_DP", "67": "USB_DN",
@@ -452,7 +454,7 @@ R(s, "R202", "4.7k", "R_4k7_0402", "I2C_SCL", "3V0")
 # --------------------------------------------------------------------------- sheet: USB
 
 s = design.sheet("USB", "usb.kicad_sch", paper="A4", note=(
-    "USB-C port A on the core (sink only, 5.1 kOhm Rd on CC1/CC2; CC1/CC2 also to MCU analog inputs for the source's\n"
+    "USB-C port A on the core (sink only, 5.1 kOhm Rd on CC1/CC2; CC1/CC2 also through 100k to MCU analog inputs for the source's\n"
     "current advertisement). Port B arrives from the switch board through the castellated contacts (its ESD sits there).\n"
     "TPS2121 picks VBUS: port A while VBUS_A > 4.0 V, else port B; cut-off above 5.57 V (D-60), limit 3.5 A. Its ST pin\n"
     "(USB_SEL, high = port A) switches the TS3USB221A, so the data comes from the port that powers the board (CORE-066)."))
@@ -462,6 +464,11 @@ s.add("J301", "Connector:USB_C_Receptacle_USB2.0_16P", "USB-C A", {
     footprint="ko:USB_C_Receptacle_HX_TYPE-C-16P_L10.0", **lcsc("J_USBC_L10"))
 R(s, "R301", "5.1k", "R_5k1_0402", "CC1", "GND")
 R(s, "R302", "5.1k", "R_5k1_0402", "CC2", "GND")
+# D-71: 100k in series to the MCU's analog inputs. Without them the unpowered nRF52840 (power switch off or battery
+# flat) clamps CC through its input diodes to about 0.6 V, which a 3 A source reads as Ra (vRd min 0.85 V) and then
+# never turns VBUS on. 100k keeps that current below 20 uA (CC shifts < 0.1 V); SAADC acquisition time >= 10 us.
+R(s, "R313", "100k", "R_100k_0402", "CC1", "CC1_ADC")
+R(s, "R314", "100k", "R_100k_0402", "CC2", "CC2_ADC")
 s.add("U301", "Power_Protection:USBLC6-2SC6", "USBLC6-2SC6", {   # I/O1 = D-, I/O2 = D+: crossing-free layout
     "1": "USB_A_DN", "6": "USB_A_DN", "3": "USB_A_DP", "4": "USB_A_DP", "5": "VBUS_A", "2": "GND"},
     footprint="Package_TO_SOT_SMD:SOT-23-6", **lcsc("U_USBLC6"))
@@ -495,6 +502,8 @@ C(s, "C304", "100n", "C_100n_0402_16V", "3V0")
 # Port B CC: Rd here on the core, sensed by P0.04/P0.05 (AIN2/AIN3); its ESD array sits at the receptacle on the switch board.
 R(s, "R311", "5.1k", "R_5k1_0402", "CC1_B", "GND")
 R(s, "R312", "5.1k", "R_5k1_0402", "CC2_B", "GND")
+R(s, "R315", "100k", "R_100k_0402", "CC1_B", "CC1_B_ADC")   # D-71, as R313/R314
+R(s, "R316", "100k", "R_100k_0402", "CC2_B", "CC2_B_ADC")
 
 draw_usb_sheet(s)
 
