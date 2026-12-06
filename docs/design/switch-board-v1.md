@@ -1,7 +1,7 @@
 # Switch board v1: design note
 
 **Implements:** [switch-board.md](../contracts/switch-board.md) (P1), [generator.md](../contracts/generator.md) (GEN-001, 002, 004, 011–015) ·
-**Status:** schematic and placement generated for every builder setting (70 of 70 checked, D-66; Choc and MX boards, D-68); routing by hand, optional key-field routing (D-59, D-66) · **Date:** 2026-12-05
+**Status:** schematic and placement generated for every builder setting (70 of 70 checked, D-66; Choc and MX boards, D-68); routing by hand or by the generator's optional router; the owner's 75 % board is routed in full (D-59, D-66, D-70) · **Date:** 2026-12-06
 
 ## 1. What is generated
 
@@ -42,6 +42,11 @@ I²C addresses on the shared bus: EEPROM 0x50, core: MAX17048 0x36, BQ25628E 0x6
   it does not fit between the top-row sockets. v1 leaves an 8 mm band behind the top row (owner's choice, D-66).
 - **Control parts** (LED data buffer, registers, EEPROM): in the free space under the space bar and the wide
   modifier keys, chosen by the generator from the layout.
+  Registers at 11 mm pitch where the space allows (else 8.5 mm), the EEPROM after the last register (D-70).
+- **Routing (optional, D-70):** `--route` routes every net: structured row/column/LED lines, a 1.0 mm `VBUS_B`
+  line along the back edge, a GND via per bottom pad, then a maze router with legalize/clean-up rounds, layer-change
+  joints, pruning and a final repair round. The owner's 75 % ISO-CH board: DRC 0, parity 0, 0 open, 967 vias,
+  about 20 minutes. The underglow ring starts at the LED nearest the last key LED, so the chain has no long jump.
 
 ## 4. Every builder setting (D-66)
 

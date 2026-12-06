@@ -153,6 +153,17 @@ def chain(keys: list[Key], glow: list[Glow]) -> None:
         for k in row:
             k.led = (n, r % 2 == 1)
             n += 1
+    # the underglow ring continues from the ring LED nearest the last key LED, in ring order: starting at a fixed
+    # point made the 75 % chain jump 320 mm across the board (back-left after front-right), which nothing routes
+    if glow:
+        last = max((k for k in keys if k.led), key=lambda k: k.led[0], default=None)
+        i0 = min(range(len(glow)), key=lambda i: (glow[i].x - last.x) ** 2 + (glow[i].y - last.y) ** 2) if last else 0
+        ring = glow[i0:] + glow[:i0]
+        # walk the ring in the direction whose second LED is nearer
+        if len(ring) > 2 and last and (ring[-1].x - ring[0].x) ** 2 + (ring[-1].y - ring[0].y) ** 2 < \
+                (ring[1].x - ring[0].x) ** 2 + (ring[1].y - ring[0].y) ** 2:
+            ring = [ring[0]] + ring[1:][::-1]
+        glow[:] = ring
     for g in glow:
         g.led = (n, False)
         n += 1

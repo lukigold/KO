@@ -49,7 +49,8 @@ A board takes one socket family: Choc v1 / v2 or MX alone; the generator refuses
 The first writes the schematic and runs ERC; `--pcb` (KiCad's Python, with numpy) also writes the placed PCB to
 `hardware/switch/<name>/`. Same layout file, same files. `KO_ROUTE_KEYS=1 ... --pcb --route` additionally routes
 the key matrix and the LED chain (about 4 minutes) and leaves port B, the registers, the EEPROM and the core
-contacts open for routing by hand (D-66).
+contacts open for routing by hand (D-66). Without `KO_ROUTE_KEYS`, `--route` routes every net (about 20 minutes for the
+owner's 75 % board: DRC 0, parity 0, 0 open, D-70); the result is deterministic and may still be reworked by hand.
 
 ## Every builder setting (D-66)
 

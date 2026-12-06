@@ -4,10 +4,15 @@
 # sit 0.225 mm from its own plastic-peg NPTH holes; JLCPCB asks for at least 0.2 mm hole to copper.
 # The castellated core contacts (J1) are half holes on the board edge and the J2 GND pads sit between its pegs:
 # one thermal spoke from a pour is all that fits; every such pad also has its own track.
+# The ground pins of the ICs (SOIC / SOT) each have their own via to the In1 plane; between their neighbouring pins
+# the bottom pour reaches them with one thermal spoke, which is enough beside that via.
 # KiCad accepts comments only above the first rule.
 (rule "J2 maker land pattern"
     (condition "A.memberOfFootprint('J2') && B.memberOfFootprint('J2')")
     (constraint hole_clearance (min 0.2mm)))
 (rule "edge contacts and port B spokes"
     (condition "A.Type == 'Zone' && (B.memberOfFootprint('J1') || B.memberOfFootprint('J2'))")
+    (constraint min_resolved_spokes 1))
+(rule "IC ground pins with their own plane via"
+    (condition "A.Type == 'Zone' && B.Type == 'Pad' && B.NetName == 'GND' && B.memberOfFootprint('U*')")
     (constraint min_resolved_spokes 1))

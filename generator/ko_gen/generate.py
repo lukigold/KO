@@ -55,6 +55,8 @@ def main():
           f"schematic in {outdir}; ERC {errs} errors, {warns} warnings")
     if a.pcb:
         import pcb
+        pcb.prime_project(outdir, b.slug)
+        pcb.configure_project(outdir, b.slug)
         pcb.build(b, outdir)
         if a.route:
             import route

@@ -13,6 +13,7 @@ import json
 import os
 import pathlib
 import subprocess
+import sys
 import tempfile
 
 import pcbnew
@@ -68,12 +69,17 @@ DRU = """(version 1)
 # sit 0.225 mm from its own plastic-peg NPTH holes; JLCPCB asks for at least 0.2 mm hole to copper.
 # The castellated core contacts (J1) are half holes on the board edge and the J2 GND pads sit between its pegs:
 # one thermal spoke from a pour is all that fits; every such pad also has its own track.
+# The ground pins of the ICs (SOIC / SOT) each have their own via to the In1 plane; between their neighbouring pins
+# the bottom pour reaches them with one thermal spoke, which is enough beside that via.
 # KiCad accepts comments only above the first rule.
 (rule "J2 maker land pattern"
     (condition "A.memberOfFootprint('J2') && B.memberOfFootprint('J2')")
     (constraint hole_clearance (min 0.2mm)))
 (rule "edge contacts and port B spokes"
     (condition "A.Type == 'Zone' && (B.memberOfFootprint('J1') || B.memberOfFootprint('J2'))")
+    (constraint min_resolved_spokes 1))
+(rule "IC ground pins with their own plane via"
+    (condition "A.Type == 'Zone' && B.Type == 'Pad' && B.NetName == 'GND' && B.memberOfFootprint('U*')")
     (constraint min_resolved_spokes 1))
 """
 
@@ -93,7 +99,28 @@ def configure_project(outdir: pathlib.Path, slug: str) -> None:
                   "min_through_hole_diameter": 0.3, "min_via_annular_width": 0.1,
                   "min_copper_edge_clearance": 0.3, "min_hole_to_hole": 0.25, "min_hole_clearance": 0.25})
     pro["board"]["design_settings"].setdefault("rule_severities", {})["lib_footprint_mismatch"] = "ignore"
+    # KiCad adds the root sheet the next time it opens the project, which changed the board once more (OPEN-30)
+    pro.setdefault("schematic", {})["top_level_sheets"] = [
+        {"filename": f"{slug}.kicad_sch", "name": slug, "uuid": "00000000-0000-0000-0000-000000000000"}]
     pro_path.write_text(json.dumps(pro, indent=2) + "\n")
+
+
+def prime_project(outdir: pathlib.Path, slug: str) -> None:
+    """Give a new folder a full, configured project file (net classes, rules) before the board is made.
+    KiCad keeps a project in memory once a board of it was opened and writes that copy back on every save, so the
+    project has to be written and configured in a separate process: done in-process, the first board of a new
+    folder was built and saved with KiCad's defaults (no net classes, 0.5 mm edge clearance) and differed from
+    every later run (OPEN-30, GEN-004)."""
+    pro = outdir / f"{slug}.kicad_pro"
+    if pro.exists() and "board" in json.loads(pro.read_text()):
+        return
+    pro.unlink(missing_ok=True)
+    # an empty board saved by a fresh KiCad process writes the project file with KiCad's defaults
+    subprocess.run([sys.executable, "-c", "import os, sys, pcbnew; p = sys.argv[1]; "
+                    "pcbnew.SaveBoard(p, pcbnew.NewBoard(p)); os._exit(0)", str(outdir / f"{slug}.kicad_pcb")],
+                   check=True, capture_output=True)
+    if "board" not in json.loads(pro.read_text()):
+        raise SystemExit(f"{pro}: KiCad did not write a project file")
 
 
 def export_netlist(outdir: pathlib.Path, slug: str) -> list:
@@ -139,12 +166,17 @@ def placements(b) -> dict:
     P["C5"] = (W - 21.0, 4.0, 90, "B")
     cx, cy, half = control_area(b)
     rx = cx + 16.0                                                 # registers and EEPROM beside the space bar's switch
+    # column registers 11 mm apart where the widest key leaves room for them and the EEPROM up to its stabilizer,
+    # so several lines pass between two of them; otherwise 8.5 mm (D-68: on the 75 % board the columns found no
+    # way between registers 8.5 mm apart)
+    pitch = 11.0 if rx + (b.regs - 1) * 11.0 + 8.5 + 4.0 <= cx + half - 1.0 else 8.5
     for i in range(b.regs):
-        P[f"U{10 + i}"] = (rx + i * 8.5, cy, 0, "B")
-        P[f"C{10 + i}"] = (rx + i * 8.5, cy - 6.5, 0, "B")
+        P[f"U{10 + i}"] = (rx + i * pitch, cy, 0, "B")
+        P[f"C{10 + i}"] = (rx + i * pitch, cy - 6.5, 0, "B")
     P["R1"] = (rx - 5.0, cy - 4.0, 90, "B")
-    P["U3"] = (rx + b.regs * 8.5, cy, 0, "B")
-    P["C3"] = (rx + b.regs * 8.5, cy - 4.0, 0, "B")
+    ex = rx + (b.regs - 1) * pitch + 8.5
+    P["U3"] = (ex, cy, 0, "B")
+    P["C3"] = (ex, cy - 4.0, 0, "B")
     lx = cx - 16.0                                                 # row chain on the other side of the switch (D-63)
     for i in range(b.row_regs):
         P[f"U{20 + i}"] = (lx - i * 8.5, cy, 0, "B")
@@ -418,10 +450,8 @@ def build(b, outdir: pathlib.Path) -> None:
         "Core contacts (castellated)": ["J1"],
     })
     pcb_groups.apply(board, groups)
-    pro = outdir / f"{b.slug}.kicad_pro"
-    if pro.exists() and "board" not in json.loads(pro.read_text()):
-        pro.unlink()                                 # let KiCad write a full project file with its defaults
     pcbnew.SaveBoard(str(pcb_path), board)
     configure_project(outdir, b.slug)
     (outdir / f"{b.slug}.kicad_dru").write_text(DRU)
     print(f"board written: {W:.2f} x {H:.2f} mm, {len(list(board.GetFootprints()))} footprints")
+

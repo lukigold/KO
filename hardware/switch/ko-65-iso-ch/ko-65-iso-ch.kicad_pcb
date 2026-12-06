@@ -24765,7 +24765,7 @@
 	(footprint "Capacitor_SMD:C_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "0336fb12-7805-474f-ab01-d7db68909fc0")
-		(at 335.525 125.325 -90)
+		(at 202.175 125.325 -90)
 		(descr "Capacitor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C506"
@@ -25299,7 +25299,7 @@
 	(footprint "ko-switch:LED_SK6812-EC20"
 		(layer "B.Cu")
 		(uuid "04466a5f-3718-4e30-bc27-1187801e65f6")
-		(at 106.906 182.475)
+		(at 204.538 182.475)
 		(descr "SK6812-EC20 addressable RGB LED 2 x 2 mm (underglow, bottom side)")
 		(tags "LED RGB addressable SK6812 2020")
 		(property "Reference" "D517"
@@ -25515,7 +25515,7 @@
 	(footprint "Capacitor_SMD:C_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "048062c8-a69e-4e5d-8a50-3127c48a9b76")
-		(at 256.46875 187.225)
+		(at 258.96875 187.225)
 		(descr "Capacitor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C11"
@@ -27179,7 +27179,7 @@
 	(footprint "Capacitor_SMD:C_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "0b1864d4-f694-4594-af4e-b3704779b567")
-		(at 164.075 125.325 -90)
+		(at 109.306 182.475 -90)
 		(descr "Capacitor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C502"
@@ -27989,7 +27989,7 @@
 	(footprint "ko-switch:LED_SK6812-EC20"
 		(layer "B.Cu")
 		(uuid "0cafb6e0-2a4e-4861-a6e1-d0acad304070")
-		(at 256.925 125.325)
+		(at 123.575 125.325)
 		(descr "SK6812-EC20 addressable RGB LED 2 x 2 mm (underglow, bottom side)")
 		(tags "LED RGB addressable SK6812 2020")
 		(property "Reference" "D504"
@@ -28788,7 +28788,7 @@
 	(footprint "ko-switch:LED_SK6812-EC20"
 		(layer "B.Cu")
 		(uuid "0ff10792-82bd-4318-bd70-a06c80574a5f")
-		(at 225.969 201.525)
+		(at 371.225 201.525)
 		(descr "SK6812-EC20 addressable RGB LED 2 x 2 mm (underglow, bottom side)")
 		(tags "LED RGB addressable SK6812 2020")
 		(property "Reference" "D513"
@@ -29182,7 +29182,7 @@
 	(footprint "ko-switch:LED_SK6812-EC20"
 		(layer "B.Cu")
 		(uuid "1118c38d-4a44-4950-b900-53f0519ed2ea")
-		(at 106.906 201.525)
+		(at 225.969 201.525)
 		(descr "SK6812-EC20 addressable RGB LED 2 x 2 mm (underglow, bottom side)")
 		(tags "LED RGB addressable SK6812 2020")
 		(property "Reference" "D516"
@@ -30564,7 +30564,7 @@
 	(footprint "ko-switch:LED_SK6812-EC20"
 		(layer "B.Cu")
 		(uuid "13bff6db-08ec-4b1d-b4da-9fdf8046bbf2")
-		(at 333.125 125.325)
+		(at 199.775 125.325)
 		(descr "SK6812-EC20 addressable RGB LED 2 x 2 mm (underglow, bottom side)")
 		(tags "LED RGB addressable SK6812 2020")
 		(property "Reference" "D506"
@@ -30958,7 +30958,7 @@
 	(footprint "Capacitor_SMD:C_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "1708bca8-1f35-4527-ac22-3eb0fb667ce4")
-		(at 392.675 182.475 -90)
+		(at 335.525 125.325 -90)
 		(descr "Capacitor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C509"
@@ -31750,7 +31750,7 @@
 	(footprint "Package_SO:SOIC-16_3.9x9.9mm_P1.27mm"
 		(layer "B.Cu")
 		(uuid "19f904f3-fdbb-4b2e-8485-7755a4d7eeb8")
-		(at 256.46875 193.725)
+		(at 258.96875 193.725)
 		(descr "SOIC, 16 Pin (JEDEC MS-012, variation AC, https://www.jedec.org/document_search?search_api_views_fulltext=MS-012, https://www.analog.com/media/en/package-pcb-resources/package/pkg_pdf/soic_narrow-r/r_16.pdf)")
 		(tags "SOIC SO 16-pin-NSOP R-16 R-16-S D0016A M2B SO16 SOT109-1 751B SOIC_N narrow")
 		(property "Reference" "U11"
@@ -35246,7 +35246,7 @@
 	(footprint "Capacitor_SMD:C_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "25c65306-96ec-4e51-a34c-b2f6290e796a")
-		(at 206.938 182.475 -90)
+		(at 335.525 201.525 -90)
 		(descr "Capacitor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C514"
@@ -37302,7 +37302,7 @@
 	(footprint "Capacitor_SMD:C_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "2f5dd9b3-239c-4e00-8e11-a16cbf9836c0")
-		(at 156.931 201.525 -90)
+		(at 297.425 201.525 -90)
 		(descr "Capacitor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C515"
@@ -38241,7 +38241,7 @@
 	(footprint "Capacitor_SMD:C_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "3633f7a1-a855-4f0e-adc2-70b544c195d0")
-		(at 228.369 201.525 -90)
+		(at 373.625 201.525 -90)
 		(descr "Capacitor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C513"
@@ -38597,7 +38597,7 @@
 	(footprint "ko-switch:LED_SK6812-EC20"
 		(layer "B.Cu")
 		(uuid "3721c4a7-e3ae-45a7-b472-5d0a081a71ad")
-		(at 333.125 201.525)
+		(at 390.275 144.375)
 		(descr "SK6812-EC20 addressable RGB LED 2 x 2 mm (underglow, bottom side)")
 		(tags "LED RGB addressable SK6812 2020")
 		(property "Reference" "D511"
@@ -40204,7 +40204,7 @@
 	(footprint "ko-switch:LED_SK6812-EC20"
 		(layer "B.Cu")
 		(uuid "3beaf126-23cd-47bc-8681-2d6c9fe77288")
-		(at 154.531 201.525)
+		(at 295.025 201.525)
 		(descr "SK6812-EC20 addressable RGB LED 2 x 2 mm (underglow, bottom side)")
 		(tags "LED RGB addressable SK6812 2020")
 		(property "Reference" "D515"
@@ -41174,7 +41174,7 @@
 	(footprint "ko-switch:LED_SK6812-EC20"
 		(layer "B.Cu")
 		(uuid "3f3b5694-456d-471e-89d9-eb48fe562c73")
-		(at 371.225 201.525)
+		(at 390.275 125.325)
 		(descr "SK6812-EC20 addressable RGB LED 2 x 2 mm (underglow, bottom side)")
 		(tags "LED RGB addressable SK6812 2020")
 		(property "Reference" "D510"
@@ -44465,7 +44465,7 @@
 	(footprint "Package_SO:TSSOP-8_4.4x3mm_P0.65mm"
 		(layer "B.Cu")
 		(uuid "4f59de86-b1a4-4499-aac4-adbb21fa40bd")
-		(at 264.96875 193.725)
+		(at 267.46875 193.725)
 		(descr "TSSOP, 8 Pin (JEDEC MO-153 Var AA https://www.jedec.org/document_search?search_api_views_fulltext=MO-153)")
 		(tags "TSSOP SO")
 		(property "Reference" "U3"
@@ -45160,7 +45160,7 @@
 	(footprint "ko-switch:LED_SK6812-EC20"
 		(layer "B.Cu")
 		(uuid "521d451f-ec37-4bbe-8817-fca01662a83c")
-		(at 123.575 125.325)
+		(at 106.906 201.525)
 		(descr "SK6812-EC20 addressable RGB LED 2 x 2 mm (underglow, bottom side)")
 		(tags "LED RGB addressable SK6812 2020")
 		(property "Reference" "D501"
@@ -45376,7 +45376,7 @@
 	(footprint "Capacitor_SMD:C_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "526cf29a-01d1-4d3e-a2c3-b9204a927462")
-		(at 264.96875 189.725)
+		(at 267.46875 189.725)
 		(descr "Capacitor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C3"
@@ -46106,7 +46106,7 @@
 	(footprint "Capacitor_SMD:C_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "5446a8c1-9f44-41c4-a77a-afc21114a992")
-		(at 109.306 182.475 -90)
+		(at 206.938 182.475 -90)
 		(descr "Capacitor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C517"
@@ -46284,7 +46284,7 @@
 	(footprint "Capacitor_SMD:C_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "557c85ea-38cd-4174-b836-74a4ef39793e")
-		(at 259.325 125.325 -90)
+		(at 125.975 125.325 -90)
 		(descr "Capacitor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C504"
@@ -50218,7 +50218,7 @@
 	(footprint "Capacitor_SMD:C_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "6781f04a-3ac2-42ba-a6af-d1060f4c2c54")
-		(at 392.675 125.325 -90)
+		(at 259.325 125.325 -90)
 		(descr "Capacitor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C507"
@@ -52127,7 +52127,7 @@
 	(footprint "ko-switch:LED_SK6812-EC20"
 		(layer "B.Cu")
 		(uuid "6fb3c211-657d-4225-b8bf-db5bf35fe2f6")
-		(at 199.775 125.325)
+		(at 109.288 144.375)
 		(descr "SK6812-EC20 addressable RGB LED 2 x 2 mm (underglow, bottom side)")
 		(tags "LED RGB addressable SK6812 2020")
 		(property "Reference" "D503"
@@ -53282,7 +53282,7 @@
 	(footprint "Capacitor_SMD:C_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "77f77886-b883-4ee6-80f7-f98d624c88ae")
-		(at 297.425 125.325 -90)
+		(at 164.075 125.325 -90)
 		(descr "Capacitor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C505"
@@ -58387,7 +58387,7 @@
 	(footprint "ko-switch:LED_SK6812-EC20"
 		(layer "B.Cu")
 		(uuid "86496e31-d7b8-43a3-8719-f9a7c97a4731")
-		(at 390.275 144.375)
+		(at 295.025 125.325)
 		(descr "SK6812-EC20 addressable RGB LED 2 x 2 mm (underglow, bottom side)")
 		(tags "LED RGB addressable SK6812 2020")
 		(property "Reference" "D508"
@@ -60432,7 +60432,7 @@
 	(footprint "Capacitor_SMD:C_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "8ca35d3e-c517-463b-9faa-292b52b46b0c")
-		(at 373.625 201.525 -90)
+		(at 392.675 125.325 -90)
 		(descr "Capacitor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C510"
@@ -62715,7 +62715,7 @@
 	(footprint "ko-switch:LED_SK6812-EC20"
 		(layer "B.Cu")
 		(uuid "96091da1-c792-4447-a6ab-52a4e4b0bfbb")
-		(at 295.025 201.525)
+		(at 390.275 182.475)
 		(descr "SK6812-EC20 addressable RGB LED 2 x 2 mm (underglow, bottom side)")
 		(tags "LED RGB addressable SK6812 2020")
 		(property "Reference" "D512"
@@ -62931,7 +62931,7 @@
 	(footprint "Capacitor_SMD:C_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "9729ef90-4e2f-4cdc-932e-2c6ca7603d75")
-		(at 392.675 144.375 -90)
+		(at 297.425 125.325 -90)
 		(descr "Capacitor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C508"
@@ -63465,7 +63465,7 @@
 	(footprint "ko-switch:LED_SK6812-EC20"
 		(layer "B.Cu")
 		(uuid "9985cf47-6068-4897-a9a7-784a11d6340d")
-		(at 390.275 182.475)
+		(at 333.125 125.325)
 		(descr "SK6812-EC20 addressable RGB LED 2 x 2 mm (underglow, bottom side)")
 		(tags "LED RGB addressable SK6812 2020")
 		(property "Reference" "D509"
@@ -63988,7 +63988,7 @@
 	(footprint "Capacitor_SMD:C_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "9afc2b46-26a6-4f59-a2b6-c157ad4a8f2b")
-		(at 125.975 125.325 -90)
+		(at 109.306 201.525 -90)
 		(descr "Capacitor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C501"
@@ -67669,7 +67669,7 @@
 	(footprint "ko-switch:LED_SK6812-EC20"
 		(layer "B.Cu")
 		(uuid "a8c0a924-5571-4c7a-8246-07a0e4e17e52")
-		(at 161.675 125.325)
+		(at 106.906 182.475)
 		(descr "SK6812-EC20 addressable RGB LED 2 x 2 mm (underglow, bottom side)")
 		(tags "LED RGB addressable SK6812 2020")
 		(property "Reference" "D502"
@@ -67885,7 +67885,7 @@
 	(footprint "ko-switch:LED_SK6812-EC20"
 		(layer "B.Cu")
 		(uuid "a91dd081-8ec1-4138-9fb4-b1f702972721")
-		(at 295.025 125.325)
+		(at 161.675 125.325)
 		(descr "SK6812-EC20 addressable RGB LED 2 x 2 mm (underglow, bottom side)")
 		(tags "LED RGB addressable SK6812 2020")
 		(property "Reference" "D505"
@@ -70881,7 +70881,7 @@
 	(footprint "Capacitor_SMD:C_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "b7b06386-d62e-4af8-b1b8-9745c5db922f")
-		(at 202.175 125.325 -90)
+		(at 111.688 144.375 -90)
 		(descr "Capacitor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C503"
@@ -72648,7 +72648,7 @@
 	(footprint "Capacitor_SMD:C_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "bea5ec9c-e678-431b-a042-2717f16de8aa")
-		(at 111.688 144.375 -90)
+		(at 156.931 201.525 -90)
 		(descr "Capacitor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C518"
@@ -75941,7 +75941,7 @@
 	(footprint "ko-switch:LED_SK6812-EC20"
 		(layer "B.Cu")
 		(uuid "cafbca2b-ee89-410d-822f-086d1b983073")
-		(at 390.275 125.325)
+		(at 256.925 125.325)
 		(descr "SK6812-EC20 addressable RGB LED 2 x 2 mm (underglow, bottom side)")
 		(tags "LED RGB addressable SK6812 2020")
 		(property "Reference" "D507"
@@ -76820,7 +76820,7 @@
 	(footprint "Capacitor_SMD:C_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "cf5de8c8-9a81-487c-8901-04b7dd7a16bc")
-		(at 297.425 201.525 -90)
+		(at 392.675 182.475 -90)
 		(descr "Capacitor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C512"
@@ -77581,7 +77581,7 @@
 	(footprint "Capacitor_SMD:C_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "d1ac730f-a658-4faf-9eb5-3104377986ae")
-		(at 109.306 201.525 -90)
+		(at 228.369 201.525 -90)
 		(descr "Capacitor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C516"
@@ -83154,7 +83154,7 @@
 	(footprint "Capacitor_SMD:C_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "e5f60251-1709-40c9-a8eb-460ef15e79f6")
-		(at 335.525 201.525 -90)
+		(at 392.675 144.375 -90)
 		(descr "Capacitor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C511"
@@ -86294,7 +86294,7 @@
 	(footprint "ko-switch:LED_SK6812-EC20"
 		(layer "B.Cu")
 		(uuid "f12b5418-8eaa-4a6d-8e20-aba52d586483")
-		(at 204.538 182.475)
+		(at 333.125 201.525)
 		(descr "SK6812-EC20 addressable RGB LED 2 x 2 mm (underglow, bottom side)")
 		(tags "LED RGB addressable SK6812 2020")
 		(property "Reference" "D514"
@@ -87302,7 +87302,7 @@
 	(footprint "ko-switch:LED_SK6812-EC20"
 		(layer "B.Cu")
 		(uuid "f448f328-75d5-4d30-8a26-3a85d84a82f2")
-		(at 109.288 144.375)
+		(at 154.531 201.525)
 		(descr "SK6812-EC20 addressable RGB LED 2 x 2 mm (underglow, bottom side)")
 		(tags "LED RGB addressable SK6812 2020")
 		(property "Reference" "D518"
