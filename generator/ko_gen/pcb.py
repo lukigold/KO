@@ -157,7 +157,7 @@ def placements(b) -> dict:
     P["J1"] = (W, 2.0, 0, "T")                                     # contact 1 2.0 mm from the back edge (D-62)
     P["J2"] = (ML + 9.0, 5.0, 0, "B")                              # port B, mouth through the back edge
     P["U1"] = (ML + 18.0, 3.5, 0, "B")
-    P["U2"] = (ML + 22.5, 3.5, 0, "B")
+    P["U2"] = (ML + 25.5, 3.5, 0, "B")                             # leaves a channel for USB_B_DP (D-73)
     # LED data buffer in the back band at the right end, where the chain starts (top row, right end)
     P["U4"] = (W - 14.0, 4.0, 0, "B")
     P["R2"] = (W - 10.8, 4.0, 0, "B")

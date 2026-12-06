@@ -44,7 +44,8 @@ I²C addresses on the shared bus: EEPROM 0x50, core: MAX17048 0x36, BQ25628E 0x6
   modifier keys, chosen by the generator from the layout.
   Registers at 11 mm pitch where the space allows (else 8.5 mm), the EEPROM after the last register (D-70).
 - **Routing (optional, D-70):** `--route` routes every net: structured row/column/LED lines, a 1.0 mm `VBUS_B`
-  line along the back edge, a GND via per bottom pad, then a maze router with legalize/clean-up rounds, layer-change
+  line along the back edge (1.8 mm, two vias per receptacle VBUS pin pair, D-73), the USB data pair on F.Cu over
+  In1 (0.2 / 0.25 mm, D-73), a GND via per bottom pad, then a maze router with legalize/clean-up rounds, layer-change
   joints, pruning and a final repair round. The owner's 75 % ISO-CH board: DRC 0, parity 0, 0 open, 967 vias,
   about 20 minutes. The underglow ring starts at the LED nearest the last key LED, so the chain has no long jump.
 

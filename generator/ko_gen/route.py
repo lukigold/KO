@@ -474,8 +474,8 @@ def half_width(board, net: str, ends_desc: str) -> float:
             return 0.125
         # the receptacle's two VBUS pin pairs are joined in every USB-C plug: the link between them carries little
         return 0.15 if ends_desc.count(" of J2 ") == 2 else 0.3
-    if net.startswith("USB_B_D"):
-        return 0.15
+    if "USB_B_D" in net:          # hierarchical name "/Core and port B/USB_B_D…": 0.2 mm, as routed so far (D-73)
+        return 0.1
     if net == "LED_5V":
         return 0.15
     if "_SW" in net:
@@ -483,14 +483,19 @@ def half_width(board, net: str, ends_desc: str) -> float:
     return 0.1
 
 
+VBUS_TRUNK = 1.8      # mm, F.Cu, 1 oz: 3 A over the 320 mm back band of a 75 % board drops 0.26 V, about 6 K rise
+VBUS_LEG = 1.2        # mm, F.Cu, the short legs at the receptacle (D-73)
+
+
 def vbus_b(board) -> int:
     """Port B's supply as fixed copper before the maze (3 A, SWB-015): every signal of port B and the scan bus
     crowds the back band, and a 0.6 mm VBUS track found no way through it once they were routed.
-    - each VBUS pad pair of the receptacle J2: a 0.6 mm stub straight back (towards the user) to a via 0.9 mm
-      behind the pad row;
-    - a 1.0 mm track on F.Cu joins the two vias, passes behind the receptacle's shell leg and runs along the back
-      band, 0.75 mm in front of the ESD arrays' rows, to the core contacts 2 and 3 (J1);
-    - the ESD arrays' supply pins (U1, U2 pin 5) get a via beside the pin and a stub to that track (they only
+    - each VBUS pad pair of the receptacle J2: a 0.6 mm stub straight back (towards the user) to two vias,
+      0.9 mm and 1.85 mm behind the pad row (1.5 A per pad pair, 0.75 A per via);
+    - a 1.2 mm leg on F.Cu joins the first vias and passes behind the receptacle's shell leg; the 1.8 mm trunk
+      runs along the back band, its back edge 0.25 mm in front of the ESD arrays' pin-5 row, to the core
+      contacts 2 and 3 (J1), ending 0.35 mm from the board edge on the contacts' copper (D-70, D-73);
+    - the ESD arrays' supply pins (U1, U2 pin 5) get a via beside the pin and a stub to the trunk (they only
       sense VBUS)."""
     cu = Copper(board)
     j2 = board.FindFootprintByReference("J2")
@@ -500,23 +505,32 @@ def vbus_b(board) -> int:
     shell = max(pcbnew.ToMM(p.GetPosition().x) - OX + pcbnew.ToMM(p.GetSize().x) / 2
                 for p in j2.Pads() if p.HasHole() and p.GetNetname() == "GND")
     vias = []
+    n = 0
     for x, y, h in pads:
         vy = y + h / 2 + 0.9
-        cu.track(net, pcbnew.B_Cu, (x, y), (x, vy), 0.6)
+        cu.track(net, pcbnew.B_Cu, (x, y), (x, vy + 0.95), 0.6)
         cu.via(net, x, vy)
+        cu.via(net, x, vy + 0.95)
+        cu.track(net, pcbnew.F_Cu, (x, vy), (x, vy + 0.95), 0.6)
         vias.append((x, vy))
-    n = 2 * len(pads)
+        n += 4
     ux, uy, _ = pad_xy(board, "U1", "5")
-    yt = uy + 0.75                                           # trunk line
-    xs = shell + 0.2 + 0.5                                   # 0.2 mm beside the shell leg's pad
+    yt = uy + 0.25 + VBUS_TRUNK / 2                          # trunk centre line
+    xs = shell + 0.2 + VBUS_LEG / 2                          # 0.2 mm beside the shell leg's pad
     j1 = [pad_xy(board, "J1", c)[:2] for c in ("2", "3")]
     xj = j1[0][0] - 0.625                                    # contacts' copper, 0.325 mm from the board edge
-    pts = vias + [(xs, vias[-1][1]), (xs, yt), (j1[0][0] - 0.85, yt)]   # 1.0 mm track ends 0.35 mm from the edge
-    for a, c in zip(pts, pts[1:]):
-        cu.track(net, pcbnew.F_Cu, a, c, 1.0)
+    for a, c in zip(vias + [(xs, vias[-1][1])], vias[1:] + [(xs, vias[-1][1]), (xs, yt)]):
+        cu.track(net, pcbnew.F_Cu, a, c, VBUS_LEG)
         n += 1
+    xt = shell + 0.2 + VBUS_TRUNK / 2                        # trunk start, its round end clear of the shell leg
+    cu.track(net, pcbnew.F_Cu, (xt, yt), (j1[0][0] - 0.35 - VBUS_TRUNK / 2, yt), VBUS_TRUNK)
     cu.track(net, pcbnew.F_Cu, (xj, j1[0][1]), (xj, j1[1][1]), 0.6)
-    n += 1
+    n += 2
+    for ref in ("U1", "U2"):                                  # ESD ground pins: their plane via is reserved here,
+        px, py, gnd = pad_xy(board, ref, "2")                 # under the package behind the trunk, before the
+        cu.track(gnd, pcbnew.B_Cu, (px, py), (px + 0.97, py - 0.26), 0.3)   # maze can take the spot (D-73)
+        cu.via(gnd, px + 0.97, py - 0.26)
+        n += 2
     for ref in ("U1", "U2"):
         px, py, _ = pad_xy(board, ref, "5")
         vx = px + 1.11
@@ -527,10 +541,41 @@ def vbus_b(board) -> int:
     return n
 
 
+def usb_b_pair(board) -> int:
+    """Port B's data lines as a fixed pair before the maze (SWB-015: differential pair, Full Speed): 0.2 mm lines,
+    0.25 mm apart, on F.Cu over the In1 ground plane, D- on the row of core contact 5 and D+ just in front (D-73).
+    - from the ESD array U1 (pins 6 = D-, 4 = D+) both lines cross under the VBUS_B trunk on B.Cu and rise through
+      a via each; D+ passes between U1 and U2 so that D- runs behind D+, the order of the core contacts;
+    - the 2.3 mm between trunk and pair stay free for plane vias and for lines crossing the band;
+    - D- runs straight into contact 5; D+ steps 45 degrees into contact 6 for the last 3 mm."""
+    cu = Copper(board)
+    dnx, dny, dn = pad_xy(board, "U1", "6")
+    dpx, dpy, dp = pad_xy(board, "U1", "4")
+    x5, y5, _ = pad_xy(board, "J1", "5")
+    _, y6, _ = pad_xy(board, "J1", "6")
+    w, pitch = 0.2, 0.45
+    y_dn, y_dp = y5, y5 + pitch
+    xd = dpx + 2.16                                         # D+ channel between U1 and U2
+    xe = x5 - 0.5                                           # ends on the contacts' copper, 0.4 mm from the edge
+    xj = x5 - 3.0 - (y6 - y_dp)                             # D+ leaves the pair here
+    cu.track(dn, pcbnew.B_Cu, (dnx, dny), (dnx, y_dn), w)
+    cu.via(dn, dnx, y_dn)
+    cu.track(dn, pcbnew.F_Cu, (dnx, y_dn), (xe, y_dn), w)
+    yv = y_dp + 0.65
+    cu.track(dp, pcbnew.B_Cu, (dpx, dpy), (xd, dpy), w)
+    cu.track(dp, pcbnew.B_Cu, (xd, dpy), (xd, yv), w)
+    cu.via(dp, xd, yv)
+    pts = [(xd, yv), (xd + yv - y_dp, y_dp), (xj, y_dp), (xj + y6 - y_dp, y6), (xe, y6)]
+    for a, c in zip(pts, pts[1:]):
+        cu.track(dp, pcbnew.F_Cu, a, c, w)
+    return 3 + 3 + 4
+
+
 def route(board_path: pathlib.Path, b, iters=15, workers=None) -> None:
     board = pcbnew.LoadBoard(str(board_path))
     print(f"  structured lines: {structured(board, b)} items")
     print(f"  VBUS_B: {vbus_b(board)} items")
+    print(f"  USB_B pair: {usb_b_pair(board)} items")
     bb = board.GetBoardEdgesBoundingBox()
     box = (pcbnew.ToMM(bb.GetLeft()), pcbnew.ToMM(bb.GetTop()), pcbnew.ToMM(bb.GetRight()), pcbnew.ToMM(bb.GetBottom()))
     r0 = maze.Router(board, box, KLAYER, clearance=0.18, hole_clearance=0.28)
@@ -961,6 +1006,9 @@ def _step(name: str, board_path: pathlib.Path) -> int:
     """Run one step in its own KiCad Python process: pcbnew objects of removed items break later loads."""
     r = subprocess.run([sys.executable, __file__, name, str(board_path)], capture_output=True, text=True)
     found = re.findall(r"RESULT (\d+)", r.stdout)     # SWIG writes leak notes to stdout without a line break
+    for line in r.stdout.splitlines():                # the step's own notes ("no via spot", "rip-up: ...")
+        if line.startswith("  ") and ("no via spot" in line or "rip-up" in line):
+            print(line, flush=True)
     if not found:
         raise SystemExit(f"{name} failed (exit {r.returncode}):\n{r.stderr[-2000:]}")
     return int(found[-1])
