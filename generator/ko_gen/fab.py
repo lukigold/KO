@@ -159,7 +159,8 @@ messages (all severities), parity {res['parity']}, {res['unconnected']} open con
 | Setting | Value |
 |---|---|
 | Gerbers | `{name}-gerbers.zip` |
-| Layers | 4, stackup JLC04161H-7628 (or any 1.6 mm 4-layer stackup), 1.6 mm FR-4 |
+| Layers | 4, 1.6 mm FR-4, **stackup JLC04161H-7628** (impedance control: yes) |
+| Impedance | USB_B_DP/DN on L1: coplanar differential pair 0.30 / 0.25 mm, 0.25 mm to the ground pour, reference L2 = 90 Ω by JLCPCB's calculator (D-74); with another stackup recalculate the width |
 | Copper | 1 oz outer, 0.5 oz inner |
 | Min. track / space, via | 0.15 / 0.15 mm, 0.3 mm drill / 0.6 mm pad (standard capability, no extra cost) |
 | Surface | ENIG or HASL lead-free |

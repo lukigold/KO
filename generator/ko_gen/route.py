@@ -474,8 +474,8 @@ def half_width(board, net: str, ends_desc: str) -> float:
             return 0.125
         # the receptacle's two VBUS pin pairs are joined in every USB-C plug: the link between them carries little
         return 0.15 if ends_desc.count(" of J2 ") == 2 else 0.3
-    if "USB_B_D" in net:          # hierarchical name "/Core and port B/USB_B_D…": 0.2 mm, as routed so far (D-73)
-        return 0.1
+    if "USB_B_D" in net:          # hierarchical name "/Core and port B/USB_B_D…": the maze only joins the receptacle
+        return 0.1                # to U1 (0.5 mm pin pitch): 0.2 mm; the 90 ohm run is fixed in usb_b_pair (D-74)
     if net == "LED_5V":
         return 0.15
     if "_SW" in net:
@@ -542,8 +542,11 @@ def vbus_b(board) -> int:
 
 
 def usb_b_pair(board) -> int:
-    """Port B's data lines as a fixed pair before the maze (SWB-015: differential pair, Full Speed): 0.2 mm lines,
+    """Port B's data lines as a fixed pair before the maze (SWB-015: differential pair, Full Speed): 0.3 mm lines,
     0.25 mm apart, on F.Cu over the In1 ground plane, D- on the row of core contact 5 and D+ just in front (D-73).
+    With the F.Cu ground pour 0.25 mm beside the pair this is 90 ohm on JLC04161H-7628 by JLCPCB's calculator
+    (coplanar differential pair: 0.306 mm for 90 ohm; 0.2 mm gave about 108 ohm, D-74). The B.Cu escapes under
+    U1 stay 0.2 mm (a few mm between the ESD pins).
     - from the ESD array U1 (pins 6 = D-, 4 = D+) both lines cross under the VBUS_B trunk on B.Cu and rise through
       a via each; D+ passes between U1 and U2 so that D- runs behind D+, the order of the core contacts;
     - the 2.3 mm between trunk and pair stay free for plane vias and for lines crossing the band;
@@ -553,17 +556,17 @@ def usb_b_pair(board) -> int:
     dpx, dpy, dp = pad_xy(board, "U1", "4")
     x5, y5, _ = pad_xy(board, "J1", "5")
     _, y6, _ = pad_xy(board, "J1", "6")
-    w, pitch = 0.2, 0.45
+    w, pitch, esc = 0.3, 0.55, 0.2
     y_dn, y_dp = y5, y5 + pitch
     xd = dpx + 2.16                                         # D+ channel between U1 and U2
     xe = x5 - 0.5                                           # ends on the contacts' copper, 0.4 mm from the edge
     xj = x5 - 3.0 - (y6 - y_dp)                             # D+ leaves the pair here
-    cu.track(dn, pcbnew.B_Cu, (dnx, dny), (dnx, y_dn), w)
+    cu.track(dn, pcbnew.B_Cu, (dnx, dny), (dnx, y_dn), esc)
     cu.via(dn, dnx, y_dn)
     cu.track(dn, pcbnew.F_Cu, (dnx, y_dn), (xe, y_dn), w)
     yv = y_dp + 0.65
-    cu.track(dp, pcbnew.B_Cu, (dpx, dpy), (xd, dpy), w)
-    cu.track(dp, pcbnew.B_Cu, (xd, dpy), (xd, yv), w)
+    cu.track(dp, pcbnew.B_Cu, (dpx, dpy), (xd, dpy), esc)
+    cu.track(dp, pcbnew.B_Cu, (xd, dpy), (xd, yv), esc)
     cu.via(dp, xd, yv)
     pts = [(xd, yv), (xd + yv - y_dp, y_dp), (xj, y_dp), (xj + y6 - y_dp, y6), (xe, y6)]
     for a, c in zip(pts, pts[1:]):
