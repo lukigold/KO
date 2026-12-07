@@ -8,7 +8,8 @@
 Writes hardware/core/fab/:
   ko-core-rev-a-gerbers.zip   Gerbers (4 copper layers, mask, paste, silkscreen, outline) + Excellon drills
   ko-core-rev-a-bom.csv       JLCPCB assembly BOM: Comment, Designator, Footprint, LCSC Part #
-  ko-core-rev-a-cpl.csv       JLCPCB placement: Designator, Mid X, Mid Y, Layer, Rotation
+  ko-core-rev-a-cpl.csv       JLCPCB placement: Designator, Mid X, Mid Y, Layer, Rotation (JLCPCB's
+                              footprint orientation and origin, parts.csv jlc_rot/jlc_dx/jlc_dy, D-80)
   ko-core-rev-a-fit-1to1.pdf  print at 100 % to check the outline, connectors and parts against the case
   ko-core-rev-a-top.png, -bottom.png, -iso.png   renders
 Unpopulated parts, test points and the castellated edge J401 (bare-board copper) are left out of BOM and CPL.
@@ -17,6 +18,7 @@ The castellated edge needs JLCPCB's "Castellated Holes" option when ordering.
 import argparse
 import csv
 import json
+import math
 import pathlib
 import shutil
 import subprocess
@@ -30,6 +32,7 @@ PCB = CORE / "ko-core.kicad_pcb"
 SCH = CORE / "ko-core.kicad_sch"
 FAB = CORE / "fab"
 NAME = "ko-core-rev-a"
+PARTS = CORE / "bom" / "parts.csv"
 NOT_PLACED = ("TP", "J401")     # test points and the castellated edge: copper only, nothing to buy or place
 LAYERS = ["F.Cu", "In1.Cu", "In2.Cu", "B.Cu", "F.Paste", "B.Paste", "F.Silkscreen", "B.Silkscreen",
           "F.Mask", "B.Mask", "Edge.Cuts"]
@@ -60,20 +63,54 @@ def gerbers() -> None:
                 z.write(f, f.name)
 
 
+def corrections() -> dict:
+    """LCSC number -> (degrees added to KiCad's rotation, (dx, dy) mm) from parts.csv `jlc_rot`, `jlc_dx`, `jlc_dy`
+    (D-80, the core's counterpart of D-78).
+
+    JLCPCB places its own EasyEDA footprint, whose zero orientation and origin are not always KiCad's. All core parts
+    sit on the top side: the rotation is the turn (counter-clockwise, top view) that takes EasyEDA's pads onto KiCad's,
+    (dx, dy) is EasyEDA's origin in the KiCad footprint's own coordinates (mm, y down). Both were worked out from
+    EasyEDA's footprint data, matching every pad by number. Two-pin passives and the crystal need none."""
+    out = {}
+    with PARTS.open() as f:
+        for r in csv.DictReader(f):
+            if r["lcsc"] and (r["jlc_rot"] or r["jlc_dx"] or r["jlc_dy"]):
+                out[r["lcsc"]] = (int(r["jlc_rot"] or 0), (float(r["jlc_dx"] or 0), float(r["jlc_dy"] or 0)))
+    return out
+
+
+def ref_lcsc() -> dict:
+    """Reference -> LCSC number, from the schematic (grouped like the BOM, references listed one by one)."""
+    with tempfile.TemporaryDirectory() as t:
+        raw = pathlib.Path(t) / "refs.csv"
+        cli("sch", "export", "bom", "--output", str(raw), "--fields", "Reference,LCSC", "--labels", "Ref,LCSC",
+            "--group-by", "Value,Footprint,LCSC", "--ref-range-delimiter", "", "--exclude-dnp", str(SCH))
+        return {ref.strip(): r["LCSC"].strip() for r in csv.DictReader(raw.open()) for ref in r["Ref"].split(",")}
+
+
 def cpl() -> None:
     with tempfile.TemporaryDirectory() as t:
         pos = pathlib.Path(t) / "pos.csv"
         cli("pcb", "export", "pos", "--format", "csv", "--units", "mm", "--side", "both", "--exclude-dnp",
             "-o", str(pos), str(PCB))
         rows = list(csv.DictReader(pos.open()))
+    fix, lcsc = corrections(), ref_lcsc()
     with (FAB / f"{NAME}-cpl.csv").open("w", newline="") as f:
         w = csv.writer(f)
         w.writerow(["Designator", "Mid X", "Mid Y", "Layer", "Rotation"])
         for r in rows:
             if r["Ref"].startswith(NOT_PLACED):
                 continue
-            w.writerow([r["Ref"], f"{float(r['PosX']):.3f}mm", f"{float(r['PosY']):.3f}mm",
-                        "Top" if r["Side"] == "top" else "Bottom", f"{float(r['Rot']):.0f}"])
+            x, y, rot0 = float(r["PosX"]), float(r["PosY"]), float(r["Rot"])
+            rot, (dx, dy) = fix.get(lcsc.get(r["Ref"], ""), (0, (0.0, 0.0)))
+            if rot or dx or dy:
+                if r["Side"] != "top":
+                    sys.exit(f"{r['Ref']}: CPL corrections are only worked out for top parts on the core")
+                th = math.radians(rot0)                     # EasyEDA's origin, turned like the footprint
+                bx, by = dx * math.cos(th) + dy * math.sin(th), -dx * math.sin(th) + dy * math.cos(th)
+                x, y = x + bx, y - by                       # board y down, position file y up
+            w.writerow([r["Ref"], f"{x:.3f}mm", f"{y:.3f}mm",
+                        "Top" if r["Side"] == "top" else "Bottom", f"{(rot0 + rot) % 360:.0f}"])
 
 
 def bom() -> None:
@@ -82,7 +119,7 @@ def bom() -> None:
         cli("sch", "export", "bom", "--output", str(raw),
             "--fields", "Value,Reference,Footprint,LCSC",
             "--labels", "Comment,Designator,Footprint,LCSC Part #",
-            "--group-by", "Value,Footprint,LCSC", "--exclude-dnp", str(SCH))
+            "--group-by", "Value,Footprint,LCSC", "--ref-range-delimiter", "", "--exclude-dnp", str(SCH))
         rows = list(csv.DictReader(raw.open()))
     with (FAB / f"{NAME}-bom.csv").open("w", newline="") as f:
         w = csv.writer(f)

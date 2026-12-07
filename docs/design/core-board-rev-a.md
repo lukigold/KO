@@ -306,7 +306,7 @@ completely, so it grew to 17 mm (D-45), to 18 mm when the last two connections w
 | File | Use |
 |---|---|
 | `ko-core-rev-a-gerbers.zip` | PCB order: 4 layers, 1.0 mm FR-4, 19 × 80 mm, 1 oz outer copper, standard rules (0.15/0.15 mm, 0.25 mm drill), **"Castellated Holes: Yes"** (left edge) |
-| `ko-core-rev-a-bom.csv`, `ko-core-rev-a-cpl.csv` | Assembly (PCBA), top side only: BOM-LINES BOM lines, CPL-PARTS placed parts. The DNP fallback NTC (RT101), the wire pads, test points and the castellated edge J401 (bare-board copper) are left out |
+| `ko-core-rev-a-bom.csv`, `ko-core-rev-a-cpl.csv` | Assembly (PCBA): BOM-LINES BOM lines (every designator listed, no ranges), CPL-PARTS placed parts (R314–R316 on the bottom). The CPL carries JLCPCB's rotation and origin for its own footprints (`bom/parts.csv` `jlc_rot`/`jlc_dx`/`jlc_dy`, D-80): SOT-23/-5/-6, SOT-563, SC-70-5 +180°; TDFN-8, SOT-583, VQFN-12, UQFN-10 +270°; J301 origin 1.25 mm towards the mouth, BMD-341 origin 2.0 mm along its long side. The DNP fallback NTC (RT101), the wire pads, test points and the castellated edge J401 (bare-board copper) are left out |
 | `ko-core-rev-a-fit-1to1.pdf` | Print at 100 % (no "fit to page"): page 1 top, page 2 bottom (mirrored, as seen from below). Check the strip against the case: USB-C mouth through the back wall, antenna end at the right wall, battery connector at the front, castellated edge against the switch board's edge; plan the wires to the bottom pads (power switch, NTC, underglow, haptic) |
 | `ko-core-rev-a-top.png`, `-bottom.png`, `-iso.png` | Renders |
 
