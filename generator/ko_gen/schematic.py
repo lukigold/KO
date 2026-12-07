@@ -63,7 +63,7 @@ def build(b) -> Design:
     s = d.sheet("Core and port B", "core_port_b.kicad_sch", paper="A3", note=(
         "20 castellated contacts to the core strip (switch-board contract v4, SWB-024, D-63).\n"
         "USB-C port B at the back-left corner (SWB-015): VBUS_B, D+/D- and CC straight to the core,\n"
-        "ESD arrays next to the receptacle; Rd and CC sensing are on the core."))
+        "ESD next to the receptacle (USBLC6 on D+/D-, ESD diodes to GND on CC, D-76); Rd and CC sensing are on the core."))
     pins = {str(c): net for c, net in CONTACTS.items()}
     s.add("J1", "Connector_Generic:Conn_01x20", "Core contacts", pins, footprint=KO + "Castellated_1x20_P1.50mm_Edge_Right_1-20",
           in_bom=False)
@@ -74,9 +74,10 @@ def build(b) -> Design:
     s.add("U1", "Power_Protection:USBLC6-2SC6", "USBLC6-2SC6", {
         "1": "USB_B_DN", "6": "USB_B_DN", "3": "USB_B_DP", "4": "USB_B_DP", "5": "VBUS_B", "2": "GND"},
         footprint="Package_TO_SOT_SMD:SOT-23-6", **lcsc("U_USBLC6"))
-    s.add("U2", "Power_Protection:USBLC6-2SC6", "USBLC6-2SC6", {
-        "1": "CC1_B", "6": "CC1_B", "3": "CC2_B", "4": "CC2_B", "5": "VBUS_B", "2": "GND"},
-        footprint="Package_TO_SOT_SMD:SOT-23-6", **lcsc("U_USBLC6"))
+    # CC: ESD diodes to GND only. A USBLC6 here would lead the source's CC pull-up into the unpowered VBUS_B through
+    # its rail diode and lift it above vSafe0V (0.8 V): a strict charger would never switch VBUS on (OPEN-31, D-76).
+    s.add("U2", "Device:D_TVS_Dual_AAC", "PESD5V0S2BT", {"1": "CC1_B", "2": "CC2_B", "3": "GND"},
+          footprint="Package_TO_SOT_SMD:SOT-23", **lcsc("D_PESD5V0S2BT"))
     for i, net in enumerate(("VBUS_B", "VLOGIC", "LED_5V", "GND")):
         s.add(f"#FLG{i + 1}", "power:PWR_FLAG", "PWR_FLAG", {"1": net}, in_bom=False)
 

@@ -467,10 +467,22 @@ def ends(item, board=None):
     return [(x, y, li) for li in range(len(KLAYER))]
 
 
+def end_pair(a, c, board):
+    """Start and goal points of an open connection. ends() adds the net's vias within 10 mm of a track end, and
+    both ends of one connection can get the same via: the search then starts on its goal, "routes" nothing and the
+    connection stays open round after round (D-76). Points on both lists are dropped from both."""
+    ea, ec = ends(a, board), ends(c, board)
+    both = set(ea) & set(ec)
+    if both:
+        ea = [q for q in ea if q not in both] or ends(a)
+        ec = [q for q in ec if q not in both] or ends(c)
+    return ea, ec
+
+
 def half_width(board, net: str, ends_desc: str) -> float:
     if net == "VBUS_B":
-        # the USBLC6 supply pins (U1, U2) only sense VBUS: a thin stub; the receptacle and contacts carry 3 A
-        if " of U1 " in ends_desc or " of U2 " in ends_desc:
+        # the USBLC6 supply pin (U1) only senses VBUS: a thin stub; the receptacle and contacts carry 3 A
+        if " of U1 " in ends_desc:
             return 0.125
         # the receptacle's two VBUS pin pairs are joined in every USB-C plug: the link between them carries little
         return 0.15 if ends_desc.count(" of J2 ") == 2 else 0.3
@@ -495,8 +507,8 @@ def vbus_b(board) -> int:
     - a 1.2 mm leg on F.Cu joins the first vias and passes behind the receptacle's shell leg; the 1.8 mm trunk
       runs along the back band, its back edge 0.25 mm in front of the ESD arrays' pin-5 row, to the core
       contacts 2 and 3 (J1), ending 0.35 mm from the board edge on the contacts' copper (D-70, D-73);
-    - the ESD arrays' supply pins (U1, U2 pin 5) get a via beside the pin and a stub to the trunk (they only
-      sense VBUS)."""
+    - the D+/D- ESD array's supply pin (U1 pin 5) gets a via beside the pin and a stub to the trunk (it only
+      senses VBUS); the CC diodes U2 have no VBUS pin (D-76)."""
     cu = Copper(board)
     j2 = board.FindFootprintByReference("J2")
     net = next(p.GetNet() for p in j2.Pads() if p.GetNetname() == "VBUS_B")
@@ -526,12 +538,14 @@ def vbus_b(board) -> int:
     cu.track(net, pcbnew.F_Cu, (xt, yt), (j1[0][0] - 0.35 - VBUS_TRUNK / 2, yt), VBUS_TRUNK)
     cu.track(net, pcbnew.F_Cu, (xj, j1[0][1]), (xj, j1[1][1]), 0.6)
     n += 2
-    for ref in ("U1", "U2"):                                  # ESD ground pins: their plane via is reserved here,
-        px, py, gnd = pad_xy(board, ref, "2")                 # under the package behind the trunk, before the
-        cu.track(gnd, pcbnew.B_Cu, (px, py), (px + 0.97, py - 0.26), 0.3)   # maze can take the spot (D-73)
-        cu.via(gnd, px + 0.97, py - 0.26)
-        n += 2
-    for ref in ("U1", "U2"):
+    px, py, gnd = pad_xy(board, "U1", "2")                    # ESD ground pins: their plane via is reserved here,
+    cu.track(gnd, pcbnew.B_Cu, (px, py), (px + 0.97, py - 0.26), 0.3)   # before the maze can take the spot (D-73)
+    cu.via(gnd, px + 0.97, py - 0.26)
+    px, py, gnd = pad_xy(board, "U2", "3")                    # CC diodes (SOT-23): GND pin 3 sits where a USBLC6
+    cu.track(gnd, pcbnew.B_Cu, (px, py), (px + 1.11, py - 0.26), 0.3)   # has its VBUS pin; via outside the pin,
+    cu.via(gnd, px + 1.11, py - 0.26)                         # 0.21 mm clear of the VBUS_B trunk on F.Cu (D-76)
+    n += 4
+    for ref in ("U1",):
         px, py, _ = pad_xy(board, ref, "5")
         vx = px + 1.11
         cu.track(net, pcbnew.B_Cu, (px, py), (vx, py), 0.3)
@@ -599,7 +613,7 @@ def route(board_path: pathlib.Path, b, iters=15, workers=None) -> None:
         if ni is None:
             continue
         hw = half_width(board, net, a["description"] + c["description"])
-        conns.append((ni.GetNetCode(), ends(a, board), ends(c, board), hw, VIA[0] / 2, VIA[1]))
+        conns.append((ni.GetNetCode(), *end_pair(a, c, board), hw, VIA[0] / 2, VIA[1]))
         nets.append(net)
     print(f"  maze: {len(conns)} connections")
     board = pcbnew.LoadBoard(str(board_path))
@@ -669,10 +683,11 @@ def cleanup(board_path: pathlib.Path, box) -> int:
             continue
         ni = board.FindNet(net)
         hw = half_width(board, net, a["description"] + c["description"])
-        path, _ = r.route(ni.GetNetCode(), ends(a, board), ends(c, board), hw, VIA[0] / 2, VIA[1], margin=40,
-                          max_nodes=search_limit(ends(a, board), ends(c, board)))
+        ea, ec = end_pair(a, c, board)
+        path, _ = r.route(ni.GetNetCode(), ea, ec, hw, VIA[0] / 2, VIA[1], margin=40,
+                          max_nodes=search_limit(ea, ec))
         if not path:
-            failed.append((k, ni, ends(a, board), ends(c, board), hw))
+            failed.append((k, ni, ea, ec, hw))
             continue
         segs, vias = r.simplify(path, ni.GetNetCode(), hw)
         r.add(100000 + k, ni.GetNetCode(), segs, vias, hw, VIA[0] / 2, VIA[1])

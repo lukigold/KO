@@ -108,9 +108,7 @@ Core soldered to the switch board. **No battery.** Power switch on J103 **open**
 
 This is the D-71/D-73 check without risking anything: a 3 A source pulls CC up with 10 kΩ to 5 V and turns VBUS on
 only if it reads Rd (5.1 kΩ) **and** sees VBUS below vSafe0V (0.8 V) — the Type-C state machine checks both before it
-switches VBUS on. An unpowered chip clamping CC would look like Ra (< 0.85 V). **OPEN-31:** the CC ESD array (U2 on
-the switch board, a USBLC6-2SC6) has a diode from each CC pin into VBUS_B, so the CC pull-up may lift the unpowered
-VBUS_B to about 1.2 V; a strict charger would then never switch on. Step 6 measures exactly that.
+switches VBUS on. An unpowered chip clamping CC would look like Ra (< 0.85 V). **OPEN-31 / D-76:** a USBLC6 on CC would lead the CC pull-up into the unpowered VBUS_B through its rail diode; the switch board therefore carries ESD diodes to GND only on CC (U2, PESD5V0S2BT). Step 6 confirms that VBUS_B stays at 0 V.
 
 1. Solder the flat battery to J101 (BAT+ = cell +) with the NTC taped to it. Power switch **open**. Nothing in port A.
    Measure **TP503**: note the cell voltage (3.0–3.5 V, otherwise stop, see Safety).
@@ -125,7 +123,7 @@ VBUS_B to about 1.2 V; a strict charger would then never switch on. Step 6 measu
 | Check | Pass | Fail |
 |---|---|---|
 | CC1 and CC2, switch open and closed | **1.31–2.04 V** (expected ≈ 1.69 V: 5 V × 5.1 k / 15.1 k) | < 0.85 V (looks like Ra: charger stays off) or > 2.2 V (Rd missing) |
-| VBUS on the breakout during the test (step 6) | **< 0.8 V** (vSafe0V) | ≥ 0.8 V: OPEN-31 confirmed; note the value and go on to part E anyway (the charger's behaviour is the real answer) |
+| VBUS on the breakout during the test (step 6) | **< 0.8 V** (vSafe0V; expected < 0.1 V with D-76) | ≥ 0.8 V: something leaks into VBUS_B: note the value, check U2's part number, go on to part E anyway (the charger's behaviour is the real answer) |
 
 ## Part D — first charge from the bench supply (supervised)
 
@@ -160,7 +158,7 @@ VBUS_B to about 1.2 V; a strict charger would then never switch on. Step 6 measu
 
 | Check | Pass | Fail |
 |---|---|---|
-| Charger turns VBUS on, both plug orientations | meter shows 4.9–5.25 V within 1 s | 0 V: the charger did not see Rd, or saw VBUS above vSafe0V (part C, OPEN-31); try a second charger model and note both |
+| Charger turns VBUS on, both plug orientations | meter shows 4.9–5.25 V within 1 s | 0 V: the charger did not see Rd, or saw VBUS above vSafe0V (part C, D-76); try a second charger model and note both |
 | CC (if the meter shows it) | 1.31–2.04 V | < 0.85 V |
 | Input current | 0.35–0.52 A (no firmware: ILIM) | 0 A, or > 0.6 A (ILIM not working) |
 | Temperatures after 15 min | as in part D | above: abort |
