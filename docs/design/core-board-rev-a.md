@@ -310,7 +310,10 @@ completely, so it grew to 17 mm (D-45), to 18 mm when the last two connections w
 | `ko-core-rev-a-top.png`, `-bottom.png`, `-iso.png` | Renders |
 
 Before ordering (owner's compact core, checked 2026-12-06, D-71):
-- **PCB options:** 4 layers, 1.0 mm, JLCPCB impedance stackup, 1 oz outer copper, ENIG recommended (flat pads for
+- **Stackup:** **JLC04101H-7628** (standard; or JLC04101H-3313A) with **impedance control: yes**. The USB pairs (0.2 mm,
+  0.15 mm gap, 0.2 mm to the pour) are about 95 Ω (3313A: 92 Ω) by JLCPCB's calculator; the thin-prepreg stackups
+  (JLC04101H-1080, -3313, -2116C) would put them well below 90 Ω: do not pick those (D-75).
+- **PCB options:** 4 layers, 1.0 mm, stackup as above, 1 oz outer copper, ENIG recommended (flat pads for
   the LGA module and the 0.5 mm pitch QFNs), **"Castellated Holes: Yes"**, and **"Via Covering: Epoxy Filled &
   Capped"** (JLCPCB's via-in-pad process; optional at 4 layers, default from 6). The board has 11 vias inside SMD
   pads and 27 whose drill reaches into a pad (among them six BMD-341 pads, U101, U102, U106, U301, U302): open holes
