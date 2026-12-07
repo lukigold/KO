@@ -56,6 +56,22 @@ def natural(ref: str):
     return (m.group(1), int(m.group(2))) if m else (ref, 0)
 
 
+def corrections() -> dict:
+    """LCSC number -> (degrees added to KiCad's rotation, (dx, dy) mm) for the CPL (parts.csv `jlc_rot`, `jlc_dx`,
+    `jlc_dy`; D-78).
+
+    JLCPCB places its own footprint (EasyEDA), whose zero orientation and origin are not always KiCad's. For a part on
+    the bottom side the rotation is 180 deg minus the turn that takes JLCPCB's pads onto KiCad's (checked in JLCPCB's
+    placement preview for SOT-23, SOIC-16, TSSOP-8 and the USB-C receptacle). (dx, dy) is JLCPCB's origin in the
+    KiCad footprint's own coordinates (mm, y down, before flipping to the bottom)."""
+    out = {}
+    with PARTS.open() as f:
+        for r in csv.DictReader(f):
+            if r["lcsc"] and (r["jlc_rot"] or r["jlc_dx"] or r["jlc_dy"]):
+                out[r["lcsc"]] = (int(r["jlc_rot"] or 0), (float(r["jlc_dx"] or 0), float(r["jlc_dy"] or 0)))
+    return out
+
+
 def parts() -> dict:
     """LCSC number -> (manufacturer part, note) from the switch-board parts list."""
     out = {}
@@ -114,26 +130,35 @@ def socket_offsets(pcb: pathlib.Path) -> dict:
     return out
 
 
-def cpl(pcb: pathlib.Path, refs: set, path: pathlib.Path) -> int:
+def cpl(pcb: pathlib.Path, refs: dict, path: pathlib.Path) -> int:
+    """refs: reference -> LCSC number."""
     with tempfile.TemporaryDirectory() as t:
         pos = pathlib.Path(t) / "pos.csv"
         cli("pcb", "export", "pos", "--format", "csv", "--units", "mm", "--side", "both", "--exclude-dnp",
             "-o", str(pos), str(pcb))
         rows = [r for r in csv.DictReader(pos.open()) if r["Ref"] in refs]
-    missing = refs - {r["Ref"] for r in rows}
+    missing = set(refs) - {r["Ref"] for r in rows}
     if missing:
         sys.exit(f"parts in the BOM but not on the board: {sorted(missing, key=natural)[:10]}")
     rows.sort(key=lambda r: natural(r["Ref"]))
     with path.open("w", newline="") as f:
         w = csv.writer(f)
         w.writerow(["Designator", "Mid X", "Mid Y", "Layer", "Rotation"])
-        sockets = socket_offsets(pcb)
+        sockets, fix = socket_offsets(pcb), corrections()
         for r in rows:
             x, y, side = float(r["PosX"]), float(r["PosY"]), "Top" if r["Side"] == "top" else "Bottom"
             if r["Ref"] in sockets:            # the key footprint sits on top; its socket is a bottom part (D-77)
                 dx, dy = sockets[r["Ref"]]
                 x, y, side = x + dx, y - dy, "Bottom"      # the position file counts y upwards
-            w.writerow([r["Ref"], f"{x:.3f}mm", f"{y:.3f}mm", side, f"{float(r['Rot']) % 360:.0f}"])
+            rot, (dx, dy) = fix.get(refs[r["Ref"]], (0, (0.0, 0.0)))
+            if dx or dy:
+                if side != "Bottom":
+                    sys.exit(f"{r['Ref']}: CPL offsets are only worked out for bottom parts")
+                th = math.radians(float(r["Rot"]))
+                dy = -dy                                    # flipped to the bottom, then turned like the footprint
+                bx, by = dx * math.cos(th) + dy * math.sin(th), -dx * math.sin(th) + dy * math.cos(th)
+                x, y = x + bx, y - by                       # board y down, position file y up
+            w.writerow([r["Ref"], f"{x:.3f}mm", f"{y:.3f}mm", side, f"{(float(r['Rot']) + rot) % 360:.0f}"])
     return len(rows)
 
 
@@ -232,7 +257,7 @@ def main():
     names = parts()
     rows = schematic_parts(sch)
     lines = bom(rows, names, fab / f"{name}-bom.csv")
-    placed = cpl(pcb, {r["Reference"] for r in rows}, fab / f"{name}-cpl.csv")
+    placed = cpl(pcb, {r["Reference"]: r["LCSC"].strip() for r in rows}, fab / f"{name}-cpl.csv")
     gerbers(pcb, fab / f"{name}-gerbers.zip")
     drawing_and_renders(pcb, fab, name)
     notes(fab, slug, name, lines, placed, res, names)
