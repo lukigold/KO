@@ -18,6 +18,7 @@ bare-board features. Output is deterministic apart from the timestamps KiCad wri
 import argparse
 import csv
 import json
+import math
 import pathlib
 import re
 import shutil
@@ -92,6 +93,27 @@ def bom(rows: list, names: dict, path: pathlib.Path) -> list:
     return [line for _, line in lines]
 
 
+def socket_offsets(pcb: pathlib.Path) -> dict:
+    """Hot-swap sockets: ref -> (dx, dy) from the footprint origin (the switch centre, on the top side) to the
+    middle of the socket's two B.Cu pads, in board coordinates (mm, y down). The socket is a bottom-side part;
+    JLCPCB places a part by its body centre, which for the Kailh sockets is the middle of their two pads."""
+    text = pcb.read_text()
+    out = {}
+    for block in re.split(r"\n\t\(footprint ", text)[1:]:
+        if not block.startswith('"ko-switch:Key_'):
+            continue
+        ref = re.search(r'\(property "Reference" "([^"]+)"', block).group(1)
+        fa = re.search(r"\n\t\t\(at ([-\d.]+) ([-\d.]+)(?: ([-\d.]+))?\)", block)
+        th = math.radians(float(fa.group(3) or 0))
+        pads = [(float(m.group(1)), float(m.group(2))) for m in
+                re.finditer(r'\(pad "\d+" smd \w+\s*\(at ([-\d.]+) ([-\d.]+)[^)]*\)[\s\S]*?\(layers "B\.Cu"', block)]
+        if len(pads) != 2:
+            sys.exit(f"{ref}: expected two B.Cu socket pads, found {len(pads)}")
+        lx, ly = (pads[0][0] + pads[1][0]) / 2, (pads[0][1] + pads[1][1]) / 2
+        out[ref] = (lx * math.cos(th) + ly * math.sin(th), -lx * math.sin(th) + ly * math.cos(th))
+    return out
+
+
 def cpl(pcb: pathlib.Path, refs: set, path: pathlib.Path) -> int:
     with tempfile.TemporaryDirectory() as t:
         pos = pathlib.Path(t) / "pos.csv"
@@ -105,9 +127,13 @@ def cpl(pcb: pathlib.Path, refs: set, path: pathlib.Path) -> int:
     with path.open("w", newline="") as f:
         w = csv.writer(f)
         w.writerow(["Designator", "Mid X", "Mid Y", "Layer", "Rotation"])
+        sockets = socket_offsets(pcb)
         for r in rows:
-            w.writerow([r["Ref"], f"{float(r['PosX']):.3f}mm", f"{float(r['PosY']):.3f}mm",
-                        "Top" if r["Side"] == "top" else "Bottom", f"{float(r['Rot']) % 360:.0f}"])
+            x, y, side = float(r["PosX"]), float(r["PosY"]), "Top" if r["Side"] == "top" else "Bottom"
+            if r["Ref"] in sockets:            # the key footprint sits on top; its socket is a bottom part (D-77)
+                dx, dy = sockets[r["Ref"]]
+                x, y, side = x + dx, y - dy, "Bottom"      # the position file counts y upwards
+            w.writerow([r["Ref"], f"{x:.3f}mm", f"{y:.3f}mm", side, f"{float(r['Rot']) % 360:.0f}"])
     return len(rows)
 
 
