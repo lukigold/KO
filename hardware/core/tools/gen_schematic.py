@@ -472,9 +472,11 @@ R(s, "R314", "100k", "R_100k_0402", "CC2", "CC2_ADC")
 s.add("U301", "Power_Protection:USBLC6-2SC6", "USBLC6-2SC6", {   # I/O1 = D-, I/O2 = D+: crossing-free layout
     "1": "USB_A_DN", "6": "USB_A_DN", "3": "USB_A_DP", "4": "USB_A_DP", "5": "VBUS_A", "2": "GND"},
     footprint="Package_TO_SOT_SMD:SOT-23-6", **lcsc("U_USBLC6"))
-s.add("U302", "Power_Protection:USBLC6-2SC6", "USBLC6-2SC6", {
-    "1": "CC1", "6": "CC1", "3": "CC2", "4": "CC2", "5": "VBUS_A", "2": "GND"},
-    footprint="Package_TO_SOT_SMD:SOT-23-6", **lcsc("U_USBLC6"))
+# D-79 (OPEN-31): CC ESD without a VBUS rail. A USBLC6 tied CC to VBUS_A through its steering diodes and leaked
+# VBUS current into CC; the PESD5V0S2BT clamps each CC line to GND only (5 V working, 5 nA, 35 pF), same as port B.
+# The two diodes are identical: pin 1 = CC2, pin 2 = CC1 lets the SOT-23 sit at 180 deg in the old SOT-23-6 copper.
+s.add("U302", "Device:D_TVS_Dual_AAC", "PESD5V0S2BT", {"1": "CC2", "2": "CC1", "3": "GND"},
+      footprint="Package_TO_SOT_SMD:SOT-23", **lcsc("D_PESD5V0S2BT"))
 s.add("#FLG301", "power:PWR_FLAG", "PWR_FLAG", {"1": "VBUS_A"}, in_bom=False)
 s.add("#FLG302", "power:PWR_FLAG", "PWR_FLAG", {"1": "VBUS_B"}, in_bom=False)
 # Either port can be the computer port (CORE-066, D-41). TPS2121: IN1 = port A has priority while VBUS_A > 4.0 V

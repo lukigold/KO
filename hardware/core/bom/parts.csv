@@ -24,6 +24,7 @@ U_TPS61023,C919459,TPS61023DRLR,SOT-563,,no,verified via JLCPCB search on 2026-1
 U_TPS2116,C3235557,TPS2116DRLR,SOT-583,,no,verified via JLCPCB search on 2026-11-15 (docs/design/core-board-rev-a.md),2026-11-15
 U_AP22653,C2158037,AP22653W6-7,SOT-26,5923,no,-40℃~+85℃ 1 2.1A 3V~5.5V 65mΩ Active High High Side Switch Short-Circuit  Protection(SCP)、,2026-11-18
 U_USBLC6,C5261088,USBLC6-2SC6,SOT-23-6,,no,verified via JLCPCB search on 2026-11-15 (docs/design/core-board-rev-a.md),2026-11-15
+D_PESD5V0S2BT,C49338,"PESD5V0S2BT,215",SOT-23,27699,no,"dual bidirectional ESD diode to GND, 5 V working, 5 nA, 35 pF: CC1/CC2 port A (OPEN-31, D-79); second source TPD2E2U06QDBZRQ1 C488151, same pinout",2026-12-07
 J_BAT,C54582899,XY-S2B-PH-SM4-TB,"SMD,P=2mm,卧贴",2924,no,"SMD,P=2mm,卧贴 Wire To Board Connector ROHS",2026-11-18
 RT_NTC,,NCP15XH103F03RC,0402,,no,DNP fallback NTC; choose part when needed,
 L_CHG_1u,C370610,WPN252012E1R0MT,1008,10457,no,1uH 3.5A 37mΩ 5A ±20% 1008 Power Inductors ROHS,2026-11-18

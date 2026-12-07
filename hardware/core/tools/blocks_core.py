@@ -12,7 +12,7 @@ R = lambda a, b, p="R": [f"{p}{i}" for i in range(a, b + 1)]  # noqa: E731
 BLOCKS = [
     ("B01", "USB-C port A", ["J301", "U301", "U302", "R301", "R302", "C302"],
      "Where the computer or a charger plugs in. Brings 5 V (VBUS_A) and the USB data pair. "
-     "R301/R302 (5.1k on CC1/CC2) tell the source 'I am a device, give me 5 V'. U301 and U302 catch ESD "
+     "R301/R302 (5.1k on CC1/CC2) tell the source 'I am a device, give me 5 V'. U301 (data) and U302 (CC, D-79) catch ESD "
      "on the data and CC lines. C302 buffers VBUS_A.",
      "USB_A_DP/DN as a pair (0.2 mm, gap 0.2 mm), J301 -> U301 -> U304, no stubs, no vias if possible. "
      "VBUS_A 0.6 mm to U303. U301/U302 GND pins: via straight down to the GND plane."),

@@ -73,7 +73,8 @@ Stock and prices from JLCPCB/LCSC on 2026-11-15 (unit price at quantity 1, USD).
 | USB-C receptacle (port A, and port B on the switch board) | HX **TYPE-C 16P L10.0** (USB 2.0, 16-pin, 10 mm long body) | C41427495 | 16,435 (2026-11-22) | — | The mouth stands 3.9 mm proud of the board edge and reaches through the case wall (D-41); replaced the HRO TYPE-C-31-M-12 | — |
 | VBUS input mux | TI **TPS2121RUXR** (4.5 A, priority, OVP, reverse blocking) | C485916 | 31,255 (2026-11-22) | — | Either port can power the board, port A first (CORE-066) | TPS2120 |
 | USB 2.0 data switch | TI **TS3USB221ARSER** (2:1, 6 Ω, UQFN-10) | C128396 | 99,897 (2026-11-15; not reported 2026-11-22) | 0.27 | Follows the TPS2121 status pin, so the data comes from the port that powers the board | FSUSB42 class |
-| USB ESD | ST **USBLC6-2SC6** | C5261088 | 70,038 | 0.04 | D+, D−, VBUS | — |
+| USB ESD | ST **USBLC6-2SC6** | C5261088 | 70,038 | 0.04 | D+, D− (U301) | — |
+| CC ESD (port A) | Nexperia **PESD5V0S2BT,215** (U302, SOT-23: 1 = CC2, 2 = CC1, 3 = GND) | C49338 | 27,699 (2026-12-07) | 0.08 | Clamps CC to GND only, no VBUS rail: VBUS_A stays at 0 V until the source switches it on (D-79, OPEN-31) | TI TPD2E2U06QDBZRQ1 (C488151) |
 | Switch-board connection | 20 castellated contacts (bare-board copper, no part) | — | — | — | Soldered edge to edge by the owner (D-41); replaced the FH34SRJ-24S FFC connector | — |
 | 32.768 kHz crystal | ECS **ECS-.327-12.5-34B** (CL 12.5 pF, ESR ≤ 70 kΩ) with 18 pF load capacitors | C387600 | 3,204 | — | Lowest-power BLE timing | Internal RC (higher sleep current) |
 
@@ -382,7 +383,7 @@ KiCad's API and drawn with its pad numbers to compare against the source drawing
 | Item | Value | Why |
 |---|---|---|
 | Charger input limit (ILIM) | 5.1 kΩ → 490 mA | USB-compliant before firmware runs. Firmware reads CC1/CC2, then disables ILIM (EN_EXTILIM = 0) and sets IINDPM to 1.5 A or 3 A |
-| CC sensing | CC1/CC2 to AIN0/AIN1, protected by a second USBLC6-2SC6 | Detects the source's current advertisement without a Type-C controller |
+| CC sensing | CC1/CC2 to AIN0/AIN1, protected by a PESD5V0S2BT (D-79; was a second USBLC6-2SC6) | Detects the source's current advertisement without a Type-C controller |
 | Battery temperature | RT1 5.23 kΩ, RT2 30.1 kΩ, 10 kΩ NTC (103AT class) on pads J102, taped to the cell; board NTC RT101 unpopulated as fallback | TI datasheet values for 0–60 °C |
 | Charger passives | VBUS 1 µF, PMID 10 µF + 100 nF, BTST 47 nF, REGN 4.7 µF, L 1 µH (WPN252012E1R0MT), SYS 2 × 10 µF, BAT 10 µF | TI application circuit |
 | Boost output | 1 MΩ / 133 kΩ → 5.07 V; COUT 2 × 22 µF; L 1 µH | VREF 0.595 V; true output disconnect when off |
